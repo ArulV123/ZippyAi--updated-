@@ -7,6 +7,9 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='13' fill='%233b55d9'/%3E%3Cpath d='M14 15.5H34L14 32.5' fill='none' stroke='white' stroke-width='4.2' stroke-linecap='round' stroke-linejoin='round'/%3E%3Cpath d='M14 32.5H34' fill='none' stroke='%23a9bcff' stroke-width='4.2' stroke-linecap='round'/%3E%3C/svg%3E"/>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet"/>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/marked/9.1.6/marked.min.js"></script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.css"/>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/katex.min.js"></script>
+<script defer src="https://cdnjs.cloudflare.com/ajax/libs/KaTeX/0.16.11/contrib/mhchem.min.js"></script>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
 [data-theme="light"]{
@@ -746,6 +749,138 @@ details.more[open]>summary::after{transform:rotate(-135deg)}
 .qz-rev-item{border:1px solid var(--bdr2);border-radius:10px;padding:10px 12px;font-size:.8rem;line-height:1.55;color:var(--txt2);animation:optIn .4s ease both}
 .qz-rev-item b{color:var(--txt)}
 .qz-rev-item .ok{color:#16a34a;font-weight:600}.qz-rev-item .bad{color:#dc2626;font-weight:600}
+
+/* ═══ STUDY NOTES ═══ */
+[data-theme="light"]{--hl:rgba(250,204,21,.55);--hl-ink:#1f2937}
+[data-theme="dark"]{--hl:rgba(250,204,21,.32);--hl-ink:#fff7d6}
+mark.hl{color:inherit;font-weight:600;padding:0 .12em;border-radius:3px;
+  background:linear-gradient(104deg,transparent .4em,var(--hl) .4em,var(--hl) calc(100% - .3em),transparent calc(100% - .3em)) no-repeat 0 62%/0% 70%;
+  transition:background-size .85s cubic-bezier(.2,.8,.2,1)}
+mark.hl.on{background-size:100% 70%}
+.bot-bbl.study{line-height:1.8}
+.bot-bbl.study h2,.bot-bbl.study h3{position:relative;padding-left:13px;margin-top:20px}
+.bot-bbl.study h2::before,.bot-bbl.study h3::before{content:'';position:absolute;left:0;top:.2em;bottom:.2em;width:4px;border-radius:4px;background:linear-gradient(var(--acc),#7c3aed)}
+.bot-bbl.study>p:first-of-type{font-size:1.02em;color:var(--txt)}
+.bot-bbl.study table{margin:2px 0}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+.callout{position:relative;margin:14px 0;padding:12px 14px 12px 46px;border-radius:12px;border:1px solid var(--c-bd);background:var(--c-bg);font-size:.9rem;line-height:1.65}
+.callout .co-ico{position:absolute;left:12px;top:11px;width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;font-size:13px;background:var(--c-ic);color:#fff}
+.callout .co-ttl{display:block;font-size:.66rem;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--c-tx);margin-bottom:2px}
+.callout p{margin:0!important}
+.callout.key{--c-bg:rgba(59,85,217,.07);--c-bd:rgba(59,85,217,.22);--c-ic:#3b55d9;--c-tx:#3b55d9}
+.callout.tip{--c-bg:rgba(22,163,74,.07);--c-bd:rgba(22,163,74,.22);--c-ic:#16a34a;--c-tx:#15803d}
+.callout.exam{--c-bg:rgba(217,119,6,.08);--c-bd:rgba(217,119,6,.25);--c-ic:#d97706;--c-tx:#b45309}
+.callout.warn{--c-bg:rgba(220,38,38,.06);--c-bd:rgba(220,38,38,.22);--c-ic:#dc2626;--c-tx:#b91c1c}
+.callout.note{--c-bg:var(--surf2);--c-bd:var(--bdr2);--c-ic:#64748b;--c-tx:var(--txt2)}
+[data-theme="dark"] .callout.key{--c-tx:#a5b4fc}[data-theme="dark"] .callout.tip{--c-tx:#86efac}
+[data-theme="dark"] .callout.exam{--c-tx:#fcd34d}[data-theme="dark"] .callout.warn{--c-tx:#fca5a5}
+.recap{margin:8px 0 4px;padding:12px 16px 10px;border-radius:12px;background:linear-gradient(135deg,var(--accg2),transparent);border:1px solid var(--bdr2)}
+.recap ul,.recap ol{margin:0!important}
+.recap li::marker{color:var(--acc)}
+
+/* ═══ MATHS ═══ */
+.bot-bbl .katex{font-size:1.06em}
+.bot-bbl .katex-display{margin:12px 0;padding:10px 12px;overflow-x:auto;overflow-y:hidden;border-radius:10px;background:var(--surf2);border:1px solid var(--bdr)}
+.bot-bbl.study .katex-display{background:linear-gradient(135deg,var(--accg),transparent)}
+mark.hl .katex{font-weight:600}
+
+/* ═══ STEP-BY-STEP ═══ */
+.step{position:relative;margin:10px 0;padding:10px 14px 10px 16px;border-radius:12px;border:1px solid var(--bdr2);background:var(--surf);transition:opacity .45s ease,transform .45s cubic-bezier(.2,.8,.2,1),max-height .5s ease}
+.step h2,.step h3,.step h4{display:flex;align-items:center;gap:10px;margin:2px 0 6px!important;padding-left:0!important;font-size:.95rem}
+.step h2::before,.step h3::before,.step h4::before{display:none}
+.step-no{flex-shrink:0;width:26px;height:26px;border-radius:50%;background:linear-gradient(135deg,var(--acc),#7c3aed);color:#fff;font-size:.76rem;font-weight:800;display:flex;align-items:center;justify-content:center;box-shadow:0 3px 10px rgba(59,85,217,.3)}
+.step>*:last-child{margin-bottom:2px!important}
+.step-hidden{display:none}
+.bot-bbl.has-steps{width:100%}
+.step-in{animation:stepIn .5s cubic-bezier(.2,.8,.2,1)}
+@keyframes stepIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.final-ans{margin:14px 0 6px;padding:14px 16px;border-radius:14px;border:1.5px solid rgba(34,197,94,.45);background:linear-gradient(135deg,rgba(34,197,94,.12),rgba(34,197,94,.03));box-shadow:0 6px 22px rgba(34,197,94,.12)}
+.final-ans h2,.final-ans h3,.final-ans h4{margin:0 0 4px!important;padding-left:0!important;font-size:.74rem!important;letter-spacing:.09em;text-transform:uppercase;color:#16a34a!important}
+.final-ans h2::before,.final-ans h3::before,.final-ans h4::before{display:none}
+.final-ans.step-in{animation:finalIn .7s cubic-bezier(.3,1.5,.5,1)}
+@keyframes finalIn{0%{opacity:0;transform:scale(.92)}60%{transform:scale(1.02)}100%{opacity:1;transform:none}}
+.step-bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0 2px;padding:10px 12px;border-radius:12px;background:var(--surf2);border:1px solid var(--bdr)}
+.step-dots{display:flex;gap:5px}
+.step-dots i{width:8px;height:8px;border-radius:50%;background:var(--mut);transition:background .3s,transform .3s}
+.step-dots i.on{background:var(--acc);transform:scale(1.2)}
+.step-count{font-size:.76rem;font-weight:600;color:var(--txt2);margin-right:auto}
+.step-bar .qz-btn{padding:7px 14px;font-size:.8rem}
+.step-bar.done{background:transparent;border-color:transparent;padding:4px 0}
+.callout.ans{--c-bg:rgba(34,197,94,.06);--c-bd:rgba(34,197,94,.3);--c-ic:#16a34a;--c-tx:#15803d;cursor:pointer}
+.callout.ans .co-body{filter:blur(7px);opacity:.6;max-height:90px;overflow:hidden;transition:filter .5s,opacity .5s,max-height .6s ease;user-select:none}
+.callout.ans.open{cursor:default}.callout.ans.open .co-body{filter:none;opacity:1;max-height:3000px;user-select:auto}
+.callout.ans:not(.open) .co-ttl::after{content:' — tap to reveal';text-transform:none;letter-spacing:0;font-weight:600;opacity:.8}
+
+/* ═══ FLASHCARDS ═══ */
+.fc{position:relative;width:min(560px,100%);margin-top:4px;border:1px solid var(--bdr2);border-radius:18px;background:var(--surf);box-shadow:var(--sh2);overflow:hidden;outline:none;animation:qzIn .55s cubic-bezier(.2,.9,.3,1.15)}
+.fc::before{content:'';position:absolute;inset:0 0 auto 0;height:3px;background:linear-gradient(90deg,#f59e0b,#ec4899,#8b5cf6,#f59e0b);background-size:300% 100%;animation:gradShift 6s linear infinite}
+.fc-head{display:flex;align-items:center;gap:12px;padding:16px 18px 10px}
+.fc-badge{width:40px;height:40px;border-radius:12px;background:linear-gradient(135deg,#f59e0b,#ec4899);display:flex;align-items:center;justify-content:center;font-size:19px;color:#fff;flex-shrink:0;box-shadow:0 6px 16px rgba(236,72,153,.28)}
+.fc-title{font-weight:700;font-size:1rem;color:var(--txt);line-height:1.3}
+.fc-meta{font-size:.72rem;color:var(--dim);margin-top:2px}
+.fc-stats{margin-left:auto;display:flex;gap:6px;flex-shrink:0}
+.fc-pill{font-size:.68rem;font-weight:700;padding:4px 9px;border-radius:999px;white-space:nowrap}
+.fc-pill.l{background:rgba(245,158,11,.14);color:#b45309}.fc-pill.k{background:rgba(34,197,94,.14);color:#15803d}
+[data-theme="dark"] .fc-pill.l{color:#fcd34d}[data-theme="dark"] .fc-pill.k{color:#86efac}
+.fc-prog{height:5px;margin:0 18px;border-radius:5px;background:var(--bdr);overflow:hidden}
+.fc-prog>span{display:block;height:100%;width:0;border-radius:5px;background:linear-gradient(90deg,#f59e0b,#22c55e);transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.fc-body{padding:16px 18px 18px}
+.fc-stage{perspective:1200px;height:230px;position:relative;touch-action:pan-y}
+.fc-card{position:absolute;inset:0;cursor:pointer;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.3,1.25,.5,1);will-change:transform}
+.fc-card.flip{transform:rotateY(180deg)}
+.fc-card.drag{transition:none}
+.fc-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:16px;padding:20px 22px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:auto;border:1.5px solid var(--bdr2);box-shadow:var(--sh1)}
+.fc-front{background:linear-gradient(160deg,var(--surf),var(--surf2))}
+.fc-back{transform:rotateY(180deg);background:linear-gradient(160deg,rgba(59,85,217,.08),rgba(139,92,246,.08));border-color:rgba(59,85,217,.3)}
+.fc-lbl{position:absolute;top:10px;left:14px;font-size:.62rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+.fc-txt{font-size:1.08rem;font-weight:600;color:var(--txt);line-height:1.5}
+.fc-back .fc-txt{font-size:.98rem;font-weight:500}
+.fc-tap{position:absolute;bottom:10px;left:0;right:0;font-size:.68rem;color:var(--dim);text-align:center}
+.fc-swipe{position:absolute;top:14px;font-size:.72rem;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:8px;opacity:0;transition:opacity .15s;z-index:3;pointer-events:none}
+.fc-swipe.l{left:14px;color:#dc2626;border:2px solid #dc2626;transform:rotate(-10deg)}
+.fc-swipe.r{right:14px;color:#16a34a;border:2px solid #16a34a;transform:rotate(10deg)}
+.fc-fly-l{transition:transform .38s ease-in,opacity .38s!important;transform:translateX(-140%) rotate(-18deg)!important;opacity:0}
+.fc-fly-r{transition:transform .38s ease-in,opacity .38s!important;transform:translateX(140%) rotate(18deg)!important;opacity:0}
+.fc-enter{animation:fcEnter .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes fcEnter{from{opacity:0;transform:translateY(18px) scale(.95)}to{opacity:1;transform:none}}
+.fc-acts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .3s,transform .3s}
+.fc-acts.show{opacity:1;transform:none;pointer-events:auto}
+.fc-btn{border:1.5px solid var(--bdr2);background:var(--surf);color:var(--txt);border-radius:11px;padding:10px 6px;font-size:.82rem;font-weight:700;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;transition:transform .15s,border-color .2s,background .2s}
+.fc-btn small{font-size:.64rem;font-weight:500;color:var(--dim)}
+.fc-btn:hover{transform:translateY(-2px)}
+.fc-btn.a:hover{border-color:#ef4444;background:rgba(239,68,68,.06)}
+.fc-btn.h:hover{border-color:#f59e0b;background:rgba(245,158,11,.07)}
+.fc-btn.g:hover{border-color:#22c55e;background:rgba(34,197,94,.07)}
+.fc-hint{text-align:center;font-size:.68rem;color:var(--dim);margin-top:10px}
+.fc-done{text-align:center;padding:10px 0 4px;animation:qzSlide .5s cubic-bezier(.2,.8,.2,1)}
+.fc-done .big{font-size:2.4rem;margin-bottom:6px;animation:popIn .5s ease}
+.fc-done h3{font-size:1.08rem;font-weight:700;color:var(--txt);margin-bottom:4px}
+.fc-done p{font-size:.84rem;color:var(--dim);margin-bottom:14px}
+
+/* ═══ MISTAKE NOTEBOOK ═══ */
+.tb-btn .badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font-size:.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--top)}
+.tb-btn .badge:empty{display:none}
+.tb-btn{overflow:visible}
+.mist-list{max-height:min(52vh,420px);overflow-y:auto;display:grid;gap:8px;margin:4px 0 16px;padding-right:2px}
+.mist-item{border:1px solid var(--bdr2);border-radius:11px;padding:10px 12px;font-size:.82rem;line-height:1.55;color:var(--txt2);text-align:left;animation:optIn .35s ease both}
+.mist-item b{color:var(--txt);display:block;margin-bottom:3px}
+.mist-item .ok{color:#16a34a;font-weight:600}
+.mist-item small{display:block;font-size:.68rem;color:var(--dim);margin-top:3px}
+.mist-empty{padding:26px 10px;text-align:center;color:var(--dim);font-size:.86rem;line-height:1.6}
+.qz.review::before{background:linear-gradient(90deg,#ef4444,#f59e0b,#ef4444);background-size:300% 100%}
+
+/* usage panel */
+.use-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.use-tile{border:1px solid var(--bdr2);border-radius:10px;padding:10px;text-align:center;background:var(--surf)}
+.use-tile b{display:block;font-size:1.25rem;font-weight:800;color:var(--txt)}
+.use-tile span{font-size:.66rem;color:var(--dim);line-height:1.3;display:block;margin-top:2px}
+.use-tile.g b{color:#16a34a}
+.use-sub{font-size:.72rem;color:var(--dim);margin-top:8px;line-height:1.5}
+.use-lim{margin-top:8px;border:1px solid var(--bdr);border-radius:9px;padding:6px 10px}
+.use-lim-h{font-size:.66rem;font-weight:700;text-transform:uppercase;letter-spacing:.06em;color:var(--dim);margin:2px 0 4px}
+.use-row{display:flex;justify-content:space-between;gap:8px;font-size:.72rem;color:var(--txt2);padding:3px 0;border-top:1px solid var(--bdr)}
+.use-row:first-of-type{border-top:none}.use-row b{color:var(--txt);white-space:nowrap}
 #confettiCv{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:1500}
 @media(max-width:520px){.qz-head{padding:15px 14px 10px}.qz-body{padding:12px 14px 15px}.qz-prog{margin:0 14px}.qz-dots{padding:10px 14px 0}.qz-hint{display:none}}
 </style>
@@ -889,6 +1024,7 @@ details.more[open]>summary::after{transform:rotate(-135deg)}
       <span class="tb-title" id="chattitle">New Chat</span>
       <div class="status-pill waking" id="statusPill" title="Server status"><div class="status-dot"></div><span class="pill-txt" id="statusTxt">Starting…</span></div>
       <button class="lang-badge" id="langBadge" onclick="openSP('general')" title="Language">EN-GB</button>
+      <button class="tb-btn" onclick="openMistakes()" title="Mistake notebook" aria-label="Mistake notebook"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 016.5 17H20V3H6.5A2.5 2.5 0 004 5.5v14z"/><path d="M4 19.5A2.5 2.5 0 006.5 22H20v-5"/><path d="M10 8l4 4M14 8l-4 4"/></svg><span class="badge" id="mistBadge"></span></button>
       <button class="tb-btn" onclick="openSP()" title="Settings" aria-label="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
       <button class="tb-btn" onclick="toggleTheme()" title="Toggle theme" aria-label="Toggle theme"><span class="th-ico" id="thico"></span></button>
     </div>
@@ -961,7 +1097,11 @@ details.more[open]>summary::after{transform:rotate(-135deg)}
         <div class="sp-sec">
           <h3 data-i18n="voice">Voice</h3>
           <div class="set-row"><div class="lbl"><span data-i18n="auto_read"></span></div><label class="tgl"><input type="checkbox" id="autoRead" onchange="onToggle('autoRead',this.checked)"><span class="tgl-sl"></span></label></div>
-          <select class="sp-select" id="voiceSel" onchange="saveVS()" style="margin:6px 0 8px"></select>
+          <div class="set-row"><div class="lbl"><span data-i18n="cloud_voice"></span><small data-i18n="cloud_voice_d"></small></div><label class="tgl"><input type="checkbox" id="cloudVoice" onchange="onToggle('cloudVoice',this.checked);updVoiceUI()"><span class="tgl-sl"></span></label></div>
+          <div class="set-row" id="vgRow"><div class="lbl" data-i18n="voice_type"></div>
+            <div class="pill-row" id="vgP"><button type="button" class="pill" data-v="male" data-i18n="male" onclick="setPill('voiceGender','male',this)"></button><button type="button" class="pill" data-v="female" data-i18n="female" onclick="setPill('voiceGender','female',this)"></button></div></div>
+          <div id="devVoiceRow"><div class="lbl" style="font-size:.78rem;color:var(--dim);margin-top:4px" data-i18n="device_voice"></div>
+          <select class="sp-select" id="voiceSel" onchange="saveVS()" style="margin:6px 0 8px"></select></div>
           <div class="set-row"><div class="lbl"><span data-i18n="speed">Speed</span> <span class="val" id="speedV">1.0x</span></div>
             <input class="sp-range" type="range" id="vSpeed" min="0.5" max="2" step="0.1" value="1" oninput="updSpeed(this.value)" style="width:150px"></div>
           <button type="button" class="sp-act-btn" data-i18n="preview" onclick="testVoice()">Preview voice</button>
@@ -970,6 +1110,8 @@ details.more[open]>summary::after{transform:rotate(-135deg)}
 
       <section class="sp-pane" data-pane="replies">
         <div class="sp-sec">
+          <div class="set-full"><div class="lbl"><span data-i18n="saver">Quota saver</span><small data-i18n="saver_d"></small></div>
+            <div class="pill-row" id="svP"><button type="button" class="pill" data-v="max" data-i18n="saver_max" onclick="setPill('saver','max',this)"></button><button type="button" class="pill" data-v="balanced" data-i18n="saver_bal" onclick="setPill('saver','balanced',this)"></button><button type="button" class="pill" data-v="quality" data-i18n="saver_q" onclick="setPill('saver','quality',this)"></button></div></div>
           <div class="set-row"><div class="lbl" data-i18n="tone">Tone</div>
             <div class="pill-row" id="toneP"><button type="button" class="pill" data-v="friendly" data-i18n="friendly" onclick="setPill('tone','friendly',this);"></button><button type="button" class="pill" data-v="casual" data-i18n="casual" onclick="setPill('tone','casual',this);"></button><button type="button" class="pill" data-v="formal" data-i18n="formal" onclick="setPill('tone','formal',this);"></button><button type="button" class="pill" data-v="concise" data-i18n="concise" onclick="setPill('tone','concise',this);"></button></div></div>
           <div class="set-row"><div class="lbl" data-i18n="length">Length</div>
@@ -1014,6 +1156,7 @@ details.more[open]>summary::after{transform:rotate(-135deg)}
       </section>
 
       <section class="sp-pane" data-pane="data">
+        <div class="sp-sec"><h3 data-i18n="use_title">Usage today</h3><div id="usageBox"></div></div>
         <div class="sp-sec">
           <button type="button" class="sp-act-btn" data-i18n="export" onclick="exportChats()">Export chats</button>
           <button type="button" class="sp-act-btn danger" data-i18n="clear" onclick="clearAll()">Clear all chats</button>
@@ -1163,7 +1306,7 @@ const SRC_GROUPS=['wire','india','biz','world','other'];
 const DEF_SOURCES=NEWS_SRCS.filter(s=>s.on).map(s=>s.id);
 const SEND_HINTS=true; // sends {search, domains, language} with each request so the backend can skip needless searches. Set false if your backend rejects unknown fields.
 
-const I18N={"en": {"settings": "Settings", "tab_general": "General", "tab_replies": "Replies", "tab_search": "News", "tab_data": "Data", "language": "Language", "lang_desc": "Replies, voice and microphone switch together.", "theme": "Theme", "light": "Light", "dark": "Dark", "text_size": "Text size", "small": "Small", "medium": "Medium", "large": "Large", "voice": "Voice", "auto_read": "Read replies aloud", "speed": "Speed", "preview": "Preview voice", "tone": "Tone", "friendly": "Friendly", "casual": "Casual", "formal": "Formal", "concise": "Concise", "length": "Length", "short": "Short", "standard": "Standard", "detailed": "Detailed", "use_emoji": "Use emojis", "follow": "Suggest follow-up questions", "tables": "Tables for comparisons", "more": "More options", "xcode": "Explain code", "stepmath": "Step-by-step maths", "fmtnum": "Indian number format (1,00,000)", "proctx": "Add background context", "render_md": "Format text (markdown)", "timestamps": "Show time on messages", "enter_send": "Enter key sends", "autoscroll": "Auto-scroll", "autotitle": "Auto-name chats", "autotitle_d": "Uses one extra request per chat", "charcount": "Character counter", "pitch": "Pitch", "volume": "Volume", "web_search": "Web search", "web_search_d": "Look up current information", "show_src": "Show source links", "news_depth": "News detail", "brief": "Brief", "indepth": "In-depth", "trusted_src": "Trusted news sources", "src_hint": "Only ticked sources are used. The rest stay off to save searches.", "reset_trusted": "Reset to trusted", "images": "Images", "vision_full": "Recognise objects in photos", "vision_full_d": "One-time ~250 MB download, then free and offline. Text reading (OCR) is always on.", "export": "Export chats", "clear": "Clear all chats", "new_chat": "New conversation", "recent": "Recent chats", "online": "Online", "placeholder": "Message Zippy...", "hint": "Enter to send · Shift+Enter for new line · 📎 attach images & text files", "empty_h": "What can I help with?", "empty_p": "Ask anything — news, research, coding, maths, files, or just a conversation.", "chip_news": "📰 India News", "chip_cmp": "📊 Compare", "chip_prob": "🌧 Probability", "chip_ai": "🤖 ML/AI", "chip_ideas": "💡 Ideas", "chip_mkts": "📈 Markets", "listening": "Listening…", "lang_set": "Language changed", "on_count": "{n} on", "grp_wire": "Wire services & official", "grp_india": "India", "grp_biz": "Business", "grp_world": "World", "grp_other": "Sports & science", "analysing": "Analysing image…", "reading_text": "Reading text…", "downloading": "Loading model", "ready": "Ready", "img_fail": "Could not analyse this image right now. Please retry.", "img_text_only": "Full analysis busy - read the text in the photo only", "test_say": "Hello, I am Zippy AI. I can search the web, read documents and help you in many languages.", "waking": "Starting…", "offline": "Offline", "w_waking": "Starting the server…", "w_waking_sub": "The free server was asleep. The first message can take up to a minute ({s}s)", "w_think": "Thinking…", "w_search": "Searching the web…", "w_write": "Writing the answer…", "w_look": "Looking at your image…", "w_read": "Reading details and text…", "w_quiz": "Preparing your quiz…", "w_quiz2": "Checking every answer…", "w_ocr": "Reading the text in your photo…", "w_secs": "{s}s", "w_busy": "Finding a free AI model for you…", "w_busy2": "Lots of people are chatting — still working on it…", "soft_fail": "Zippy needs a little more time right now. Tap Retry and it will pick up where it left off.", "img_retrying": "The free painters are busy — trying again automatically…", "img_soft": "This one is taking longer than usual. Tap Regenerate to try again.", "img_head": "Image generation", "img_start": "Warming up the image engine…", "img_elapsed": "{s}s elapsed", "img_fail_gen": "Could not create the image. Tap Regenerate.", "img_saved_missing": "This image is not saved on this device. Tap Regenerate to paint it again.", "regen": "Regenerate", "download": "Download", "prep_img": "Preparing…", "qz_of": "Question {i} of {n}", "qz_next": "Next", "qz_finish": "See results", "qz_keys": "Keys: A–D · Enter", "qz_correct": "Correct!", "qz_wrong": "Not quite. The answer is", "qz_retry": "Try again", "qz_review": "Review answers", "qz_score": "Score", "qz_r_great": "Outstanding!", "qz_r_good": "Great job!", "qz_r_ok": "Good effort!", "qz_r_low": "Keep practising!", "qz_r_sub": "You got {c} of {n} correct.", "qz_qs": "{n} questions", "your_ans": "Your answer", "right_ans": "Correct answer"}, "ta": {"settings": "அமைப்புகள்", "tab_general": "பொது", "tab_replies": "பதில்கள்", "tab_search": "செய்தி", "tab_data": "தரவு", "language": "மொழி", "lang_desc": "பதில், குரல், மைக் ஒன்றாக மாறும்.", "theme": "தீம்", "light": "வெளிச்சம்", "dark": "இருள்", "text_size": "எழுத்து அளவு", "small": "சிறியது", "medium": "நடுத்தரம்", "large": "பெரியது", "voice": "குரல்", "auto_read": "பதில்களை உரக்கப் படி", "speed": "வேகம்", "preview": "குரலைக் கேள்", "tone": "பாணி", "friendly": "நட்பு", "casual": "இயல்பு", "formal": "முறையான", "concise": "சுருக்கம்", "length": "நீளம்", "short": "குறுகியது", "standard": "சாதாரணம்", "detailed": "விரிவானது", "use_emoji": "எமோஜி பயன்படுத்து", "follow": "தொடர் கேள்விகளை பரிந்துரை", "tables": "ஒப்பீட்டிற்கு அட்டவணை", "more": "மேலும் விருப்பங்கள்", "xcode": "கோடை விளக்கு", "stepmath": "கணக்கு படிப்படியாக", "fmtnum": "இந்திய எண் வடிவம் (1,00,000)", "proctx": "பின்னணி தகவல் சேர்", "render_md": "உரை வடிவமைப்பு (markdown)", "timestamps": "செய்தியில் நேரம் காட்டு", "enter_send": "Enter அழுத்தினால் அனுப்பு", "autoscroll": "தானாக நகர்த்து", "autotitle": "உரையாடலுக்கு தானாகப் பெயரிடு", "autotitle_d": "ஒவ்வொரு உரையாடலுக்கும் ஒரு கூடுதல் கோரிக்கை", "charcount": "எழுத்து எண்ணிக்கை", "pitch": "சுருதி", "volume": "ஒலி அளவு", "web_search": "இணையத் தேடல்", "web_search_d": "நடப்புத் தகவலைத் தேடும்", "show_src": "மூல இணைப்புகளைக் காட்டு", "news_depth": "செய்தி விவரம்", "brief": "சுருக்கம்", "indepth": "ஆழமாக", "trusted_src": "நம்பகமான செய்தி மூலங்கள்", "src_hint": "டிக் செய்தவை மட்டுமே பயன்படும். மற்றவை தேடலைச் சேமிக்க அணைந்திருக்கும்.", "reset_trusted": "நம்பகமானவற்றுக்கு மீட்டமை", "images": "படங்கள்", "vision_full": "புகைப்படத்தில் பொருட்களை அடையாளம் காண்", "vision_full_d": "ஒருமுறை ~250 MB பதிவிறக்கம், பின் இலவசம். எழுத்து வாசிப்பு (OCR) எப்போதும் இயங்கும்.", "export": "உரையாடல்களை ஏற்றுமதி செய்", "clear": "அனைத்தையும் அழி", "new_chat": "புதிய உரையாடல்", "recent": "சமீபத்தியவை", "online": "ஆன்லைன்", "placeholder": "Zippy-க்கு செய்தி...", "hint": "அனுப்ப Enter · புதிய வரி Shift+Enter · 📎 படம்/உரை கோப்பு இணை", "empty_h": "நான் எப்படி உதவலாம்?", "empty_p": "செய்தி, ஆராய்ச்சி, கோடிங், கணிதம் என எதையும் கேளுங்கள்.", "chip_news": "📰 இந்திய செய்தி", "chip_cmp": "📊 ஒப்பீடு", "chip_prob": "🌧 நிகழ்தகவு", "chip_ai": "🤖 AI", "chip_ideas": "💡 யோசனைகள்", "chip_mkts": "📈 சந்தை", "listening": "கேட்கிறேன்…", "lang_set": "மொழி மாற்றப்பட்டது", "on_count": "{n} இயக்கத்தில்", "grp_wire": "செய்தி நிறுவனங்கள் & அரசு", "grp_india": "இந்தியா", "grp_biz": "வணிகம்", "grp_world": "உலகம்", "grp_other": "விளையாட்டு & அறிவியல்", "analysing": "படத்தை ஆராய்கிறது…", "reading_text": "எழுத்தை வாசிக்கிறது…", "downloading": "மாடல் ஏற்றுகிறது", "ready": "தயார்", "test_say": "வணக்கம், நான் Zippy AI. இணையத்தில் தேடி உங்களுக்கு உதவுவேன்.", "waking": "தொடங்குகிறது…", "offline": "ஆஃப்லைன்", "w_waking": "சர்வர் தொடங்குகிறது…", "w_waking_sub": "இலவச சர்வர் தூக்கத்திலிருந்து எழுகிறது. முதல் செய்திக்கு ஒரு நிமிடம் ஆகலாம் ({s}வி)", "w_think": "யோசிக்கிறது…", "w_search": "இணையத்தில் தேடுகிறது…", "w_write": "பதில் எழுதுகிறது…", "w_look": "உங்கள் படத்தைப் பார்க்கிறது…", "w_quiz": "வினாடி வினா தயாராகிறது…", "qz_next": "அடுத்து", "qz_finish": "முடிவுகள்", "qz_correct": "சரி!", "qz_retry": "மீண்டும்", "regen": "மீண்டும் உருவாக்கு"}, "hi": {"settings": "सेटिंग्स", "tab_general": "सामान्य", "tab_replies": "जवाब", "tab_search": "समाचार", "tab_data": "डेटा", "language": "भाषा", "lang_desc": "जवाब, आवाज़ और माइक साथ में बदलते हैं।", "theme": "थीम", "light": "हल्का", "dark": "गहरा", "text_size": "अक्षर का आकार", "small": "छोटा", "medium": "मध्यम", "large": "बड़ा", "voice": "आवाज़", "auto_read": "जवाब बोलकर सुनाएँ", "speed": "गति", "preview": "आवाज़ सुनें", "tone": "अंदाज़", "friendly": "दोस्ताना", "casual": "सहज", "formal": "औपचारिक", "concise": "संक्षिप्त", "length": "लंबाई", "short": "छोटा", "standard": "सामान्य", "detailed": "विस्तृत", "use_emoji": "इमोजी का उपयोग", "follow": "अगले सवाल सुझाएँ", "tables": "तुलना के लिए तालिका", "more": "और विकल्प", "xcode": "कोड समझाएँ", "stepmath": "गणित चरण-दर-चरण", "fmtnum": "भारतीय संख्या प्रारूप (1,00,000)", "proctx": "पृष्ठभूमि जानकारी जोड़ें", "render_md": "टेक्स्ट फ़ॉर्मेटिंग (markdown)", "timestamps": "संदेश पर समय दिखाएँ", "enter_send": "Enter से भेजें", "autoscroll": "अपने-आप स्क्रॉल", "autotitle": "चैट को अपने-आप नाम दें", "autotitle_d": "हर चैट पर एक अतिरिक्त अनुरोध लगता है", "charcount": "अक्षर गिनती", "pitch": "पिच", "volume": "वॉल्यूम", "web_search": "वेब खोज", "web_search_d": "ताज़ा जानकारी खोजें", "show_src": "स्रोत लिंक दिखाएँ", "news_depth": "समाचार का विवरण", "brief": "संक्षिप्त", "indepth": "गहराई से", "trusted_src": "भरोसेमंद समाचार स्रोत", "src_hint": "केवल चुने हुए स्रोत इस्तेमाल होते हैं। बाकी खोज बचाने के लिए बंद रहते हैं।", "reset_trusted": "भरोसेमंद पर रीसेट करें", "images": "चित्र", "vision_full": "फ़ोटो में वस्तुएँ पहचानें", "vision_full_d": "एक बार ~250 MB डाउनलोड, फिर मुफ़्त। टेक्स्ट पढ़ना (OCR) हमेशा चालू रहता है।", "export": "चैट निर्यात करें", "clear": "सभी चैट मिटाएँ", "new_chat": "नई बातचीत", "recent": "हाल की चैट", "online": "ऑनलाइन", "placeholder": "Zippy को संदेश लिखें...", "hint": "भेजने के लिए Enter · नई पंक्ति के लिए Shift+Enter · 📎 फ़ाइल जोड़ें", "empty_h": "मैं कैसे मदद करूँ?", "empty_p": "समाचार, शोध, कोडिंग, गणित — कुछ भी पूछें।", "chip_news": "📰 भारत समाचार", "chip_cmp": "📊 तुलना", "chip_prob": "🌧 संभावना", "chip_ai": "🤖 AI", "chip_ideas": "💡 आइडिया", "chip_mkts": "📈 बाज़ार", "listening": "सुन रहा हूँ…", "lang_set": "भाषा बदली गई", "on_count": "{n} चालू", "grp_wire": "एजेंसी व सरकारी", "grp_india": "भारत", "grp_biz": "व्यापार", "grp_world": "विश्व", "grp_other": "खेल व विज्ञान", "analysing": "चित्र का विश्लेषण…", "reading_text": "टेक्स्ट पढ़ रहा है…", "downloading": "मॉडल लोड हो रहा है", "ready": "तैयार", "test_say": "नमस्ते, मैं Zippy AI हूँ। मैं वेब पर खोजकर आपकी मदद कर सकता हूँ।", "waking": "शुरू हो रहा है…", "offline": "ऑफ़लाइन", "w_waking": "सर्वर शुरू हो रहा है…", "w_waking_sub": "मुफ़्त सर्वर सो रहा था। पहले संदेश में एक मिनट लग सकता है ({s}से)", "w_think": "सोच रहा है…", "w_search": "वेब पर खोज रहा है…", "w_write": "जवाब लिख रहा है…", "w_look": "आपकी तस्वीर देख रहा है…", "w_quiz": "क्विज़ तैयार हो रहा है…", "qz_next": "अगला", "qz_finish": "परिणाम देखें", "qz_correct": "सही!", "qz_retry": "फिर से", "regen": "फिर से बनाएँ"}, "te": {"settings": "సెట్టింగ్స్", "tab_general": "సాధారణం", "tab_replies": "సమాధానాలు", "tab_search": "వార్తలు", "tab_data": "డేటా", "language": "భాష", "lang_desc": "సమాధానం, వాయిస్, మైక్ కలిపి మారతాయి.", "theme": "థీమ్", "light": "లైట్", "dark": "డార్క్", "text_size": "అక్షరాల పరిమాణం", "small": "చిన్నది", "medium": "మధ్యస్థం", "large": "పెద్దది", "voice": "వాయిస్", "auto_read": "సమాధానాలను చదివి వినిపించు", "speed": "వేగం", "preview": "వాయిస్ వినండి", "tone": "శైలి", "friendly": "స్నేహపూర్వకం", "casual": "సాధారణం", "formal": "అధికారికం", "concise": "క్లుప్తంగా", "length": "నిడివి", "short": "చిన్నది", "standard": "సాధారణం", "detailed": "వివరంగా", "trusted_src": "నమ్మదగిన వార్తా మూలాలు", "new_chat": "కొత్త సంభాషణ", "recent": "ఇటీవలివి", "online": "ఆన్‌లైన్", "placeholder": "Zippyకి సందేశం...", "empty_h": "నేను ఎలా సహాయం చేయగలను?", "empty_p": "వార్తలు, పరిశోధన, కోడింగ్, లెక్కలు — ఏదైనా అడగండి.", "listening": "వింటున్నాను…", "lang_set": "భాష మార్చబడింది", "test_say": "నమస్కారం, నేను Zippy AI."}, "kn": {"settings": "ಸೆಟ್ಟಿಂಗ್ಸ್", "tab_general": "ಸಾಮಾನ್ಯ", "tab_replies": "ಉತ್ತರಗಳು", "tab_search": "ಸುದ್ದಿ", "tab_data": "ಡೇಟಾ", "language": "ಭಾಷೆ", "lang_desc": "ಉತ್ತರ, ಧ್ವನಿ, ಮೈಕ್ ಒಟ್ಟಿಗೆ ಬದಲಾಗುತ್ತವೆ.", "theme": "ಥೀಮ್", "light": "ಲೈಟ್", "dark": "ಡಾರ್ಕ್", "text_size": "ಅಕ್ಷರ ಗಾತ್ರ", "small": "ಚಿಕ್ಕದು", "medium": "ಮಧ್ಯಮ", "large": "ದೊಡ್ಡದು", "voice": "ಧ್ವನಿ", "auto_read": "ಉತ್ತರಗಳನ್ನು ಓದಿ ಹೇಳು", "speed": "ವೇಗ", "preview": "ಧ್ವನಿ ಕೇಳಿ", "tone": "ಶೈಲಿ", "friendly": "ಸ್ನೇಹಪರ", "casual": "ಸಾಮಾನ್ಯ", "formal": "ಔಪಚಾರಿಕ", "concise": "ಸಂಕ್ಷಿಪ್ತ", "length": "ಉದ್ದ", "short": "ಚಿಕ್ಕದು", "standard": "ಸಾಮಾನ್ಯ", "detailed": "ವಿವರವಾಗಿ", "trusted_src": "ವಿಶ್ವಾಸಾರ್ಹ ಸುದ್ದಿ ಮೂಲಗಳು", "new_chat": "ಹೊಸ ಸಂಭಾಷಣೆ", "recent": "ಇತ್ತೀಚಿನವು", "online": "ಆನ್‌ಲೈನ್", "placeholder": "Zippy ಗೆ ಸಂದೇಶ...", "empty_h": "ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?", "empty_p": "ಸುದ್ದಿ, ಸಂಶೋಧನೆ, ಕೋಡಿಂಗ್, ಗಣಿತ — ಏನಾದರೂ ಕೇಳಿ.", "listening": "ಕೇಳುತ್ತಿದ್ದೇನೆ…", "lang_set": "ಭಾಷೆ ಬದಲಾಯಿಸಲಾಗಿದೆ", "test_say": "ನಮಸ್ಕಾರ, ನಾನು Zippy AI."}, "ml": {"settings": "ക്രമീകരണങ്ങൾ", "tab_general": "പൊതുവായത്", "tab_replies": "മറുപടികൾ", "tab_search": "വാർത്ത", "tab_data": "ഡാറ്റ", "language": "ഭാഷ", "lang_desc": "മറുപടി, ശബ്ദം, മൈക്ക് ഒരുമിച്ച് മാറും.", "theme": "തീം", "light": "ലൈറ്റ്", "dark": "ഡാർക്ക്", "text_size": "അക്ഷര വലുപ്പം", "small": "ചെറുത്", "medium": "ഇടത്തരം", "large": "വലുത്", "voice": "ശബ്ദം", "auto_read": "മറുപടികൾ വായിച്ചു കേൾപ്പിക്കുക", "speed": "വേഗത", "preview": "ശബ്ദം കേൾക്കുക", "tone": "ശൈലി", "friendly": "സൗഹൃദം", "casual": "സാധാരണം", "formal": "ഔപചാരികം", "concise": "ചുരുക്കം", "length": "ദൈർഘ്യം", "short": "ചെറുത്", "standard": "സാധാരണം", "detailed": "വിശദമായി", "trusted_src": "വിശ്വസനീയ വാർത്താ ഉറവിടങ്ങൾ", "new_chat": "പുതിയ സംഭാഷണം", "recent": "സമീപകാലം", "online": "ഓൺലൈൻ", "placeholder": "Zippy-ക്ക് സന്ദേശം...", "empty_h": "ഞാൻ എങ്ങനെ സഹായിക്കണം?", "empty_p": "വാർത്ത, ഗവേഷണം, കോഡിംഗ്, ഗണിതം — എന്തും ചോദിക്കൂ.", "listening": "കേൾക്കുന്നു…", "lang_set": "ഭാഷ മാറ്റി", "test_say": "നമസ്കാരം, ഞാൻ Zippy AI ആണ്."}, "fr": {"settings": "Paramètres", "tab_general": "Général", "tab_replies": "Réponses", "tab_search": "Actualités", "tab_data": "Données", "language": "Langue", "lang_desc": "Réponses, voix et micro changent ensemble.", "theme": "Thème", "light": "Clair", "dark": "Sombre", "text_size": "Taille du texte", "small": "Petit", "medium": "Moyen", "large": "Grand", "voice": "Voix", "auto_read": "Lire les réponses à voix haute", "speed": "Vitesse", "preview": "Écouter la voix", "tone": "Ton", "friendly": "Amical", "casual": "Décontracté", "formal": "Formel", "concise": "Concis", "length": "Longueur", "short": "Court", "standard": "Standard", "detailed": "Détaillé", "trusted_src": "Sources d'actualité fiables", "new_chat": "Nouvelle conversation", "recent": "Récentes", "online": "En ligne", "placeholder": "Écrire à Zippy...", "hint": "Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne", "empty_h": "Comment puis-je aider ?", "empty_p": "Actualités, recherche, code, maths — demandez ce que vous voulez.", "listening": "J'écoute…", "lang_set": "Langue modifiée", "test_say": "Bonjour, je suis Zippy AI."}, "es": {"settings": "Ajustes", "tab_general": "General", "tab_replies": "Respuestas", "tab_search": "Noticias", "tab_data": "Datos", "language": "Idioma", "lang_desc": "Respuesta, voz y micrófono cambian juntos.", "theme": "Tema", "light": "Claro", "dark": "Oscuro", "text_size": "Tamaño del texto", "small": "Pequeño", "medium": "Mediano", "large": "Grande", "voice": "Voz", "auto_read": "Leer respuestas en voz alta", "speed": "Velocidad", "preview": "Escuchar voz", "tone": "Tono", "friendly": "Amistoso", "casual": "Informal", "formal": "Formal", "concise": "Conciso", "length": "Longitud", "short": "Corta", "standard": "Estándar", "detailed": "Detallada", "trusted_src": "Fuentes de noticias fiables", "new_chat": "Nueva conversación", "recent": "Recientes", "online": "En línea", "placeholder": "Escribe a Zippy...", "hint": "Intro para enviar · Mayús+Intro para nueva línea", "empty_h": "¿En qué puedo ayudarte?", "empty_p": "Noticias, investigación, código, mates — pregunta lo que quieras.", "listening": "Escuchando…", "lang_set": "Idioma cambiado", "test_say": "Hola, soy Zippy AI."}};
+const I18N={"en": {"settings": "Settings", "tab_general": "General", "tab_replies": "Replies", "tab_search": "News", "tab_data": "Data", "language": "Language", "lang_desc": "Replies, voice and microphone switch together.", "theme": "Theme", "light": "Light", "dark": "Dark", "text_size": "Text size", "small": "Small", "medium": "Medium", "large": "Large", "voice": "Voice", "auto_read": "Read replies aloud", "speed": "Speed", "preview": "Preview voice", "tone": "Tone", "friendly": "Friendly", "casual": "Casual", "formal": "Formal", "concise": "Concise", "length": "Length", "short": "Short", "standard": "Standard", "detailed": "Detailed", "use_emoji": "Use emojis", "follow": "Suggest follow-up questions", "tables": "Tables for comparisons", "more": "More options", "xcode": "Explain code", "stepmath": "Step-by-step maths", "fmtnum": "Indian number format (1,00,000)", "proctx": "Add background context", "render_md": "Format text (markdown)", "timestamps": "Show time on messages", "enter_send": "Enter key sends", "autoscroll": "Auto-scroll", "autotitle": "Auto-name chats", "autotitle_d": "Uses one extra request per chat", "charcount": "Character counter", "pitch": "Pitch", "volume": "Volume", "web_search": "Web search", "web_search_d": "Look up current information", "show_src": "Show source links", "news_depth": "News detail", "brief": "Brief", "indepth": "In-depth", "trusted_src": "Trusted news sources", "src_hint": "Only ticked sources are used. The rest stay off to save searches.", "reset_trusted": "Reset to trusted", "images": "Images", "vision_full": "Recognise objects in photos", "vision_full_d": "One-time ~250 MB download, then free and offline. Text reading (OCR) is always on.", "export": "Export chats", "clear": "Clear all chats", "new_chat": "New conversation", "recent": "Recent chats", "online": "Online", "placeholder": "Message Zippy...", "hint": "Enter to send · Shift+Enter for new line · 📎 attach images & text files", "empty_h": "What can I help with?", "empty_p": "Ask anything — news, research, coding, maths, files, or just a conversation.", "chip_news": "📰 India News", "chip_cmp": "📊 Compare", "chip_prob": "🌧 Probability", "chip_ai": "🤖 ML/AI", "chip_ideas": "💡 Ideas", "chip_mkts": "📈 Markets", "listening": "Listening…", "lang_set": "Language changed", "on_count": "{n} on", "grp_wire": "Wire services & official", "grp_india": "India", "grp_biz": "Business", "grp_world": "World", "grp_other": "Sports & science", "analysing": "Analysing image…", "reading_text": "Reading text…", "downloading": "Loading model", "ready": "Ready", "img_fail": "Could not analyse this image right now. Please retry.", "img_text_only": "Full analysis busy - read the text in the photo only", "test_say": "Hello, I am Zippy AI. I can search the web, read documents and help you in many languages.", "waking": "Starting…", "offline": "Offline", "w_waking": "Starting the server…", "w_waking_sub": "The free server was asleep. The first message can take up to a minute ({s}s)", "w_think": "Thinking…", "w_search": "Searching the web…", "w_write": "Writing the answer…", "w_look": "Looking at your image…", "w_read": "Reading details and text…", "w_quiz": "Preparing your quiz…", "w_quiz2": "Checking every answer…", "w_ocr": "Reading the text in your photo…", "w_secs": "{s}s", "w_busy": "Finding a free AI model for you…", "w_busy2": "Lots of people are chatting — still working on it…", "soft_fail": "Zippy needs a little more time right now. Tap Retry and it will pick up where it left off.", "img_retrying": "The free painters are busy — trying again automatically…", "img_soft": "This one is taking longer than usual. Tap Regenerate to try again.", "img_head": "Image generation", "img_start": "Warming up the image engine…", "img_elapsed": "{s}s elapsed", "img_fail_gen": "Could not create the image. Tap Regenerate.", "img_saved_missing": "This image is not saved on this device. Tap Regenerate to paint it again.", "regen": "Regenerate", "download": "Download", "prep_img": "Preparing…", "qz_of": "Question {i} of {n}", "qz_next": "Next", "qz_finish": "See results", "qz_keys": "Keys: A–D · Enter", "qz_correct": "Correct!", "qz_wrong": "Not quite. The answer is", "qz_retry": "Try again", "qz_review": "Review answers", "qz_score": "Score", "qz_r_great": "Outstanding!", "qz_r_good": "Great job!", "qz_r_ok": "Good effort!", "qz_r_low": "Keep practising!", "qz_r_sub": "You got {c} of {n} correct.", "qz_qs": "{n} questions", "your_ans": "Your answer", "right_ans": "Correct answer", "local_answer": "Answered on your device — no server or quota used.", "saver": "Quota saver", "saver_d": "Max saving uses small fast models for simple chat, sends history only for follow-ups and keeps answers tight.", "saver_max": "Max saving", "saver_bal": "Balanced", "saver_q": "Best quality", "use_title": "Usage today", "use_ai": "AI answers", "use_free": "free answers (no quota)", "use_pct": "answered free", "use_detail": "On this device: {s} saved answers reused · {l} answered on device · ~{k}k tokens sent", "use_loading": "Checking the server…", "use_server": "Server today: {a} AI calls · {s} saved answers reused · ~{k}k tokens · {x} calls skipped (limit nearly reached)", "use_left": "Requests left today (as reported by the provider)", "use_offline": "Server stats unavailable right now.", "saved_answer": "Saved answer — shown instantly, no quota used. Tap Retry for a fresh one.", "show_all": "Show all", "next_step": "Next step", "step_of": "Step {i} of {n}", "solved": "Solved ✓", "similar_q": "Similar question", "similar_prompt": "Give me one similar practice question (answer hidden) for:", "w_cards": "Making your flashcards…", "w_solve": "Working it out step by step…", "based_on": "Based on", "cloud_voice": "Natural voice", "cloud_voice_d": "Same human-like voice on every device", "voice_type": "Voice", "male": "Male", "female": "Female", "device_voice": "Device voice (used when natural voice is off)", "mist_title": "Mistake notebook", "mist_sub": "{n} questions you got wrong. Get each right twice in revision to clear it.", "mist_how": "Questions you get wrong in quizzes are saved here automatically.", "mist_empty": "No mistakes saved yet. Take a quiz — any question you get wrong will appear here for revision.", "mist_empty_short": "No mistakes saved yet", "mist_revise": "Revise as quiz", "mist_clear": "Clear all", "mist_clear_q": "Delete all saved mistakes?", "mist_quiz": "Revise my mistakes", "mist_missed": "missed {n} times", "fc_meta": "{n} cards · {d} to study now", "fc_learning": "{n} learning", "fc_known": "{n} known", "fc_q": "Question", "fc_a": "Answer", "fc_tap": "Tap to flip", "fc_again": "Again", "fc_again_s": "show soon", "fc_hard": "Hard", "fc_hard_s": "tomorrow", "fc_good": "Got it", "fc_good_s": "in {d} day(s)", "fc_keys": "Tap or Space to flip · swipe ← again · → got it · keys 1 2 3", "fc_done": "Session complete!", "fc_done_sub": "You know {k} of {n} cards. Come back later — due cards will be ready.", "fc_again_all": "Study all again", "fc_shuffle": "Shuffle", "fc_caught": "All caught up!", "fc_next": "Next review in about {d} day(s).", "fc_anyway": "Study anyway"}, "ta": {"settings": "அமைப்புகள்", "tab_general": "பொது", "tab_replies": "பதில்கள்", "tab_search": "செய்தி", "tab_data": "தரவு", "language": "மொழி", "lang_desc": "பதில், குரல், மைக் ஒன்றாக மாறும்.", "theme": "தீம்", "light": "வெளிச்சம்", "dark": "இருள்", "text_size": "எழுத்து அளவு", "small": "சிறியது", "medium": "நடுத்தரம்", "large": "பெரியது", "voice": "குரல்", "auto_read": "பதில்களை உரக்கப் படி", "speed": "வேகம்", "preview": "குரலைக் கேள்", "tone": "பாணி", "friendly": "நட்பு", "casual": "இயல்பு", "formal": "முறையான", "concise": "சுருக்கம்", "length": "நீளம்", "short": "குறுகியது", "standard": "சாதாரணம்", "detailed": "விரிவானது", "use_emoji": "எமோஜி பயன்படுத்து", "follow": "தொடர் கேள்விகளை பரிந்துரை", "tables": "ஒப்பீட்டிற்கு அட்டவணை", "more": "மேலும் விருப்பங்கள்", "xcode": "கோடை விளக்கு", "stepmath": "கணக்கு படிப்படியாக", "fmtnum": "இந்திய எண் வடிவம் (1,00,000)", "proctx": "பின்னணி தகவல் சேர்", "render_md": "உரை வடிவமைப்பு (markdown)", "timestamps": "செய்தியில் நேரம் காட்டு", "enter_send": "Enter அழுத்தினால் அனுப்பு", "autoscroll": "தானாக நகர்த்து", "autotitle": "உரையாடலுக்கு தானாகப் பெயரிடு", "autotitle_d": "ஒவ்வொரு உரையாடலுக்கும் ஒரு கூடுதல் கோரிக்கை", "charcount": "எழுத்து எண்ணிக்கை", "pitch": "சுருதி", "volume": "ஒலி அளவு", "web_search": "இணையத் தேடல்", "web_search_d": "நடப்புத் தகவலைத் தேடும்", "show_src": "மூல இணைப்புகளைக் காட்டு", "news_depth": "செய்தி விவரம்", "brief": "சுருக்கம்", "indepth": "ஆழமாக", "trusted_src": "நம்பகமான செய்தி மூலங்கள்", "src_hint": "டிக் செய்தவை மட்டுமே பயன்படும். மற்றவை தேடலைச் சேமிக்க அணைந்திருக்கும்.", "reset_trusted": "நம்பகமானவற்றுக்கு மீட்டமை", "images": "படங்கள்", "vision_full": "புகைப்படத்தில் பொருட்களை அடையாளம் காண்", "vision_full_d": "ஒருமுறை ~250 MB பதிவிறக்கம், பின் இலவசம். எழுத்து வாசிப்பு (OCR) எப்போதும் இயங்கும்.", "export": "உரையாடல்களை ஏற்றுமதி செய்", "clear": "அனைத்தையும் அழி", "new_chat": "புதிய உரையாடல்", "recent": "சமீபத்தியவை", "online": "ஆன்லைன்", "placeholder": "Zippy-க்கு செய்தி...", "hint": "அனுப்ப Enter · புதிய வரி Shift+Enter · 📎 படம்/உரை கோப்பு இணை", "empty_h": "நான் எப்படி உதவலாம்?", "empty_p": "செய்தி, ஆராய்ச்சி, கோடிங், கணிதம் என எதையும் கேளுங்கள்.", "chip_news": "📰 இந்திய செய்தி", "chip_cmp": "📊 ஒப்பீடு", "chip_prob": "🌧 நிகழ்தகவு", "chip_ai": "🤖 AI", "chip_ideas": "💡 யோசனைகள்", "chip_mkts": "📈 சந்தை", "listening": "கேட்கிறேன்…", "lang_set": "மொழி மாற்றப்பட்டது", "on_count": "{n} இயக்கத்தில்", "grp_wire": "செய்தி நிறுவனங்கள் & அரசு", "grp_india": "இந்தியா", "grp_biz": "வணிகம்", "grp_world": "உலகம்", "grp_other": "விளையாட்டு & அறிவியல்", "analysing": "படத்தை ஆராய்கிறது…", "reading_text": "எழுத்தை வாசிக்கிறது…", "downloading": "மாடல் ஏற்றுகிறது", "ready": "தயார்", "test_say": "வணக்கம், நான் Zippy AI. இணையத்தில் தேடி உங்களுக்கு உதவுவேன்.", "waking": "தொடங்குகிறது…", "offline": "ஆஃப்லைன்", "w_waking": "சர்வர் தொடங்குகிறது…", "w_waking_sub": "இலவச சர்வர் தூக்கத்திலிருந்து எழுகிறது. முதல் செய்திக்கு ஒரு நிமிடம் ஆகலாம் ({s}வி)", "w_think": "யோசிக்கிறது…", "w_search": "இணையத்தில் தேடுகிறது…", "w_write": "பதில் எழுதுகிறது…", "w_look": "உங்கள் படத்தைப் பார்க்கிறது…", "w_quiz": "வினாடி வினா தயாராகிறது…", "qz_next": "அடுத்து", "qz_finish": "முடிவுகள்", "qz_correct": "சரி!", "qz_retry": "மீண்டும்", "regen": "மீண்டும் உருவாக்கு"}, "hi": {"settings": "सेटिंग्स", "tab_general": "सामान्य", "tab_replies": "जवाब", "tab_search": "समाचार", "tab_data": "डेटा", "language": "भाषा", "lang_desc": "जवाब, आवाज़ और माइक साथ में बदलते हैं।", "theme": "थीम", "light": "हल्का", "dark": "गहरा", "text_size": "अक्षर का आकार", "small": "छोटा", "medium": "मध्यम", "large": "बड़ा", "voice": "आवाज़", "auto_read": "जवाब बोलकर सुनाएँ", "speed": "गति", "preview": "आवाज़ सुनें", "tone": "अंदाज़", "friendly": "दोस्ताना", "casual": "सहज", "formal": "औपचारिक", "concise": "संक्षिप्त", "length": "लंबाई", "short": "छोटा", "standard": "सामान्य", "detailed": "विस्तृत", "use_emoji": "इमोजी का उपयोग", "follow": "अगले सवाल सुझाएँ", "tables": "तुलना के लिए तालिका", "more": "और विकल्प", "xcode": "कोड समझाएँ", "stepmath": "गणित चरण-दर-चरण", "fmtnum": "भारतीय संख्या प्रारूप (1,00,000)", "proctx": "पृष्ठभूमि जानकारी जोड़ें", "render_md": "टेक्स्ट फ़ॉर्मेटिंग (markdown)", "timestamps": "संदेश पर समय दिखाएँ", "enter_send": "Enter से भेजें", "autoscroll": "अपने-आप स्क्रॉल", "autotitle": "चैट को अपने-आप नाम दें", "autotitle_d": "हर चैट पर एक अतिरिक्त अनुरोध लगता है", "charcount": "अक्षर गिनती", "pitch": "पिच", "volume": "वॉल्यूम", "web_search": "वेब खोज", "web_search_d": "ताज़ा जानकारी खोजें", "show_src": "स्रोत लिंक दिखाएँ", "news_depth": "समाचार का विवरण", "brief": "संक्षिप्त", "indepth": "गहराई से", "trusted_src": "भरोसेमंद समाचार स्रोत", "src_hint": "केवल चुने हुए स्रोत इस्तेमाल होते हैं। बाकी खोज बचाने के लिए बंद रहते हैं।", "reset_trusted": "भरोसेमंद पर रीसेट करें", "images": "चित्र", "vision_full": "फ़ोटो में वस्तुएँ पहचानें", "vision_full_d": "एक बार ~250 MB डाउनलोड, फिर मुफ़्त। टेक्स्ट पढ़ना (OCR) हमेशा चालू रहता है।", "export": "चैट निर्यात करें", "clear": "सभी चैट मिटाएँ", "new_chat": "नई बातचीत", "recent": "हाल की चैट", "online": "ऑनलाइन", "placeholder": "Zippy को संदेश लिखें...", "hint": "भेजने के लिए Enter · नई पंक्ति के लिए Shift+Enter · 📎 फ़ाइल जोड़ें", "empty_h": "मैं कैसे मदद करूँ?", "empty_p": "समाचार, शोध, कोडिंग, गणित — कुछ भी पूछें।", "chip_news": "📰 भारत समाचार", "chip_cmp": "📊 तुलना", "chip_prob": "🌧 संभावना", "chip_ai": "🤖 AI", "chip_ideas": "💡 आइडिया", "chip_mkts": "📈 बाज़ार", "listening": "सुन रहा हूँ…", "lang_set": "भाषा बदली गई", "on_count": "{n} चालू", "grp_wire": "एजेंसी व सरकारी", "grp_india": "भारत", "grp_biz": "व्यापार", "grp_world": "विश्व", "grp_other": "खेल व विज्ञान", "analysing": "चित्र का विश्लेषण…", "reading_text": "टेक्स्ट पढ़ रहा है…", "downloading": "मॉडल लोड हो रहा है", "ready": "तैयार", "test_say": "नमस्ते, मैं Zippy AI हूँ। मैं वेब पर खोजकर आपकी मदद कर सकता हूँ।", "waking": "शुरू हो रहा है…", "offline": "ऑफ़लाइन", "w_waking": "सर्वर शुरू हो रहा है…", "w_waking_sub": "मुफ़्त सर्वर सो रहा था। पहले संदेश में एक मिनट लग सकता है ({s}से)", "w_think": "सोच रहा है…", "w_search": "वेब पर खोज रहा है…", "w_write": "जवाब लिख रहा है…", "w_look": "आपकी तस्वीर देख रहा है…", "w_quiz": "क्विज़ तैयार हो रहा है…", "qz_next": "अगला", "qz_finish": "परिणाम देखें", "qz_correct": "सही!", "qz_retry": "फिर से", "regen": "फिर से बनाएँ"}, "te": {"settings": "సెట్టింగ్స్", "tab_general": "సాధారణం", "tab_replies": "సమాధానాలు", "tab_search": "వార్తలు", "tab_data": "డేటా", "language": "భాష", "lang_desc": "సమాధానం, వాయిస్, మైక్ కలిపి మారతాయి.", "theme": "థీమ్", "light": "లైట్", "dark": "డార్క్", "text_size": "అక్షరాల పరిమాణం", "small": "చిన్నది", "medium": "మధ్యస్థం", "large": "పెద్దది", "voice": "వాయిస్", "auto_read": "సమాధానాలను చదివి వినిపించు", "speed": "వేగం", "preview": "వాయిస్ వినండి", "tone": "శైలి", "friendly": "స్నేహపూర్వకం", "casual": "సాధారణం", "formal": "అధికారికం", "concise": "క్లుప్తంగా", "length": "నిడివి", "short": "చిన్నది", "standard": "సాధారణం", "detailed": "వివరంగా", "trusted_src": "నమ్మదగిన వార్తా మూలాలు", "new_chat": "కొత్త సంభాషణ", "recent": "ఇటీవలివి", "online": "ఆన్‌లైన్", "placeholder": "Zippyకి సందేశం...", "empty_h": "నేను ఎలా సహాయం చేయగలను?", "empty_p": "వార్తలు, పరిశోధన, కోడింగ్, లెక్కలు — ఏదైనా అడగండి.", "listening": "వింటున్నాను…", "lang_set": "భాష మార్చబడింది", "test_say": "నమస్కారం, నేను Zippy AI."}, "kn": {"settings": "ಸೆಟ್ಟಿಂಗ್ಸ್", "tab_general": "ಸಾಮಾನ್ಯ", "tab_replies": "ಉತ್ತರಗಳು", "tab_search": "ಸುದ್ದಿ", "tab_data": "ಡೇಟಾ", "language": "ಭಾಷೆ", "lang_desc": "ಉತ್ತರ, ಧ್ವನಿ, ಮೈಕ್ ಒಟ್ಟಿಗೆ ಬದಲಾಗುತ್ತವೆ.", "theme": "ಥೀಮ್", "light": "ಲೈಟ್", "dark": "ಡಾರ್ಕ್", "text_size": "ಅಕ್ಷರ ಗಾತ್ರ", "small": "ಚಿಕ್ಕದು", "medium": "ಮಧ್ಯಮ", "large": "ದೊಡ್ಡದು", "voice": "ಧ್ವನಿ", "auto_read": "ಉತ್ತರಗಳನ್ನು ಓದಿ ಹೇಳು", "speed": "ವೇಗ", "preview": "ಧ್ವನಿ ಕೇಳಿ", "tone": "ಶೈಲಿ", "friendly": "ಸ್ನೇಹಪರ", "casual": "ಸಾಮಾನ್ಯ", "formal": "ಔಪಚಾರಿಕ", "concise": "ಸಂಕ್ಷಿಪ್ತ", "length": "ಉದ್ದ", "short": "ಚಿಕ್ಕದು", "standard": "ಸಾಮಾನ್ಯ", "detailed": "ವಿವರವಾಗಿ", "trusted_src": "ವಿಶ್ವಾಸಾರ್ಹ ಸುದ್ದಿ ಮೂಲಗಳು", "new_chat": "ಹೊಸ ಸಂಭಾಷಣೆ", "recent": "ಇತ್ತೀಚಿನವು", "online": "ಆನ್‌ಲೈನ್", "placeholder": "Zippy ಗೆ ಸಂದೇಶ...", "empty_h": "ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?", "empty_p": "ಸುದ್ದಿ, ಸಂಶೋಧನೆ, ಕೋಡಿಂಗ್, ಗಣಿತ — ಏನಾದರೂ ಕೇಳಿ.", "listening": "ಕೇಳುತ್ತಿದ್ದೇನೆ…", "lang_set": "ಭಾಷೆ ಬದಲಾಯಿಸಲಾಗಿದೆ", "test_say": "ನಮಸ್ಕಾರ, ನಾನು Zippy AI."}, "ml": {"settings": "ക്രമീകരണങ്ങൾ", "tab_general": "പൊതുവായത്", "tab_replies": "മറുപടികൾ", "tab_search": "വാർത്ത", "tab_data": "ഡാറ്റ", "language": "ഭാഷ", "lang_desc": "മറുപടി, ശബ്ദം, മൈക്ക് ഒരുമിച്ച് മാറും.", "theme": "തീം", "light": "ലൈറ്റ്", "dark": "ഡാർക്ക്", "text_size": "അക്ഷര വലുപ്പം", "small": "ചെറുത്", "medium": "ഇടത്തരം", "large": "വലുത്", "voice": "ശബ്ദം", "auto_read": "മറുപടികൾ വായിച്ചു കേൾപ്പിക്കുക", "speed": "വേഗത", "preview": "ശബ്ദം കേൾക്കുക", "tone": "ശൈലി", "friendly": "സൗഹൃദം", "casual": "സാധാരണം", "formal": "ഔപചാരികം", "concise": "ചുരുക്കം", "length": "ദൈർഘ്യം", "short": "ചെറുത്", "standard": "സാധാരണം", "detailed": "വിശദമായി", "trusted_src": "വിശ്വസനീയ വാർത്താ ഉറവിടങ്ങൾ", "new_chat": "പുതിയ സംഭാഷണം", "recent": "സമീപകാലം", "online": "ഓൺലൈൻ", "placeholder": "Zippy-ക്ക് സന്ദേശം...", "empty_h": "ഞാൻ എങ്ങനെ സഹായിക്കണം?", "empty_p": "വാർത്ത, ഗവേഷണം, കോഡിംഗ്, ഗണിതം — എന്തും ചോദിക്കൂ.", "listening": "കേൾക്കുന്നു…", "lang_set": "ഭാഷ മാറ്റി", "test_say": "നമസ്കാരം, ഞാൻ Zippy AI ആണ്."}, "fr": {"settings": "Paramètres", "tab_general": "Général", "tab_replies": "Réponses", "tab_search": "Actualités", "tab_data": "Données", "language": "Langue", "lang_desc": "Réponses, voix et micro changent ensemble.", "theme": "Thème", "light": "Clair", "dark": "Sombre", "text_size": "Taille du texte", "small": "Petit", "medium": "Moyen", "large": "Grand", "voice": "Voix", "auto_read": "Lire les réponses à voix haute", "speed": "Vitesse", "preview": "Écouter la voix", "tone": "Ton", "friendly": "Amical", "casual": "Décontracté", "formal": "Formel", "concise": "Concis", "length": "Longueur", "short": "Court", "standard": "Standard", "detailed": "Détaillé", "trusted_src": "Sources d'actualité fiables", "new_chat": "Nouvelle conversation", "recent": "Récentes", "online": "En ligne", "placeholder": "Écrire à Zippy...", "hint": "Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne", "empty_h": "Comment puis-je aider ?", "empty_p": "Actualités, recherche, code, maths — demandez ce que vous voulez.", "listening": "J'écoute…", "lang_set": "Langue modifiée", "test_say": "Bonjour, je suis Zippy AI."}, "es": {"settings": "Ajustes", "tab_general": "General", "tab_replies": "Respuestas", "tab_search": "Noticias", "tab_data": "Datos", "language": "Idioma", "lang_desc": "Respuesta, voz y micrófono cambian juntos.", "theme": "Tema", "light": "Claro", "dark": "Oscuro", "text_size": "Tamaño del texto", "small": "Pequeño", "medium": "Mediano", "large": "Grande", "voice": "Voz", "auto_read": "Leer respuestas en voz alta", "speed": "Velocidad", "preview": "Escuchar voz", "tone": "Tono", "friendly": "Amistoso", "casual": "Informal", "formal": "Formal", "concise": "Conciso", "length": "Longitud", "short": "Corta", "standard": "Estándar", "detailed": "Detallada", "trusted_src": "Fuentes de noticias fiables", "new_chat": "Nueva conversación", "recent": "Recientes", "online": "En línea", "placeholder": "Escribe a Zippy...", "hint": "Intro para enviar · Mayús+Intro para nueva línea", "empty_h": "¿En qué puedo ayudarte?", "empty_p": "Noticias, investigación, código, mates — pregunta lo que quieras.", "listening": "Escuchando…", "lang_set": "Idioma cambiado", "test_say": "Hola, soy Zippy AI."}};
 // Packs: en/ta/hi are complete; te/kn/ml/fr/es cover the main screen and top settings (rest falls back to English).
 function uiCode(){try{const c=(S.langId||'en-gb').split('-')[0];return I18N[c]?c:'en';}catch{return 'en';}}
 function tt(k,vars){
@@ -1193,7 +1336,7 @@ let attached=[];
 // ═══════════════════════════════════════════════════════════
 const DEFS={
   langId:'en-gb',       // unified language selector
-  voice:null,speed:1.0,pitch:1.0,vol:1.0,autoRead:false,micLang:'en-GB',
+  voice:null,speed:1.0,pitch:1.0,vol:1.0,autoRead:false,micLang:'en-GB',cloudVoice:true,voiceGender:'male',saver:'max',
   tone:'friendly',len:'standard',
   useEmoji:true,useTables:true,xCode:true,followUp:false,
   stepMath:true,fmtNum:true,proCtx:true,
@@ -1218,7 +1361,7 @@ function loadS(){
   document.getElementById('speedV').textContent=S.speed+'x';
   document.getElementById('pitchV').textContent=S.pitch+'x';
   document.getElementById('volV').textContent=Math.round(S.vol*100)+'%';
-  se('autoRead',S.autoRead,'checked');se('micLang',S.micLang);
+  se('autoRead',S.autoRead,'checked');se('micLang',S.micLang);se('cloudVoice',S.cloudVoice!==false,'checked');actPill('vgP',S.voiceGender||'male');setTimeout(()=>{try{updVoiceUI();}catch{}},0);
   se('useEmoji',S.useEmoji,'checked');se('useTables',S.useTables,'checked');
   se('xCode',S.xCode,'checked');se('followUp',S.followUp,'checked');
   se('stepMath',S.stepMath,'checked');se('fmtNum',S.fmtNum,'checked');
@@ -1228,7 +1371,7 @@ function loadS(){
   se('webSearch',S.webSearch,'checked');se('showSrc',S.showSrc,'checked');
   se('showThink',S.showThink,'checked');se('currProb',S.currProb,'checked');
   se('showCharCount',S.showCharCount,'checked');se('visionFull',S.visionFull,'checked');se('autoScroll',S.autoScroll,'checked');
-  actPill('toneP',S.tone);actPill('lenP',S.len);
+  actPill('toneP',S.tone);actPill('lenP',S.len);actPill('svP',S.saver||'max');
   actPill('ndP',S.newsDepth);actPill('fsP',S.fontSize);actPill('bubP',S.bubbleStyle);
   applyFS();applyCompact(S.compact);applyBubble();buildSrcList();
   buildLangGrid();updateLangBadge();toggleCharCount();applyUILang();
@@ -1374,7 +1517,10 @@ function saveChats(usr,chats){
       imagePrompt:m.imagePrompt,
       imageUrl:(m.imageUrl&&!String(m.imageUrl).startsWith('data:'))?m.imageUrl:undefined,
       imageKey:m.imageKey,
+      flashcards:m.flashcards,
+      steps:m.steps,
       quiz:m.quiz,
+      study:m.study,
       files:(m.files||[]).map(f=>({name:f.name,type:f.type,size:f.size,dataUrl:null})),
     })),
     apiHist:(c.apiHist||[]).slice(-16).map(m=>({
@@ -1406,7 +1552,7 @@ function buildSys(opts={}){
   if(!S.useEmoji)p+='Do not use emojis.\n';
   if(S.useTables)p+='Use markdown tables for comparisons.\n';
   if(S.xCode)p+='Explain code after showing it.\n';
-  p+='For any code request, provide the full working code in a single file so it runs smoothly.\n';
+  p+='Only when the user asks for code: give the full working code in a single file. Never answer quizzes, notes or study questions with code.\n';
   if(S.fmtNum)p+='Use Indian number formatting (e.g. 1,00,000).\n';
   if(S.stepMath)p+='Show every step for calculations.\n';
   if(S.proCtx)p+='Add relevant background context when helpful.\n';
@@ -1697,56 +1843,36 @@ function validateFiles(){
 // ═══════════════════════════════════════════════════════════
 //  PAYLOAD BUILDER — enhanced file content injection
 // ═══════════════════════════════════════════════════════════
+// Lean requests: settings travel as a tiny object, files are trimmed, history only when the question needs it.
+const FOLLOW_FE=/\b(it|its|this|that|these|those|he|she|they|him|her|them|his|their|above|previous|again|more|continue|same|also|else|another|next|last|earlier|before)\b|^\s*(and|but|so|then|why|how about|what about|ok|okay|yes|no|what if|explain more|tell me more|go on|elaborate|simpler|shorter|longer|translate)\b/i;
+function needsHistory(text){return S.saver==='quality'||FOLLOW_FE.test(text)||String(text).trim().split(/\s+/).length<=3;}
+function clientPrefs(){
+  return{lang_rule:langInstr(),tone:S.tone,len:S.len,emoji:S.useEmoji!==false,tables:!!S.useTables,fmtNum:!!S.fmtNum,followUp:!!S.followUp};
+}
 function buildPayload(text,files,hist,opts={}){
   const isNews=/\b(news|latest|today|tonight|yesterday|breaking|headlines?|scores?|election|live|this week|this month|currently|stock|market|weather|forecast|2026|2027)\b/i.test(text);
-  const isProb=/\b(probability|chance|likelihood|odds|percent|predict|forecast|weather|rain)\b/i.test(text);
-  const isCmp=/\b(compare|difference|vs|versus|between)\b/i.test(text);
-  const sys=buildSys({news:isNews,prob:isProb});
-
-  let msg=sys+'\n\n';
-
-  // ── FILE CONTENT — clearly marked for the AI ──────────────
+  const fileCap={max:6000,balanced:9000,quality:14000}[S.saver||'max']||6000;
+  let msg='';
   if(files.length){
-    const hasContent=files.length>0;
-    if(hasContent){
-      msg+='━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n';
-      msg+='📎 ATTACHED FILE CONTENT — READ THIS CAREFULLY\n';
-      msg+='The user has uploaded file(s). You MUST read and use the content below.\n';
-      msg+='Do NOT say you cannot read files. The content IS provided below.\n';
-      msg+='━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n';
-      files.forEach((f,i)=>{
-        msg+=`FILE ${i+1}: "${f.name}" (${f.type||'unknown'}, ${fmtSz(f.size)})\n`;
-        if(f.type.startsWith('image/')){
-          const a=f.analysis||{};
-          if(!opts.noImages){
-            msg+=`TYPE: Image — it is attached to this message and you can see it directly.\n\n`;
-          } else if(a.text){
-            const lowQ=a.ocrSource==='device'||a.ocrSource==='ocr-low-confidence';
-            msg+=`TYPE: Image (the picture could not be viewed right now; the text in it was read with OCR${lowQ?', words marked [?] were unclear':''})\nTEXT IN IMAGE:\n${a.text}\nQuote this text exactly when asked to read it. If asked about visual details other than text, say briefly that only the text could be read this time.\n\n`;
-          } else {
-            msg+=`TYPE: Image — it could not be analysed right now. Tell the user briefly and ask them to retry in a minute.\n\n`;
-          }
-        } else if(f.textContent){
-          const charLimit=10000;
-          const content=f.textContent.length>charLimit?f.textContent.substring(0,charLimit)+'\n[...content truncated at 10,000 chars]':f.textContent;
-          msg+=`TYPE: Text file\n`;
-          msg+=`FULL CONTENT:\n${content}\n\n`;
-        }
-        msg+='---\n';
-      });
-      msg+='\n⚠ IMPORTANT: Base your answer on the file content above. Do not make up information.\n';
-      msg+='━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━\n\n';
-    } else {
-      msg+=`[Files attached: ${files.map(f=>f.name).join(', ')} — no readable text content]\n\n`;
-    }
+    msg+='ATTACHED FILE CONTENT — read and use it; do not say you cannot read files.\n';
+    files.forEach((f,i)=>{
+      msg+=`FILE ${i+1}: "${f.name}"\n`;
+      if(f.type.startsWith('image/')){
+        const a=f.analysis||{};
+        if(!opts.noImages)msg+='(image attached — you can see it)\n';
+        else if(a.text){
+          const lowQ=a.ocrSource==='device'||a.ocrSource==='ocr-low-confidence';
+          msg+=`(the picture could not be viewed; its text was read with OCR${lowQ?', [?] = unclear word':''} — quote it exactly; say only the text could be read if asked about visuals)\n${a.text}\n`;
+        } else msg+='(image could not be analysed right now — say so briefly and ask to retry in a minute)\n';
+      } else if(f.textContent){
+        const t=f.textContent.replace(/[ \t]+\n/g,'\n').replace(/\n{3,}/g,'\n\n');
+        msg+=(t.length>fileCap?t.substring(0,fileCap)+`\n[…trimmed at ${fileCap} characters]`:t)+'\n';
+      }
+    });
+    msg+='\n';
   }
-
-  if(isNews)msg+=`[NEWS QUERY — search and report real current facts with dates and sources]\n\n`;
-  if(isProb)msg+=`[PROBABILITY QUERY — use current data, state sources]\n\n`;
-  if(isCmp&&S.useTables)msg+=`[Use a markdown comparison table]\n\n`;
-  msg+=`[${langInstr()}]\n\n`; // language reminder sits right next to the question
   msg+=`User: ${text}`;
-  const out={message:msg,history:hist,query:text};
+  const out={message:msg,history:needsHistory(text)||files.length?hist:[],query:text,prefs:clientPrefs(),saver:S.saver||'max'};
   if(!opts.noImages){
     const imgs=files.filter(f=>f.type.startsWith('image/')&&(f.sendData||f.dataUrl)).slice(0,3)
       .map(f=>({data:f.sendData||f.dataUrl.split(',')[1],mime:'image/jpeg'}));
@@ -1754,6 +1880,81 @@ function buildPayload(text,files,hist,opts={}){
   }
   if(SEND_HINTS){out.language=getLang().name;out.search=!!(S.webSearch&&isNews);out.domains=S.webSearch?enabledDomains():[];}
   return out;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  ON-DEVICE ANSWERS — no server, no quota
+// ═══════════════════════════════════════════════════════════
+const Usage={
+  K:'zp_usage',
+  get(){let u;try{u=JSON.parse(localStorage.getItem(this.K)||'{}');}catch{u={};}
+    const d=new Date().toDateString();if(u.date!==d)u={date:d,ai:0,saved:0,local:0,chars:0};return u;},
+  bump(k,n=1){const u=this.get();u[k]=(u[k]||0)+n;try{localStorage.setItem(this.K,JSON.stringify(u));}catch{}},
+};
+function calcExpr(src){
+  const s=src.replace(/×|x(?=\s*[\d(])/gi,'*').replace(/÷/g,'/').replace(/\s+/g,'').replace(/,/g,'');
+  if(!/^[\d.+\-*/^()%]+$/.test(s)||!/[+\-*/^%]/.test(s.replace(/^-/,'')))return null;
+  let i=0;
+  const peek=()=>s[i],eat=c=>s[i]===c?(i++,true):false;
+  const num=()=>{const m=/^\d+(\.\d+)?|^\.\d+/.exec(s.slice(i));if(!m)throw 0;i+=m[0].length;return parseFloat(m[0]);};
+  const atom=()=>{if(eat('-'))return -atom();if(eat('(')){const v=add();if(!eat(')'))throw 0;return v;}let v=num();if(eat('%'))v/=100;return v;};
+  const pow=()=>{const b=atom();return eat('^')?Math.pow(b,pow()):b;};
+  const mul=()=>{let v=pow();for(;;){if(eat('*'))v*=pow();else if(eat('/')){const d=pow();if(d===0)throw 0;v/=d;}else return v;}};
+  const add=()=>{let v=mul();for(;;){if(eat('+'))v+=mul();else if(eat('-'))v-=mul();else return v;}};
+  try{const v=add();return i===s.length&&isFinite(v)?v:null;}catch{return null;}
+}
+function fmtNumber(v){
+  const r=Math.abs(v)>=1e15?v:Math.round(v*1e10)/1e10;
+  return S.fmtNum?r.toLocaleString('en-IN',{maximumFractionDigits:10}):r.toLocaleString('en-GB',{maximumFractionDigits:10});
+}
+function localAnswer(text){
+  const t=String(text).trim(),lo=t.toLowerCase().replace(/[?!.\s]+$/,'');
+  // 1) Arithmetic, percentages, square roots
+  let m=lo.match(/^(?:what(?:'s| is)|calculate|compute|evaluate|find|solve)?\s*(\d[\d,]*(?:\.\d+)?)\s*%\s*of\s*(\d[\d,]*(?:\.\d+)?)$/);
+  if(m){const a=+m[1].replace(/,/g,''),b=+m[2].replace(/,/g,'');return `**${m[1]}% of ${m[2]} = ${fmtNumber(a*b/100)}**`;}
+  m=lo.match(/^(?:what(?:'s| is)\s+)?(?:the\s+)?(square root|cube root)\s+of\s+(\d[\d,]*(?:\.\d+)?)$/);
+  if(m){const n=+m[2].replace(/,/g,''),v=m[1]==='square root'?Math.sqrt(n):Math.cbrt(n);return `**${m[1]==='square root'?'√':'∛'}${m[2]} = ${fmtNumber(v)}**`;}
+  m=lo.match(/^(?:what(?:'s| is)|calculate|compute|evaluate|find|solve)?\s*([\d\s.,+\-*/×x÷^()%]+?)\s*=?\s*\??$/);
+  if(m&&/\d/.test(m[1])){const v=calcExpr(m[1]);if(v!==null){const e=m[1].trim().replace(/\*/g,' × ').replace(/\//g,' ÷ ').replace(/\s+/g,' ');return `**${e} = ${fmtNumber(v)}**`;}}
+  if(!getLang().id.startsWith('en'))return null;          // words below are English-only
+  // 2) Date and time (from this device's clock)
+  const now=new Date();
+  if(/^(what(?:'s| is) )?(the )?(date|day)( today| is it today| is it)?$|^today'?s date$|^what day is (it|today)$/.test(lo))
+    return `Today is **${now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}**.`;
+  if(/^(what(?:'s| is) )?(the )?(current )?time( now| is it)?$|^what time is it( now)?$/.test(lo))
+    return `It's **${now.toLocaleTimeString('en-GB',{hour:'2-digit',minute:'2-digit'})}** right now (your device time).`;
+  // 3) Greetings and who-am-I
+  const SMALL={hi:"Hi! What's up? 😊",hello:"Hey! What do you need? 👋",hey:'Hey! 👋',thanks:"You're welcome! 😊",'thank you':'Happy to help! 🌟',
+    'thank you so much':'Anytime! 🌟',bye:'Goodbye! 👋',goodbye:'See you! 👋','good night':'Good night! 🌙','good morning':'Good morning! ☀️',
+    ok:'Sure, let me know if you need anything. 👍',okay:'Sure! 👍',cool:'😎',nice:'😊',
+    'who are you':"I'm Zippy, an AI assistant made by Arul Vethathiri! 🤖",'what is your name':"I'm Zippy! 😊",
+    'who made you':'Arul Vethathiri, a Class 11 student. 👨‍💻','who created you':'I was created by Arul Vethathiri. 👨‍💻'};
+  const k=lo.replace(/[^\w\s']/g,'').replace(/\s+/g,' ').trim();
+  if(SMALL[k]){let r=SMALL[k];if(S.useEmoji===false)r=r.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]️?/gu,'').trim();return r;}
+  return null;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  USAGE PANEL (Settings → Data)
+// ═══════════════════════════════════════════════════════════
+async function renderUsage(){
+  const box=document.getElementById('usageBox');if(!box)return;
+  const u=Usage.get(),freeN=u.saved+u.local,tot=freeN+u.ai;
+  const pct=tot?Math.round(freeN/tot*100):0;
+  box.innerHTML=`<div class="use-grid">
+    <div class="use-tile"><b>${u.ai}</b><span>${esc(tt('use_ai'))}</span></div>
+    <div class="use-tile g"><b>${freeN}</b><span>${esc(tt('use_free'))}</span></div>
+    <div class="use-tile"><b>${pct}%</b><span>${esc(tt('use_pct'))}</span></div></div>
+    <div class="use-sub">${esc(tt('use_detail',{s:u.saved,l:u.local,k:Math.round((u.chars||0)/4000)}))}</div>
+    <div id="useServer" class="use-sub">${esc(tt('use_loading'))}</div>`;
+  try{
+    const r=await fetch(`${BACKEND}/stats`,{cache:'no-store'});const d=await r.json();
+    const us=d.usage_today||{},lim=d.limits||{};
+    const rows=Object.entries(lim).flatMap(([pn,ms])=>Object.entries(ms).filter(([,v])=>v.requests_left_today!=null)
+      .map(([mid,v])=>`<div class="use-row"><span>${esc(pn)} · ${esc(mid)}</span><b>${esc(String(v.requests_left_today))}${v.daily_limit?' / '+esc(String(v.daily_limit)):''}</b></div>`)).slice(0,8).join('');
+    document.getElementById('useServer').innerHTML=`${esc(tt('use_server',{a:us.ai_calls||0,s:us.saved_answers||0,k:Math.round(((us.prompt_tokens||0)+(us.completion_tokens||0))/1000),x:us.skipped_calls||0}))}
+      ${rows?`<div class="use-lim"><div class="use-lim-h">${esc(tt('use_left'))}</div>${rows}</div>`:''}`;
+  }catch{const e=document.getElementById('useServer');if(e)e.textContent=tt('use_offline');}
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -1875,7 +2076,7 @@ function enterChat(){
   document.getElementById('sbav').textContent=ini;
   document.getElementById('sbuname').textContent=curUser;
   document.getElementById('sidebar').classList.toggle('collapsed',!sbOpen);
-  loadSB();newChat();checkOld(curUser);loadS();
+  loadSB();newChat();checkOld(curUser);loadS();updMistBadge();
   // Load voices after a short delay
   setTimeout(()=>{loadVoices();autoSwitchVoice(getLang().voiceLang);},500);
 }
@@ -2015,6 +2216,7 @@ function loadChat(id){
   dispMsgs.forEach(m=>{
     if(m.role==='user')renderUser(m.content,m.time,false,m.files);
     else if(m.quiz){renderQuiz(m.quiz,m.time,false);}
+    else if(m.flashcards){renderFlashcards(m.flashcards,m.time,false,m.sources||[]);}
     else if(m.imagePrompt){
       if(m.content)renderBot(m.content,m.time,false,m.lu||'','',[]);
       const card=renderImageCard(m.imagePrompt);
@@ -2025,7 +2227,7 @@ function loadChat(id){
         img.onerror=()=>setImageCardError(card,tt('img_saved_missing'));img.src=m.imageUrl;
       } else setImageCardError(card,tt('img_saved_missing'));
     } else {
-      renderBot(m.content,m.time,false,m.lu||'',m.thinking||'',m.sources||[]);
+      renderBot(m.content,m.time,false,m.lu||'',m.thinking||'',m.sources||[],!!m.study,!!m.steps);
     }
   });
   document.getElementById('messages').scrollTop=9999;loadSB();updatePrev();
@@ -2070,6 +2272,11 @@ rdr.code=function(code,lang){
 };
 rdr.table=(h,b)=>`<div class="tbl-wrap"><table><thead>${h}</thead><tbody>${b}</tbody></table></div>`;
 marked.setOptions({renderer:rdr,gfm:true,breaks:true});
+marked.use({extensions:[{name:'hl',level:'inline',
+  start(src){const i=src.indexOf('==');return i<0?undefined:i;},
+  tokenizer(src){const m=/^==(?=\S)((?:[^=\n]|=(?!=)){1,90}?\S)==(?!=)/.exec(src);
+    if(m)return{type:'hl',raw:m[0],text:m[1],tokens:this.lexer.inlineTokens(m[1])};},
+  renderer(t){return `<mark class="hl">${this.parser.parseInline(t.tokens)}</mark>`;}}]});
 function cpyCode(btn){
   const code=btn.closest('.code-wrap').querySelector('code');
   navigator.clipboard.writeText(code.textContent).then(()=>{
@@ -2098,14 +2305,448 @@ function renderUser(text,time,animate=true,files=null){
   document.getElementById('msgwrap').appendChild(row);scrollB();
 }
 
-function renderBot(md,time,animate=true,userMsg='',thinking='',sources=[]){
+
+// ═══════════════════════════════════════════════════════════
+//  STUDY NOTES — callouts, limited highlights, smooth reveal
+// ═══════════════════════════════════════════════════════════
+const CALLOUTS={KEY:['key','🔑','Key idea'],IMPORTANT:['key','🔑','Important'],REMEMBER:['key','🧠','Remember'],
+  TIP:['tip','💡','Tip'],EXAM:['exam','🎯','Exam point'],WARNING:['warn','⚠️','Common mistake'],CAUTION:['warn','⚠️','Careful'],
+  NOTE:['note','📝','Note'],ANSWER:['ans','✅','Answer'],SOLUTION:['ans','✅','Solution'],DEFINITION:['key','📘','Definition'],EXAMPLE:['tip','🧪','Example'],FORMULA:['exam','∑','Formula']};
+let revealObs=null;
+function revealObserver(){
+  if(revealObs||!('IntersectionObserver' in window))return revealObs;
+  revealObs=new IntersectionObserver(es=>es.forEach(e=>{
+    if(!e.isIntersecting)return;
+    const el=e.target;revealObs.unobserve(el);
+    el.classList.add('in');
+    el.querySelectorAll?.('mark.hl').forEach((m,i)=>setTimeout(()=>m.classList.add('on'),350+i*160));
+    if(el.matches?.('mark.hl'))setTimeout(()=>el.classList.add('on'),200);
+  }),{root:document.getElementById('messages'),threshold:.15});
+  return revealObs;
+}
+function enhanceStudy(bbl,study,animate){
+  // 1) GitHub-style callouts:  > [!TIP] text
+  bbl.querySelectorAll('blockquote').forEach(bq=>{
+    const first=bq.querySelector('p')||bq;
+    const m=(first.innerHTML||'').match(/^\s*\[!(\w+)\]\s*(?:<br\s*\/?>)?\s*/i);
+    if(!m)return;
+    const c=CALLOUTS[m[1].toUpperCase()]||CALLOUTS.NOTE;
+    first.innerHTML=first.innerHTML.slice(m[0].length);
+    const div=document.createElement('div');div.className='callout '+c[0];
+    div.innerHTML=`<span class="co-ico">${c[1]}</span><span class="co-ttl">${c[2]}</span><div class="co-body">${bq.innerHTML}</div>`;
+    if(c[0]==='ans')div.addEventListener('click',()=>{div.classList.add('open');const st=div.querySelector('.co-body');if(st)enhanceSteps(st,false);},{once:true});
+    bq.replaceWith(div);
+  });
+  // 2) Highlights only where they matter: max 1 per paragraph/item, ~1 per 90 words, never more than 6
+  const marks=[...bbl.querySelectorAll('mark.hl')];
+  if(marks.length){
+    const words=(bbl.textContent||'').split(/\s+/).length;
+    const limit=Math.max(3,Math.min(6,Math.round(words/40)));
+    const seen=new Set();let kept=0;
+    marks.forEach(mk=>{
+      const host=mk.closest('p,li,td,.callout,h1,h2,h3')||bbl;
+      const long=(mk.textContent||'').split(/\s+/).length>8;           // whole sentences don't count as key points
+      if(kept>=limit||seen.has(host)||long||/^H\d$/.test(host.tagName)){mk.replaceWith(...mk.childNodes);return;}
+      seen.add(host);kept++;
+    });
+  }
+  // 3) "Quick recap" → card
+  bbl.querySelectorAll('h2,h3').forEach(h=>{
+    if(!/recap|summary|key points|in short/i.test(h.textContent))return;
+    const list=h.nextElementSibling;
+    if(list&&/^(UL|OL)$/.test(list.tagName)){const box=document.createElement('div');box.className='recap';list.replaceWith(box);box.appendChild(list);}
+  });
+  if(study)bbl.classList.add('study');
+  // 4) Smooth reveal, section by section (only for new answers)
+  const obs=animate&&study?revealObserver():null;
+  if(!obs){bbl.querySelectorAll('mark.hl').forEach(m=>m.classList.add('on'));return;}
+  [...bbl.children].filter(el=>!el.matches('.think-blk,.sources-block')).forEach((el,i)=>{
+    el.classList.add('rv');el.style.transitionDelay=Math.min(i,6)*70+'ms';obs.observe(el);
+  });
+}
+
+// ═══════════════════════════════════════════════════════════
+//  MATHS — $…$, $$…$$, \(…\), \[…\] and \ce{…} rendered with KaTeX
+// ═══════════════════════════════════════════════════════════
+function protectMath(md){
+  const maths=[];
+  const parts=String(md==null?'':md).split(/(```[\s\S]*?```|`[^`\n]+`)/g);    // never touch code
+  const out=parts.map((p,i)=>{
+    if(i%2)return p;
+    return p.replace(/\$\$([\s\S]+?)\$\$|\\\[([\s\S]+?)\\\]|\\\(([\s\S]+?)\\\)|\$(?=[^\s$])([^$\n]*?[^\s$\\])\$(?!\d)|(\\ce\{(?:[^{}]|\{[^{}]*\})*\})/g,
+      (m,a,b,c,d,e)=>{
+        const tex=a!=null?a:b!=null?b:c!=null?c:d!=null?d:e;
+        if(d!=null&&/^[\d.,\s]+$/.test(d))return m;                        // "$5" prices stay text
+        maths.push({tex:tex.trim(),display:a!=null||b!=null});
+        return `ZXMATH${maths.length-1}ZX`;
+      });
+  }).join('');
+  return{md:out,maths};
+}
+function renderMathHtml(html,maths){
+  if(!maths||!maths.length)return html;
+  return html.replace(/ZXMATH(\d+)ZX/g,(m,i)=>{
+    const x=maths[+i];if(!x)return m;
+    if(typeof katex==='undefined')return esc(x.display?`$$${x.tex}$$`:`$${x.tex}$`);
+    try{return katex.renderToString(x.tex,{displayMode:x.display,throwOnError:false,strict:'ignore',output:'html'});}
+    catch{return esc(x.tex);}
+  });
+}
+// Short text in quizzes / flashcards: maths + **bold**, everything else escaped.
+function richText(s){
+  const {md,maths}=protectMath(s);
+  return renderMathHtml(esc(md).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>'),maths);
+}
+
+// ═══════════════════════════════════════════════════════════
+//  STEP-BY-STEP SOLUTIONS — reveal one step at a time
+// ═══════════════════════════════════════════════════════════
+function groupSection(head,cls){
+  const box=document.createElement('div');box.className=cls;head.before(box);
+  let n=head;const take=[];
+  while(n&&(n===head||!/^H[1-4]$/.test(n.tagName))&&!n.classList?.contains('sources-block')){take.push(n);n=n.nextElementSibling;}
+  take.forEach(x=>box.appendChild(x));
+  return box;
+}
+function enhanceSteps(bbl,live){
+  const heads=[...bbl.querySelectorAll('h2,h3,h4')].filter(h=>!h.closest('.callout')&&/^\s*step\s*\d+/i.test(h.textContent));
+  if(heads.length<2)return false;
+  const steps=heads.map((h,i)=>{
+    const box=groupSection(h,'step');
+    h.innerHTML=`<span class="step-no">${i+1}</span><span>${h.innerHTML.replace(/^\s*step\s*\d+\s*[:.\-–—]?\s*/i,'')}</span>`;
+    return box;
+  });
+  const fin=[...bbl.querySelectorAll('h2,h3,h4')].find(h=>!h.closest('.step,.callout')&&/final answer|^\s*answer\b|^\s*result\b/i.test(h.textContent));
+  const finBox=fin?groupSection(fin,'final-ans'):null;
+  const items=finBox?[...steps,finBox]:steps;
+  bbl.classList.add('has-steps');const mb=bbl.closest('.mbody');if(mb)mb.style.width='100%';
+  if(!live)return true;                                                  // saved chats: show the full solution
+  let shown=1;
+  const bar=document.createElement('div');bar.className='step-bar';
+  bar.innerHTML=`<div class="step-dots">${items.map(()=>'<i></i>').join('')}</div><span class="step-count"></span>
+    <button type="button" class="qz-btn sec" data-all>${esc(tt('show_all'))}</button>
+    <button type="button" class="qz-btn pri" data-next>${esc(tt('next_step'))} →</button>`;
+  items[items.length-1].after(bar);
+  const upd=(scroll)=>{
+    items.forEach((el,i)=>el.classList.toggle('step-hidden',i>=shown));
+    bar.querySelectorAll('.step-dots i').forEach((d,i)=>d.classList.toggle('on',i<shown));
+    const done=shown>=items.length;
+    bar.querySelector('.step-count').textContent=done?tt('solved'):tt('step_of',{i:shown,n:steps.length});
+    bar.querySelector('[data-next]').style.display=done?'none':'';
+    bar.querySelector('[data-all]').style.display=done?'none':'';
+    bar.classList.toggle('done',done);
+    const last=items[Math.min(shown,items.length)-1];
+    last.classList.remove('step-in');void last.offsetWidth;last.classList.add('step-in');
+    if(scroll)setTimeout(()=>last.scrollIntoView({behavior:'smooth',block:'nearest'}),60);
+  };
+  bar.querySelector('[data-next]').onclick=()=>{shown++;upd(true);};
+  bar.querySelector('[data-all]').onclick=()=>{
+    const from=shown;shown=items.length;upd(false);
+    items.slice(from).forEach((el,i)=>{el.classList.remove('step-in');el.style.animationDelay=(i*90)+'ms';void el.offsetWidth;el.classList.add('step-in');});
+  };
+  upd(false);
+  return true;
+}
+
+// ═══════════════════════════════════════════════════════════
+//  NATURAL VOICE — same neural voice on every device (server /tts),
+//  device voice only as a backup
+// ═══════════════════════════════════════════════════════════
+const Voice=(()=>{
+  const audio=new Audio();audio.preload='auto';
+  const SILENT='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEARKwAAIhYAQACABAAZGF0YQAAAAA=';
+  const cache=new Map();
+  let token=0,activeBtn=null,unlocked=false;
+  // Phones only allow sound that starts from a tap: unlock the player on the first tap anywhere.
+  const unlock=()=>{if(unlocked)return;unlocked=true;try{audio.src=SILENT;audio.play().catch(()=>{});}catch{}};
+  ['pointerdown','touchend','keydown'].forEach(ev=>document.addEventListener(ev,unlock,{once:true,passive:true}));
+
+  function clean(t){
+    return String(t||'').replace(/```[\s\S]*?```/g,' ').replace(/ZXMATH\d+ZX/g,' ')
+      .replace(/\$\$?([^$]+)\$\$?/g,(m,x)=>x.replace(/\\[a-z]+|[{}\\_^]/gi,' '))
+      .replace(/https?:\/\/\S+/g,' ').replace(/\[!\w+\]|==/g,' ')
+      .replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/gu,' ').replace(/[*#`>|~_]/g,' ').replace(/\s+/g,' ').trim();
+  }
+  // Short first piece so sound starts fast; then bigger pieces at sentence ends.
+  function split(t){
+    const sents=t.match(/[^.!?।॥。！？\n]+[.!?।॥。！？]*\s*/g)||[t];
+    const out=[];let cur='';
+    for(const s of sents){
+      const lim=out.length?650:200;
+      if((cur+s).length>lim&&cur){out.push(cur.trim());cur='';}
+      cur+=s;
+    }
+    if(cur.trim())out.push(cur.trim());
+    return out.flatMap(c=>c.length>900?c.match(/.{1,900}(\s|$)/g):[c]);
+  }
+  function opts(){const l=getLang();return{lang:l.voiceLang,gender:S.voiceGender||'male',rate:S.speed||1,pitch:S.pitch||1};}
+  async function fetchChunk(text,o,timeout){
+    const key=JSON.stringify([text,o]);
+    if(cache.has(key))return cache.get(key);
+    const p=(async()=>{
+      const c=new AbortController(),t=setTimeout(()=>c.abort(),timeout);
+      try{
+        const r=await fetch(`${BACKEND}/tts`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({text,...o}),signal:c.signal});
+        if(!r.ok)throw new Error('tts '+r.status);
+        const b=await r.blob();if(b.size<300)throw new Error('empty');
+        return URL.createObjectURL(b);
+      }finally{clearTimeout(t);}
+    })();
+    cache.set(key,p);p.catch(()=>cache.delete(key));
+    if(cache.size>60){const k=cache.keys().next().value;cache.get(k).then(u=>URL.revokeObjectURL(u)).catch(()=>{});cache.delete(k);}
+    return p;
+  }
+  function setBtn(btn,on){
+    if(!btn)return;
+    btn.classList.toggle('reading',on);
+    btn.innerHTML=on?`<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>Stop`
+      :`<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>Read`;
+  }
+  function playUrl(url,my){
+    return new Promise(res=>{
+      if(my!==token)return res(false);
+      audio.onended=()=>res(true);audio.onerror=()=>res(false);
+      audio.src=url;audio.volume=S.vol==null?1:S.vol;
+      audio.play().then(()=>{}).catch(()=>res(false));
+    });
+  }
+  // Backup: the best voice this device has (prefers its natural/online voices)
+  function deviceSpeak(text,my){
+    return new Promise(res=>{
+      if(!window.speechSynthesis||my!==token)return res();
+      const l=getLang(),pre=l.voiceLang.split('-')[0].toLowerCase(),vs=speechSynthesis.getVoices();
+      const fits=vs.filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(pre));
+      const rank=v=>(/natural|neural|online|enhanced|premium|siri/i.test(v.name)?0:/google/i.test(v.name)?1:2)+(v.lang.toLowerCase()===l.voiceLang.toLowerCase()?0:.5);
+      const chosen=fits.find(v=>v.name===S.voice)||fits.sort((a,b)=>rank(a)-rank(b))[0];
+      const u=new SpeechSynthesisUtterance(text);
+      u.lang=l.voiceLang;if(chosen)u.voice=chosen;
+      u.rate=S.speed||1;u.pitch=S.pitch||1;u.volume=S.vol==null?1:S.vol;
+      u.onend=u.onerror=()=>res();
+      speechSynthesis.speak(u);
+    });
+  }
+  async function speak(text,btn){
+    stop();
+    const my=++token,o=opts(),chunks=split(clean(text));
+    if(!chunks.length)return;
+    activeBtn=btn||null;setBtn(btn,true);
+    try{
+      if(S.cloudVoice===false){await deviceSpeak(chunks.join(' '),my);return;}
+      for(let i=0;i<chunks.length;i++){
+        if(my!==token)return;
+        let url;
+        try{url=await fetchChunk(chunks[i],o,i===0?(serverState==='online'?12000:20000):25000);}
+        catch{await deviceSpeak(chunks.slice(i).join(' '),my);return;}       // server unreachable → device voice
+        if(i+1<chunks.length)fetchChunk(chunks[i+1],o,25000).catch(()=>{});  // get the next piece ready
+        const ok=await playUrl(url,my);
+        if(!ok&&my===token){await deviceSpeak(chunks.slice(i).join(' '),my);return;}
+      }
+    }finally{if(my===token){setBtn(activeBtn,false);activeBtn=null;}}
+  }
+  function stop(){
+    token++;
+    try{audio.pause();audio.removeAttribute('src');audio.load();}catch{}
+    if(window.speechSynthesis)speechSynthesis.cancel();
+    setBtn(activeBtn,false);activeBtn=null;
+  }
+  return{speak,stop,get activeBtn(){return activeBtn;}};
+})();
+
+// ═══════════════════════════════════════════════════════════
+//  MISTAKE NOTEBOOK — wrong quiz answers are saved on this device
+// ═══════════════════════════════════════════════════════════
+const Mistakes={
+  key(){return 'zp_mist_'+(curUser||'guest');},
+  all(){try{return JSON.parse(localStorage.getItem(this.key())||'[]');}catch{return[];}},
+  save(a){try{localStorage.setItem(this.key(),JSON.stringify(a.slice(-200)));}catch{}updMistBadge();},
+  id(q){return (q.q||'').toLowerCase().replace(/\W+/g,'').slice(0,80);},
+  add(q,src){
+    const a=this.all(),id=this.id(q),old=a.find(x=>x.id===id);
+    if(old){old.ts=Date.now();old.streak=0;old.misses=(old.misses||1)+1;}
+    else a.push({id,q:q.q,options:q.options,answer:q.answer,explain:q.explain||'',src:src||'',ts:Date.now(),streak:0,misses:1});
+    this.save(a);
+  },
+  result(q,ok){            // during revision: two correct answers in a row → mastered
+    const a=this.all(),m=a.find(x=>x.id===this.id(q));if(!m)return;
+    if(ok){m.streak=(m.streak||0)+1;}else{m.streak=0;m.misses=(m.misses||1)+1;}
+    this.save(m.streak>=2?a.filter(x=>x!==m):a);
+  },
+  clear(){this.save([]);},
+};
+function updMistBadge(){const b=document.getElementById('mistBadge');if(b){const n=Mistakes.all().length;b.textContent=n?(n>99?'99+':n):'';}}
+function reviseMistakes(fromChat){
+  const a=Mistakes.all();
+  if(!a.length){showT('📕',tt('mist_title'),tt('mist_empty_short'));return false;}
+  const pick=a.slice().sort((x,y)=>(y.misses||1)-(x.misses||1)||Math.random()-.5).slice(0,15)
+    .map(m=>{const opts=m.options.slice(),right=opts[m.answer];for(let i=opts.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[opts[i],opts[j]]=[opts[j],opts[i]];}
+      return{q:m.q,options:opts,answer:opts.indexOf(right),explain:m.explain};});
+  const quiz={title:tt('mist_quiz'),questions:pick,review:true};
+  const rt=getT();
+  renderQuiz(quiz,rt,true);
+  dispMsgs.push({role:'bot',content:'',time:rt,quiz,lu:fromChat||''});
+  saveCur(dispMsgs.filter(m=>m.role==='user').length<=1&&fromChat?tt('mist_quiz'):null);
+  return true;
+}
+function openMistakes(){
+  const a=Mistakes.all().slice().reverse();
+  const ov=document.createElement('div');ov.className='modal-ov';
+  ov.innerHTML=`<div class="modal-box" style="max-width:520px"><div class="modal-hdr" style="text-align:left;padding:20px 22px 14px">
+    <div class="modal-title">📕 ${esc(tt('mist_title'))}</div><div class="modal-sub">${esc(a.length?tt('mist_sub',{n:a.length}):tt('mist_how'))}</div></div>
+    <div class="modal-body" style="padding:14px 22px 20px">
+      ${a.length?`<div class="mist-list">${a.map((m,i)=>`<div class="mist-item" style="animation-delay:${Math.min(i,10)*.04}s"><b>${richText(m.q)}</b>
+        <span class="ok">✓ ${richText(m.options[m.answer]||'')}</span>${m.explain?`<br>${richText(m.explain)}`:''}
+        <small>${esc(m.src||'')}${m.misses>1?` · ${esc(tt('mist_missed',{n:m.misses}))}`:''}</small></div>`).join('')}</div>`
+        :`<div class="mist-empty">🎉<br>${esc(tt('mist_empty'))}</div>`}
+      <div class="modal-acts">${a.length?`<button class="modal-btn cancel" data-clear>${esc(tt('mist_clear'))}</button><button class="modal-btn primary" data-go>${esc(tt('mist_revise'))}</button>`
+        :`<button class="modal-btn primary" data-close>OK</button>`}</div></div></div>`;
+  document.body.appendChild(ov);
+  const close=()=>ov.remove();
+  ov.addEventListener('click',e=>{if(e.target===ov)close();});
+  ov.querySelector('[data-close]')?.addEventListener('click',close);
+  ov.querySelector('[data-go]')?.addEventListener('click',()=>{close();if(window.innerWidth<=768)closeSbMobile();reviseMistakes();});
+  ov.querySelector('[data-clear]')?.addEventListener('click',()=>{if(confirm(tt('mist_clear_q'))){Mistakes.clear();close();}});
+}
+const MIST_CMD=/^\s*(revise|review|practi[cs]e|show|open)?\s*(my\s+)?(mistakes?|mistake notebook|wrong answers)\s*[.!?]*\s*$/i;
+
+// ═══════════════════════════════════════════════════════════
+//  FLASHCARDS — flip, swipe, spaced repetition (saved on device)
+// ═══════════════════════════════════════════════════════════
+const FC_DAYS=[0,1,2,4,8,16];
+const FcStore={
+  key(){return 'zp_fc_'+(curUser||'guest');},
+  all(){try{return JSON.parse(localStorage.getItem(this.key())||'{}');}catch{return{};}},
+  get(id){return this.all()[id]||{box:{},due:{}};},
+  put(id,st){const a=this.all();a[id]=st;const ks=Object.keys(a);if(ks.length>80)delete a[ks[0]];try{localStorage.setItem(this.key(),JSON.stringify(a));}catch{}},
+};
+class Deck{
+  constructor(el,data){
+    this.el=el;this.d=data;this.n=data.cards.length;
+    this.id='d'+Math.abs([...(data.title+data.cards[0].front)].reduce((h,c)=>(h*31+c.charCodeAt(0))|0,7));
+    this.st=FcStore.get(this.id);
+    el.addEventListener('keydown',e=>this.key(e));
+    this.start(false);
+  }
+  due(){const now=Date.now();return this.d.cards.map((c,i)=>i).filter(i=>!(this.st.due[i]>now));}
+  counts(){let k=0,l=0;for(let i=0;i<this.n;i++){const b=this.st.box[i]||0;if(b>=2)k++;else if(this.st.box[i]!=null)l++;}return{k,l};}
+  start(all){
+    let q=all?this.d.cards.map((c,i)=>i):this.due();
+    if(!q.length&&!all){this.idle();return;}
+    this.queue=q;this.total=q.length;this.doneN=0;this.hardOnce=new Set();
+    this.el.innerHTML=`<div class="fc-head"><div class="fc-badge">🃏</div><div style="min-width:0"><div class="fc-title">${esc(this.d.title)}</div>
+      <div class="fc-meta" data-meta></div></div><div class="fc-stats"><span class="fc-pill l" data-l></span><span class="fc-pill k" data-k></span></div></div>
+      <div class="fc-prog"><span data-p></span></div><div class="fc-body" data-b></div>`;
+    this.body=this.el.querySelector('[data-b]');
+    this.show();
+  }
+  head(){
+    const c=this.counts();
+    this.el.querySelector('[data-meta]').textContent=tt('fc_meta',{n:this.n,d:this.queue.length});
+    this.el.querySelector('[data-l]').textContent=tt('fc_learning',{n:c.l});
+    this.el.querySelector('[data-k]').textContent=tt('fc_known',{n:c.k});
+    this.el.querySelector('[data-p]').style.width=(this.total?this.doneN/this.total*100:100)+'%';
+  }
+  show(){
+    if(!this.queue.length){this.finish();return;}
+    const i=this.queue[0],c=this.d.cards[i];this.flipped=false;
+    this.body.innerHTML=`<div class="fc-stage"><div class="fc-card fc-enter" data-card>
+        <span class="fc-swipe l">${esc(tt('fc_again'))}</span><span class="fc-swipe r">${esc(tt('fc_good'))}</span>
+        <div class="fc-face fc-front"><span class="fc-lbl">${esc(tt('fc_q'))}</span><div class="fc-txt">${richText(c.front)}</div><div class="fc-tap">${esc(tt('fc_tap'))}</div></div>
+        <div class="fc-face fc-back"><span class="fc-lbl">${esc(tt('fc_a'))}</span><div class="fc-txt">${richText(c.back)}</div></div></div></div>
+      <div class="fc-acts" data-acts>
+        <button type="button" class="fc-btn a" data-r="0">${esc(tt('fc_again'))}<small>${esc(tt('fc_again_s'))}</small></button>
+        <button type="button" class="fc-btn h" data-r="1">${esc(tt('fc_hard'))}<small>${esc(tt('fc_hard_s'))}</small></button>
+        <button type="button" class="fc-btn g" data-r="2">${esc(tt('fc_good'))}<small>${esc(tt('fc_good_s',{d:FC_DAYS[Math.min(5,(this.st.box[i]||0)+1)]}))}</small></button></div>
+      <div class="fc-hint">${esc(tt('fc_keys'))}</div>`;
+    this.card=this.body.querySelector('[data-card]');
+    this.body.querySelectorAll('[data-r]').forEach(b=>b.onclick=()=>this.rate(+b.dataset.r));
+    this.drag();this.head();
+  }
+  flip(){
+    this.flipped=!this.flipped;this.card.classList.toggle('flip',this.flipped);
+    if(this.flipped)this.body.querySelector('[data-acts]').classList.add('show');
+  }
+  drag(){
+    const card=this.card;let x0=null,dx=0,moved=false;
+    const L=card.querySelector('.fc-swipe.l'),R=card.querySelector('.fc-swipe.r');
+    card.addEventListener('pointerdown',e=>{x0=e.clientX;dx=0;moved=false;card.setPointerCapture(e.pointerId);});
+    card.addEventListener('pointermove',e=>{
+      if(x0==null)return;dx=e.clientX-x0;
+      if(Math.abs(dx)>6){moved=true;card.classList.add('drag');
+        card.style.transform=`translateX(${dx}px) rotate(${dx/18}deg)${this.flipped?' rotateY(180deg)':''}`;
+        L.style.opacity=dx<-30?Math.min(1,-dx/110):0;R.style.opacity=dx>30?Math.min(1,dx/110):0;}
+    });
+    const end=()=>{
+      if(x0==null)return;x0=null;card.classList.remove('drag');L.style.opacity=R.style.opacity=0;
+      if(moved&&Math.abs(dx)>95){this.rate(dx>0?2:0,true);return;}
+      card.style.transform='';
+      if(!moved)this.flip();
+    };
+    card.addEventListener('pointerup',end);card.addEventListener('pointercancel',end);
+  }
+  rate(r,swiped){
+    const i=this.queue[0],box=this.st.box[i]||0;
+    if(r===0){this.st.box[i]=0;this.st.due[i]=0;this.queue.splice(Math.min(3,this.queue.length),0,this.queue.shift());}
+    else if(r===1){this.st.box[i]=Math.max(1,box);this.st.due[i]=Date.now()+864e5;
+      if(!this.hardOnce.has(i)){this.hardOnce.add(i);this.queue.push(this.queue.shift());}else{this.queue.shift();this.doneN++;}}
+    else{const nb=Math.min(5,box+1);this.st.box[i]=nb;this.st.due[i]=Date.now()+FC_DAYS[nb]*864e5;this.queue.shift();this.doneN++;
+      const rc=this.card.getBoundingClientRect();if(nb>=2)Confetti(rc.left+rc.width/2,rc.top+30,18,.5);}
+    FcStore.put(this.id,this.st);
+    const go=()=>this.show();
+    this.card.style.transform='';
+    this.card.classList.add(r===0?'fc-fly-l':'fc-fly-r');
+    setTimeout(go,swiped?260:320);
+  }
+  finish(){
+    const c=this.counts();
+    this.head();
+    this.body.innerHTML=`<div class="fc-done"><div class="big">🎉</div><h3>${esc(tt('fc_done'))}</h3>
+      <p>${esc(tt('fc_done_sub',{k:c.k,n:this.n}))}</p><div class="qz-res-acts">
+      <button type="button" class="qz-btn pri" data-again>↻ ${esc(tt('fc_again_all'))}</button>
+      <button type="button" class="qz-btn sec" data-shuffle>🔀 ${esc(tt('fc_shuffle'))}</button></div></div>`;
+    const r=this.el.getBoundingClientRect();Confetti(r.left+r.width/2,r.top+100,80,1.2);
+    this.body.querySelector('[data-again]').onclick=()=>this.start(true);
+    this.body.querySelector('[data-shuffle]').onclick=()=>{this.start(true);this.queue.sort(()=>Math.random()-.5);this.show();};
+  }
+  idle(){
+    const next=Math.min(...Object.values(this.st.due).filter(Boolean));
+    const days=Math.max(1,Math.round((next-Date.now())/864e5));
+    this.el.innerHTML=`<div class="fc-head"><div class="fc-badge">🃏</div><div><div class="fc-title">${esc(this.d.title)}</div>
+      <div class="fc-meta">${esc(tt('fc_meta',{n:this.n,d:0}))}</div></div></div><div class="fc-body"><div class="fc-done"><div class="big">✅</div>
+      <h3>${esc(tt('fc_caught'))}</h3><p>${esc(tt('fc_next',{d:days}))}</p><div class="qz-res-acts">
+      <button type="button" class="qz-btn pri" data-again>${esc(tt('fc_anyway'))}</button></div></div></div>`;
+    this.el.querySelector('[data-again]').onclick=()=>this.start(true);
+  }
+  key(e){
+    if(!this.card||!document.body.contains(this.card))return;
+    if(e.key===' '||e.key==='Enter'){e.preventDefault();this.flip();}
+    else if(this.flipped&&['1','2','3'].includes(e.key)){e.preventDefault();this.rate(+e.key-1);}
+    else if(e.key==='ArrowLeft'){e.preventDefault();this.rate(0);}
+    else if(e.key==='ArrowRight'){e.preventDefault();this.rate(2);}
+  }
+}
+function renderFlashcards(deck,time,animate=true,sources=[]){
+  if(!deck||!Array.isArray(deck.cards)||!deck.cards.length)return;
+  rmEmpty();
+  const row=document.createElement('div');
+  row.className='mrow bot-row'+(animate?'':' no-anim');
+  row.innerHTML=`<div class="msg-av zl msg"><svg viewBox="0 0 48 48" role="img" aria-label="Zippy AI"><use href="#zlogo"/></svg></div>
+    <div class="mbody" style="width:100%"><div class="msender">Zippy AI</div><div class="fc" tabindex="0" role="group" aria-label="Flashcards"></div>
+    ${S.showSrc&&sources&&sources.length?`<div class="sources-block" style="max-width:560px"><div class="sources-lbl">🔗 ${esc(tt('based_on'))}</div>${sources.slice(0,3).map(srcCard).join('')}</div>`:''}
+    ${S.showTime?`<div class="mtime">${time||getT()}</div>`:''}</div>`;
+  document.getElementById('msgwrap').appendChild(row);
+  new Deck(row.querySelector('.fc'),deck);
+  scrollB();
+}
+
+function renderBot(md,time,animate=true,userMsg='',thinking='',sources=[],study=false,steps=false){
   const row=document.createElement('div');
   row.className='mrow bot-row';if(!animate)row.classList.add('no-anim');
-  const plain=stripMd(String(md).replace(/<[^>]+>/g,'').replace(/[#*`_~\[\]]/g,''));
-  let html=S.renderMd&&typeof marked!=='undefined'?marked.parse(typeof md==='string'?md:String(md)):esc(md);
+  const plain=stripMd(String(md).replace(/\[!\w+\]/g,'').replace(/==/g,'').replace(/<[^>]+>/g,'').replace(/[#*`_~\[\]]/g,''));
+  const pm=protectMath(typeof md==='string'?md:String(md));
+  let html=S.renderMd&&typeof marked!=='undefined'?renderMathHtml(marked.parse(pm.md),pm.maths):esc(md);
   let thinkHtml='';
   if(S.showThink&&thinking){
-    const b=(sources&&sources.length)?`<span class="srch-badge">🔍 Searched</span>`:'';
+    const b=/saved (answer|copy)|on your device/i.test(thinking)?`<span class="srch-badge">⚡ ${/device/i.test(thinking)?'On device':'Saved'} · no quota</span>`:(sources&&sources.length)?`<span class="srch-badge">🔍 Searched</span>`:'';
     thinkHtml=`<details class="think-blk"><summary><span>🧠</span><span>Thought process</span>${b}<svg class="think-chev" viewBox="0 0 24 24"><polyline points="6 9 12 15 18 9"/></svg></summary><div class="think-content">${esc(thinking)}</div></details>`;
   }
   let srcHtml='';
@@ -2119,6 +2760,9 @@ function renderBot(md,time,animate=true,userMsg='',thinking='',sources=[]){
   row.querySelector(`#rb_${mid}`).dataset.txt=plain;
   // Store plain text for copy
   row.querySelector(`[onclick="cpyMsg(this,'${mid}')"]`).dataset.txt=plain;
+  const bbl=row.querySelector('.bot-bbl');
+  if(S.renderMd){enhanceStudy(bbl,study&&!steps,animate);if(steps||/^#{2,4}\s*step\s*1\b/im.test(md))enhanceSteps(bbl,animate);}
+  if(steps&&userMsg){const sb=document.createElement('button');sb.className='mac';sb.innerHTML=`<svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>${esc(tt('similar_q'))}`;sb.onclick=()=>{document.getElementById('msgin').value=tt('similar_prompt')+' '+userMsg;sendMsg();};row.querySelector('.msg-acts').appendChild(sb);}
   document.getElementById('msgwrap').appendChild(row);scrollB();
   if(S.autoRead)setTimeout(()=>speakText(plain),500);
 }
@@ -2314,7 +2958,8 @@ const Confetti=(()=>{
 
 class Quiz{
   constructor(el,data){
-    this.el=el;this.d=data;this.n=data.questions.length;
+    this.el=el;this.d=data;this.n=data.questions.length;this.review=!!data.review;
+    if(this.review)el.classList.add('review');
     el.addEventListener('keydown',e=>this.key(e));
     this.start();
   }
@@ -2340,8 +2985,8 @@ class Quiz{
     const q=this.d.questions[this.i];this.answered=false;
     this.body.innerHTML=`<div class="qz-slide">
       <div class="qz-qn">${esc(tt('qz_of',{i:this.i+1,n:this.n}))}</div>
-      <div class="qz-q">${esc(q.q)}</div>
-      <div class="qz-opts">${q.options.map((o,k)=>`<button type="button" class="qz-opt" data-k="${k}"><span class="qz-key">${'ABCDEF'[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <div class="qz-q">${richText(q.q)}</div>
+      <div class="qz-opts">${q.options.map((o,k)=>`<button type="button" class="qz-opt" data-k="${k}"><span class="qz-key">${'ABCDEF'[k]}</span><span>${richText(o)}</span></button>`).join('')}</div>
       <div class="qz-exp" data-exp><div><div class="qz-exp-in"></div></div></div>
       <div class="qz-foot"><span class="qz-hint">${esc(tt('qz_keys'))}</span>
         <button type="button" class="qz-btn pri qz-next" data-next>${esc(this.i===this.n-1?tt('qz_finish'):tt('qz_next'))} →</button></div></div>`;
@@ -2360,6 +3005,7 @@ class Quiz{
     if(ev&&ev.clientX){const r=b.getBoundingClientRect(),s=document.createElement('span'),sz=Math.max(r.width,r.height);
       s.className='qz-ripple';s.style.cssText=`width:${sz}px;height:${sz}px;left:${ev.clientX-r.left-sz/2}px;top:${ev.clientY-r.top-sz/2}px`;b.appendChild(s);setTimeout(()=>s.remove(),650);}
     btns.forEach((x,j)=>{x.disabled=true;x.classList.add('shown');if(j===q.answer)x.classList.add('ok');else if(j===k)x.classList.add('bad');else x.classList.add('dim');});
+    if(this.review)Mistakes.result(q,ok);else if(!ok)Mistakes.add(q,this.d.title);
     if(ok){
       this.score++;
       const sc=this.el.querySelector('[data-score]');sc.textContent=`${tt('qz_score')}: ${this.score}/${this.n}`;
@@ -2367,7 +3013,7 @@ class Quiz{
       const r=b.getBoundingClientRect();Confetti(r.left+r.width*0.15,r.top+r.height/2,26,0.6);
     }
     const exp=this.body.querySelector('[data-exp]');
-    exp.querySelector('.qz-exp-in').innerHTML=(ok?`<b>✅ ${esc(tt('qz_correct'))}</b> `:`<b>❌ ${esc(tt('qz_wrong'))} ${'ABCDEF'[q.answer]}.</b> `)+esc(q.explain||'');
+    exp.querySelector('.qz-exp-in').innerHTML=(ok?`<b>✅ ${esc(tt('qz_correct'))}</b> `:`<b>❌ ${esc(tt('qz_wrong'))} ${'ABCDEF'[q.answer]}.</b> `)+richText(q.explain||'');
     requestAnimationFrame(()=>exp.classList.add('show'));
     const nx=this.body.querySelector('[data-next]');nx.classList.add('show');setTimeout(()=>nx.focus({preventScroll:true}),120);
     this.dots();
@@ -2399,10 +3045,10 @@ class Quiz{
       const box=this.body.querySelector('[data-revbox]');
       if(box.childElementCount){box.innerHTML='';return;}
       box.innerHTML=this.d.questions.map((q,k)=>{const ok=this.picks[k]===q.answer;
-        return `<div class="qz-rev-item" style="animation-delay:${k*.05}s"><b>${k+1}. ${esc(q.q)}</b><br>
-        <span class="${ok?'ok':'bad'}">${ok?'✓':'✗'} ${esc(tt('your_ans'))}: ${esc(q.options[this.picks[k]]??'—')}</span>
-        ${ok?'':`<br><span class="ok">${esc(tt('right_ans'))}: ${esc(q.options[q.answer])}</span>`}
-        ${q.explain?`<br>${esc(q.explain)}`:''}</div>`;}).join('');
+        return `<div class="qz-rev-item" style="animation-delay:${k*.05}s"><b>${k+1}. ${richText(q.q)}</b><br>
+        <span class="${ok?'ok':'bad'}">${ok?'✓':'✗'} ${esc(tt('your_ans'))}: ${richText(q.options[this.picks[k]]??'—')}</span>
+        ${ok?'':`<br><span class="ok">${esc(tt('right_ans'))}: ${richText(q.options[q.answer])}</span>`}
+        ${q.explain?`<br>${richText(q.explain)}`:''}</div>`;}).join('');
     };
     this.dots();
   }
@@ -2480,7 +3126,7 @@ function cpyMsg(btn,mid){
 // ═══════════════════════════════════════════════════════════
 function wait(ms){return new Promise(resolve=>setTimeout(resolve,ms));}
 let waitTmr=null,waitKind='chat';
-const WAIT_STEPS={busy:['w_busy','w_busy2'],chat:['w_think','w_write'],search:['w_think','w_search','w_write'],vision:['w_look','w_read','w_write'],quiz:['w_quiz','w_quiz2'],ocr:['w_ocr']};
+const WAIT_STEPS={cards:['w_cards','w_quiz2'],solve:['w_solve','w_write'],busy:['w_busy','w_busy2'],chat:['w_think','w_write'],search:['w_think','w_search','w_write'],vision:['w_look','w_read','w_write'],quiz:['w_quiz','w_quiz2'],ocr:['w_ocr']};
 function addWait(kind='chat'){
   rmWait();waitKind=kind;
   const r=document.createElement('div');r.className='wait-row';r.id='waitrow';
@@ -2555,41 +3201,11 @@ function loadVoices(){
 }
 if(window.speechSynthesis){window.speechSynthesis.onvoiceschanged=loadVoices;loadVoices();let _vt=0;const _vi=setInterval(()=>{if(window.speechSynthesis.getVoices().length||++_vt>20){clearInterval(_vi);loadVoices();}},400);}
 
-function speakText(text){
-  if(!text||!window.speechSynthesis)return;
-  window.speechSynthesis.cancel();
-  const u=new SpeechSynthesisUtterance(text);
-  u.rate=S.speed;u.pitch=S.pitch;u.volume=S.vol;
-  const l=getLang(),pre=l.voiceLang.split('-')[0].toLowerCase(),vs=window.speechSynthesis.getVoices();
-  let sv=vs.find(v=>v.name===S.voice);
-  if(!(sv&&sv.lang.toLowerCase().startsWith(pre)))sv=vs.find(v=>v.lang.toLowerCase()===l.voiceLang.toLowerCase())||vs.find(v=>v.lang.toLowerCase().startsWith(pre))||null;
-  u.lang=l.voiceLang;            // never read Tamil/Hindi text with an English voice
-  if(sv)u.voice=sv;
-  window.speechSynthesis.speak(u);
-}
-function testVoice(){stopSpeech();speakText(tt('test_say'));}
-function stopSpeech(){
-  if(window.speechSynthesis)window.speechSynthesis.cancel();
-  if(activeSpeechBtn){
-    activeSpeechBtn.classList.remove('reading');
-    activeSpeechBtn.innerHTML=`<svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 010 14.14M15.54 8.46a5 5 0 010 7.07"/></svg>Read`;
-    activeSpeechBtn=null;
-  }
-}
-function toggleRead(btn){
-  if(activeSpeechBtn===btn){stopSpeech();return;}
-  stopSpeech();
-  const text=btn.dataset.txt||'';if(!text)return;
-  const u=new SpeechSynthesisUtterance(text);
-  u.rate=S.speed;u.pitch=S.pitch;u.volume=S.vol;
-  const sv=window.speechSynthesis.getVoices().find(v=>v.name===S.voice)||window.speechSynthesis.getVoices().find(v=>v.lang.startsWith('en'));
-  if(sv)u.voice=sv;
-  u.onend=stopSpeech;u.onerror=stopSpeech;
-  btn.classList.add('reading');
-  btn.innerHTML=`<svg viewBox="0 0 24 24"><rect x="6" y="4" width="4" height="16"/><rect x="14" y="4" width="4" height="16"/></svg>Stop`;
-  activeSpeechBtn=btn;
-  window.speechSynthesis.speak(u);
-}
+function speakText(text){Voice.speak(text,null);}
+function testVoice(){Voice.speak(tt('test_say'),null);}
+function updVoiceUI(){const on=S.cloudVoice!==false,a=document.getElementById('vgRow'),b=document.getElementById('devVoiceRow');if(a)a.style.display=on?'':'none';if(b)b.style.display=on?'none':'';}
+function stopSpeech(){Voice.stop();}
+function toggleRead(btn){if(Voice.activeBtn===btn){Voice.stop();return;}Voice.speak(btn.dataset.txt||'',btn);}
 function toggleMic(){
   if(!('webkitSpeechRecognition'in window)&&!('SpeechRecognition'in window)){showT('🎤','Not supported','Voice input needs Chrome or Edge');return;}
   if(isRec){recog&&recog.stop();return;}
@@ -2612,7 +3228,7 @@ function retry(userMsg){
     apiHist.pop();dispMsgs.pop();
     const last=document.getElementById('msgwrap').lastElementChild;if(last)last.remove();
   }
-  document.getElementById('msgin').value=userMsg;sendMsg();
+  document.getElementById('msgin').value=userMsg;forceFresh=true;sendMsg();
 }
 
 // ═══════════════════════════════════════════════════════════
@@ -2630,11 +3246,31 @@ async function genTitle(firstMsg,reply){
 // ═══════════════════════════════════════════════════════════
 //  SEND
 // ═══════════════════════════════════════════════════════════
-const QUIZ_RE_FE=/\b(quiz(zes)?|mcqs?|multiple[- ]choice|quiz me|test me|practice questions|trivia)\b/i;
+const QUIZ_RE_FE=/\b(q+u+i+z+e?s?|quizz?es|quize+|mcqs?|multiple[- ]choice|objective questions?|trivia|test me|test on|mock test|practice (questions|test)|ask me (some )?questions)\b|வினாடி|क्विज़?|प्रश्नोत्तरी/i;
 const IMG_REF_RE=/\b(image|photo|picture|pic|screenshot|it|this|that|he|she|him|her|they|face|person|left|right|background|text|writing|handwriting|colou?r|wearing|plant|animal|object)\b/i;
 const chatImgs={}; // last photos per chat, so follow-up questions about the same photo still work
 
 // Talks to the server and quietly retries while it wakes up or while every free model is busy.
+// Saved answers on this device: the same standalone question is answered instantly, without using any quota.
+let forceFresh=false;
+const AnswerCache={
+  K:'zp_ac',TTL:7*864e5,
+  all(){try{return JSON.parse(localStorage.getItem(this.K)||'{}');}catch{return{};}},
+  key(text,files){
+    const t=String(text||'').trim();
+    if(files&&files.length)return null;
+    if(t.split(/\s+/).length<3)return null;
+    if(/\b(it|its|this|that|these|those|he|she|they|him|her|them|his|their|above|previous|again|more|continue|same|also|else|another|next|last|earlier|before)\b/i.test(t))return null;   // depends on the chat
+    if(/\b(news|latest|today|tonight|yesterday|tomorrow|now|current|currently|live|price|prices|rate|rates|weather|forecast|score|scores|match|election|stock|market|trending|20\d\d)\b/i.test(t))return null; // changes over time
+    if(QUIZ_RE_FE.test(t)||/flash ?cards?|revision cards?|\b(draw|paint|generate|create|make|design)\b.{0,30}\b(image|picture|photo|logo|poster|drawing|wallpaper)\b|^\/(imagine|draw)/i.test(t)||MIST_CMD.test(t))return null;
+    return [t.toLowerCase().replace(/[\W_]+/g,' ').trim(),S.langId,S.tone,S.len,S.useEmoji,S.useTables,S.fmtNum].join('|');
+  },
+  get(k){if(!k)return null;const a=this.all(),v=a[k];if(!v||Date.now()-v.ts>this.TTL)return null;return v;},
+  put(k,v){if(!k)return;const a=this.all();a[k]={...v,ts:Date.now()};
+    const ks=Object.keys(a).sort((x,y)=>a[x].ts-a[y].ts);while(ks.length>120)delete a[ks.shift()];
+    try{localStorage.setItem(this.K,JSON.stringify(a));}catch{try{localStorage.removeItem(this.K);}catch{}}},
+};
+
 async function postChat(payload,maxMs=240000){
   const t0=Date.now();let delay=3000,lastErr=null;
   while(Date.now()-t0<maxMs){
@@ -2646,7 +3282,7 @@ async function postChat(payload,maxMs=240000){
       if(res.ok){
         setServer('online');
         const d=await res.json();
-        if(d.vision_failed||d.quiz||d.image_prompt||(d.reply&&String(d.reply).trim()))return d;
+        if(d.vision_failed||d.quiz||d.flashcards||d.image_prompt||(d.reply&&String(d.reply).trim()))return d;
         waitKind='busy';                                     // all free models busy → wait, ask again
         await wait(Math.max(4,Math.min(45,d.retry_after||10))*1000);continue;
       }
@@ -2673,6 +3309,24 @@ async function sendMsg(){
     const hasImg=filesSnap.some(f=>f.type.startsWith('image/'));
     text=hasImg?'Describe this image in detail and read any text or handwriting in it exactly.':'Read and summarise the content of this file.';
   }
+  const local=!filesSnap.length&&!forceFresh?localAnswer(text):null;
+  if(local){                                               // answered on this device: no server, no quota
+    inp.value='';inp.style.height='auto';
+    renderUser(text,getT(),true,[]);dispMsgs.push({role:'user',content:text,time:getT(),files:[]});
+    const rt=getT(),note=tt('local_answer');
+    renderBot(local,rt,true,text,note,[]);
+    dispMsgs.push({role:'bot',content:local,time:rt,lu:text,thinking:note,sources:[]});
+    apiHist.push({role:'user',content:text},{role:'assistant',content:local});
+    Usage.bump('local');
+    if(dispMsgs.filter(m=>m.role==='user').length===1){document.getElementById('chattitle').textContent=text.substring(0,48);saveCur(text.substring(0,48));}else saveCur(null);
+    return;
+  }
+  if(MIST_CMD.test(text)&&!filesSnap.length){
+    inp.value='';inp.style.height='auto';
+    renderUser(text,getT(),true,[]);dispMsgs.push({role:'user',content:text,time:getT(),files:[]});
+    if(!reviseMistakes(text)){const rt=getT(),m=tt('mist_empty');renderBot(m,rt,true,text);dispMsgs.push({role:'bot',content:m,time:rt,lu:text});saveCur(null);}
+    return;
+  }
   isSending=true;
   inp.value='';inp.style.height='auto';btn.disabled=true;
   stopSpeech();lastUserMsg=text;
@@ -2692,16 +3346,33 @@ async function sendMsg(){
   const hasImgs=filesSnap.some(f=>f.type.startsWith('image/'));
   const isNews=/\b(news|latest|today|price|weather|forecast|score|election|stock|market|rate)\b/i.test(text);
   if(serverState!=='online')warmBackend();
-  addWait(hasImgs?'vision':QUIZ_RE_FE.test(text)?'quiz':isNews&&S.webSearch?'search':'chat');
+  addWait(/flash ?cards?|revision cards?/i.test(text)?'cards':hasImgs?'vision':QUIZ_RE_FE.test(text)?'quiz':/\b(solve|calculate|find|prove|evaluate|simplify)\b|\d\s*[-+*/=^]\s*\d/i.test(text)?'solve':isNews&&S.webSearch?'search':'chat');
   attached=[];updatePrev();
   const chatId=curId;
+  const fresh=forceFresh;forceFresh=false;
+  const acKey=fresh?null:AnswerCache.key(text,filesSnap);
+  const saved=AnswerCache.get(acKey);
+  if(saved){                                              // instant, no server call, no quota
+    rmWait();Usage.bump('saved');
+    const rt=getT(),note=tt('saved_answer');
+    renderBot(saved.reply,rt,true,text,note,saved.sources||[],!!saved.study,!!saved.steps);
+    dispMsgs.push({role:'bot',content:saved.reply,time:rt,lu:text,thinking:note,sources:saved.sources||[],study:!!saved.study,steps:!!saved.steps});
+    apiHist.push({role:'user',content:text},{role:'assistant',content:saved.reply});
+    if(isFirst)document.getElementById('chattitle').textContent=text.substring(0,48);
+    saveCur(isFirst?text.substring(0,48):null);
+    isSending=false;btn.disabled=false;inp.focus();return;
+  }
+  const slimHist=()=>apiHist.slice(-8);
   try{
-    let data=await postChat(buildPayload(text,filesSnap,apiHist.slice(-20)));
+    const payload=buildPayload(text,filesSnap,slimHist());if(fresh)payload.nocache=true;
+    Usage.bump('chars',JSON.stringify(payload).length-(payload.images?JSON.stringify(payload.images).length:0));
+    let data=await postChat(payload);
+    Usage.bump(data.cached?'saved':'ai');
     if(data.vision_failed&&hasImgs){        // vision engines busy → read the text on-device and try once more
       waitKind='ocr';
       await ocrFallback(filesSnap,!!data.ocr_tried);
       waitKind='chat';
-      data=await postChat(buildPayload(text,filesSnap,apiHist.slice(-20),{noImages:true}));
+      data=await postChat(buildPayload(text,filesSnap,slimHist(),{noImages:true}));
     }
     rmWait();
     if(chatId!==curId){isSending=false;btn.disabled=false;return;} // user switched chats meanwhile
@@ -2711,8 +3382,13 @@ async function sendMsg(){
     const reply=tag.reply;
     apiHist.push({role:'user',content:text+histNote(filesSnap)});
 
-    if(data.quiz&&data.quiz.questions&&data.quiz.questions.length){
+    if(data.flashcards&&data.flashcards.cards&&data.flashcards.cards.length){
+      renderFlashcards(data.flashcards,rt,true,sources);
+      dispMsgs.push({role:'bot',content:'',time:rt,lu:text,flashcards:data.flashcards,sources});
+      apiHist.push({role:'assistant',content:`[I made ${data.flashcards.cards.length} flashcards "${data.flashcards.title}": `+data.flashcards.cards.map(c=>c.front).join(' ; ').slice(0,900)+']'});
+    } else if(data.quiz&&data.quiz.questions&&data.quiz.questions.length){
       renderQuiz(data.quiz,rt,true);
+      if(S.showSrc&&sources.length){const sb=document.createElement('div');sb.className='sources-block';sb.style.maxWidth='620px';sb.innerHTML=`<div class="sources-lbl">🔗 Based on</div>${sources.slice(0,3).map(srcCard).join('')}`;document.getElementById('msgwrap').lastElementChild.querySelector('.mbody').appendChild(sb);}
       dispMsgs.push({role:'bot',content:'',time:rt,lu:text,quiz:data.quiz});
       apiHist.push({role:'assistant',content:`[I made an interactive quiz "${data.quiz.title}": `+data.quiz.questions.map((q,i)=>`${i+1}) ${q.q} → ${q.options[q.answer]}`).join(' ; ').slice(0,1200)+']'});
     } else if(imagePrompt){
@@ -2723,13 +3399,14 @@ async function sendMsg(){
       startImageJob(card,imagePrompt,chatId);
     } else {
       const shown=reply||'No response received.';
-      renderBot(shown,rt,true,text,thinking,sources);
-      dispMsgs.push({role:'bot',content:shown,time:rt,lu:text,thinking,sources});
+      renderBot(shown,rt,true,text,thinking,sources,!!data.study,!!data.steps);
+      dispMsgs.push({role:'bot',content:shown,time:rt,lu:text,thinking,sources,study:!!data.study,steps:!!data.steps});
+      if(reply&&reply.length>40&&!data.retry)AnswerCache.put(acKey,{reply,sources,study:!!data.study,steps:!!data.steps});
       apiHist.push({role:'assistant',content:shown});
     }
     if(apiHist.length>40)apiHist=apiHist.slice(-40);
     if(isFirst){
-      const base=data.quiz?('Quiz: '+data.quiz.title):imagePrompt?('🎨 '+text):text;
+      const base=data.flashcards?('🃏 '+data.flashcards.title):data.quiz?('Quiz: '+data.quiz.title):imagePrompt?('🎨 '+text):text;
       saveCur(base.substring(0,48));
       genTitle(text,reply||base).then(title=>{if(chatId===curId)document.getElementById('chattitle').textContent=title;
         const chats=getChats(curUser),c=chats.find(x=>x.id===chatId);if(c){c.title=title;saveChats(curUser,chats);loadSB();}});
@@ -2758,6 +3435,7 @@ function chip(text){document.getElementById('msgin').value=text;sendMsg();}
 function spTab(name){
   document.querySelectorAll('.sp-tab').forEach(b=>{const on=b.dataset.tab===name;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);});
   document.querySelectorAll('.sp-pane').forEach(p=>p.classList.toggle('on',p.dataset.pane===name));
+  if(name==='data')renderUsage();
   const b=document.querySelector('.sp-body');if(b)b.scrollTop=0;
   try{sessionStorage.setItem('zp_sptab',name);}catch{}
 }
