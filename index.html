@@ -858,6 +858,110 @@ mark.hl .katex{font-weight:600}
 .fc-done h3{font-size:1.08rem;font-weight:700;color:var(--txt);margin-bottom:4px}
 .fc-done p{font-size:.84rem;color:var(--dim);margin-bottom:14px}
 
+
+/* ═══ LAYOUTS chosen from the content — calm, single-accent styling ═══ */
+.qz,.fc{border-radius:14px;box-shadow:var(--sh1);border-color:var(--bdr2);animation:qzIn .35s cubic-bezier(.2,.8,.2,1)}
+.qz::before,.fc::before{display:none}
+.qz-head,.fc-head{padding:16px 18px 12px;border-bottom:1px solid var(--bdr)}
+.qz-badge,.fc-badge{width:36px;height:36px;border-radius:9px;background:var(--surf2);border:1px solid var(--bdr2);color:var(--txt2);box-shadow:none}
+.qz-badge svg,.fc-badge svg{width:19px;height:19px}
+.qz-title,.fc-title{font-size:.95rem;font-weight:650;letter-spacing:-.005em}
+.qz-meta,.fc-meta{font-size:.72rem;color:var(--dim)}
+.qz-score{color:var(--txt2);background:transparent;border:1px solid var(--bdr2);font-weight:600;font-variant-numeric:tabular-nums}
+.qz-score.bump{animation:none}
+.qz-prog,.fc-prog{height:3px;margin:0;border-radius:0;background:var(--bdr)}
+.qz-prog>span,.fc-prog>span{background:var(--acc);border-radius:0}
+.qz-dots{padding:12px 18px 0;gap:5px}
+.qz-dot{width:18px;height:3px;border-radius:2px;background:var(--bdr2)}
+.qz-dot.cur{background:var(--acc);transform:none}
+.qz-dot.ok{background:#16a34a}.qz-dot.bad{background:#dc2626}
+.qz-qn{color:var(--dim);font-weight:600;letter-spacing:.06em;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.qz-type{font-size:.62rem;letter-spacing:.05em;padding:2px 7px;border-radius:5px;border:1px solid var(--bdr2);color:var(--txt2);background:transparent;font-weight:600}
+.qz-q{font-weight:600;font-size:1rem}
+.qz-opt{border-width:1px;border-radius:10px;animation-duration:.3s}
+.qz-opt:hover:not(:disabled){border-color:var(--acc);transform:none;box-shadow:none;background:var(--surf2)}
+.qz-key{border-radius:6px;font-weight:600;background:transparent}
+.qz-opt.ok{border-color:#16a34a;background:rgba(22,163,74,.07);animation:none}
+.qz-opt.ok .qz-key{background:#16a34a;border-color:#16a34a}
+.qz-opt.bad{border-color:#dc2626;background:rgba(220,38,38,.06);animation:shake .3s ease}
+.qz-opt.bad .qz-key{background:#dc2626;border-color:#dc2626}
+.qz-opt.dim{opacity:.55}
+.qz-ripple{display:none}
+.qz-exp-in{border-left:2px solid var(--bdr3);background:var(--surf2);border-radius:0 8px 8px 0}
+.qz-exp-in .v-ok{color:#15803d}.qz-exp-in .v-bad{color:#b91c1c}
+[data-theme="dark"] .qz-exp-in .v-ok{color:#4ade80}[data-theme="dark"] .qz-exp-in .v-bad{color:#f87171}
+.qz-btn{border-radius:8px;font-weight:600}
+.qz-btn.pri{box-shadow:none}.qz-btn.pri:hover,.qz-btn.sec:hover{transform:none}
+/* 2×2 tiles for short answers */
+.qz-opts.grid{grid-template-columns:1fr 1fr}
+.qz-opts.grid .qz-opt{flex-direction:column;justify-content:center;text-align:center;min-height:72px;gap:6px;font-size:.95rem;font-weight:600}
+.qz-opts.grid .qz-key{width:22px;height:22px;font-size:.66rem}
+/* True / False */
+.qz-opts.tf{grid-template-columns:1fr 1fr;gap:10px}
+.qz-opts.tf .qz-opt{flex-direction:row;justify-content:center;min-height:64px;font-size:.98rem;font-weight:600;gap:10px}
+.qz-opts.tf .qz-key{display:none}
+.qz-opts.tf .tf-ic{width:24px;height:24px;border-radius:50%;border:1px solid var(--bdr2);display:flex;align-items:center;justify-content:center;color:var(--txt2)}
+.qz-opts.tf .tf-ic svg{width:13px;height:13px}
+.qz-opts.tf .qz-opt.yes{order:1}.qz-opts.tf .qz-opt.no{order:2}
+.qz-opts.tf .qz-opt.ok .tf-ic{border-color:#16a34a;color:#16a34a}
+.qz-opts.tf .qz-opt.bad .tf-ic{border-color:#dc2626;color:#dc2626}
+/* fill in the blank */
+.qz-q .qz-blank{display:inline-flex;min-width:88px;justify-content:center;border-bottom:1.5px solid var(--txt2);margin:0 4px;padding:0 6px;color:var(--dim);font-weight:600;transition:color .25s,border-color .25s}
+.qz-q .qz-blank.ok{border-color:#16a34a;color:#15803d}
+.qz-q .qz-blank.bad{border-color:#16a34a;color:#15803d}
+[data-theme="dark"] .qz-q .qz-blank.ok,[data-theme="dark"] .qz-q .qz-blank.bad{color:#4ade80}
+.qz-q .qz-blank s{color:#b91c1c;margin-right:6px;font-weight:500}
+.qz-opts.chips{display:flex;flex-wrap:wrap;gap:8px}
+.qz-opts.chips .qz-opt{width:auto;border-radius:8px;padding:8px 14px;gap:8px}
+.qz-opts.chips .qz-key{width:20px;height:20px;font-size:.64rem}
+/* Assertion & Reason */
+.qz-ar{display:grid;gap:0;margin-bottom:12px;border:1px solid var(--bdr2);border-radius:10px;overflow:hidden}
+.qz-ar>div{display:flex;gap:12px;align-items:flex-start;padding:11px 13px;font-size:.9rem;line-height:1.55;color:var(--txt)}
+.qz-ar>div+div{border-top:1px solid var(--bdr2)}
+.qz-ar b{flex-shrink:0;min-width:74px;font-size:.66rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--dim);padding-top:3px}
+.qz-ar .a b::after{content:'Assertion'}.qz-ar .r b::after{content:'Reason'}
+.qz-ar b{font-size:0}.qz-ar b::after{font-size:.66rem}
+.qz-ar+.qz-q{font-size:.86rem;font-weight:500;color:var(--txt2)}
+/* passage */
+.qz-passage{max-height:190px;overflow:auto;padding:12px 15px;margin-bottom:12px;border-radius:8px;background:var(--surf2);border:1px solid var(--bdr2);border-left:2px solid var(--acc);font-size:.87rem;line-height:1.7;color:var(--txt2)}
+/* result */
+.qz-res h3{font-weight:650}
+.fc-pill{background:transparent!important;border:1px solid var(--bdr2);color:var(--txt2)!important;font-weight:600;display:inline-flex;align-items:center;gap:5px}
+.fc-pill::before{content:'';width:6px;height:6px;border-radius:50%}
+.fc-pill.l::before{background:#d97706}.fc-pill.k::before{background:#16a34a}
+/* flashcard faces */
+.fc-body{padding:16px 18px 18px}
+.fc-face{border-radius:12px;border:1px solid var(--bdr2);box-shadow:none}
+.fc-front{background:var(--surf)}
+.fc-card .fc-back{background:var(--surf2);border-color:var(--bdr2)}
+.fc-lbl{color:var(--dim);font-weight:700;letter-spacing:.08em}
+.fc-kind{display:none}
+.fc-txt{font-weight:600}
+.k-term .fc-front .fc-txt{font-size:1.55rem;font-weight:650;letter-spacing:-.015em;color:var(--txt)}
+.k-term .fc-front .fc-sub{font-size:.74rem;color:var(--dim);margin-top:6px}
+.fc-chip{font-size:.7rem;font-weight:600;color:var(--txt2);border:1px solid var(--bdr2);padding:2px 9px;border-radius:6px;margin-bottom:10px;background:var(--surf)}
+.k-formula .fc-back .fc-txt{font-size:1.3rem;font-weight:500;color:var(--txt)}
+.k-formula .fc-back .fc-txt .katex{font-size:1.2em}
+.k-formula .fc-back .fc-note{font-size:.78rem;color:var(--dim);margin-top:10px;padding-top:9px;border-top:1px solid var(--bdr2)}
+.fc-year{font-size:2.3rem;font-weight:700;letter-spacing:-.02em;line-height:1;color:var(--txt);font-variant-numeric:tabular-nums;margin-bottom:10px;padding-bottom:10px;border-bottom:2px solid var(--acc)}
+.k-date .fc-back .fc-txt{font-size:.9rem;font-weight:500;color:var(--txt2)}
+.fc-gap{display:inline-block;min-width:76px;border-bottom:1.5px solid var(--txt2);margin:0 3px;height:1.1em;vertical-align:-2px}
+.fc-fill{color:var(--txt);font-weight:700;border-bottom:1.5px solid var(--acc);padding:0 3px}
+.k-list .fc-back{justify-content:flex-start;padding-top:34px}
+.fc-pts{list-style:none;display:grid;gap:0;width:100%;text-align:left;counter-reset:p;border-top:1px solid var(--bdr2)}
+.fc-pts li{counter-increment:p;display:flex;gap:10px;align-items:baseline;font-size:.88rem;font-weight:500;line-height:1.45;color:var(--txt);padding:8px 2px;border-bottom:1px solid var(--bdr2);opacity:0;transition:opacity .3s}
+.fc-pts li::before{content:counter(p) '.';flex-shrink:0;width:16px;color:var(--dim);font-size:.8rem;font-weight:600;font-variant-numeric:tabular-nums}
+.fc-card.flip .fc-pts li{opacity:1}
+.fc-card.flip .fc-pts li:nth-child(2){transition-delay:.06s}.fc-card.flip .fc-pts li:nth-child(3){transition-delay:.12s}.fc-card.flip .fc-pts li:nth-child(n+4){transition-delay:.18s}
+.fc-count{margin-top:10px;font-size:.72rem;font-weight:600;color:var(--dim)}
+.fc-btn{border-width:1px;border-radius:9px}
+.fc-btn:hover{transform:none}
+.fc-swipe{border-width:1.5px!important;transform:none!important;border-radius:6px}
+.fc-done .big{width:44px;height:44px;margin:0 auto 10px;border-radius:50%;border:1px solid var(--bdr2);display:flex;align-items:center;justify-content:center;color:#16a34a;animation:none}
+.fc-done .big svg{width:22px;height:22px}
+.fc-done h3{font-weight:650}
+@media(max-width:520px){.fc-head{flex-wrap:wrap;row-gap:6px}.fc-stats{order:3;margin-left:48px;width:calc(100% - 48px)}.k-term .fc-front .fc-txt{font-size:1.3rem}.fc-year{font-size:2rem}}
+
 /* ═══ MISTAKE NOTEBOOK ═══ */
 .tb-btn .badge{position:absolute;top:-4px;right:-4px;min-width:17px;height:17px;padding:0 4px;border-radius:9px;background:#ef4444;color:#fff;font-size:.6rem;font-weight:800;display:flex;align-items:center;justify-content:center;border:2px solid var(--top)}
 .tb-btn .badge:empty{display:none}
@@ -1306,7 +1410,7 @@ const SRC_GROUPS=['wire','india','biz','world','other'];
 const DEF_SOURCES=NEWS_SRCS.filter(s=>s.on).map(s=>s.id);
 const SEND_HINTS=true; // sends {search, domains, language} with each request so the backend can skip needless searches. Set false if your backend rejects unknown fields.
 
-const I18N={"en": {"settings": "Settings", "tab_general": "General", "tab_replies": "Replies", "tab_search": "News", "tab_data": "Data", "language": "Language", "lang_desc": "Replies, voice and microphone switch together.", "theme": "Theme", "light": "Light", "dark": "Dark", "text_size": "Text size", "small": "Small", "medium": "Medium", "large": "Large", "voice": "Voice", "auto_read": "Read replies aloud", "speed": "Speed", "preview": "Preview voice", "tone": "Tone", "friendly": "Friendly", "casual": "Casual", "formal": "Formal", "concise": "Concise", "length": "Length", "short": "Short", "standard": "Standard", "detailed": "Detailed", "use_emoji": "Use emojis", "follow": "Suggest follow-up questions", "tables": "Tables for comparisons", "more": "More options", "xcode": "Explain code", "stepmath": "Step-by-step maths", "fmtnum": "Indian number format (1,00,000)", "proctx": "Add background context", "render_md": "Format text (markdown)", "timestamps": "Show time on messages", "enter_send": "Enter key sends", "autoscroll": "Auto-scroll", "autotitle": "Auto-name chats", "autotitle_d": "Uses one extra request per chat", "charcount": "Character counter", "pitch": "Pitch", "volume": "Volume", "web_search": "Web search", "web_search_d": "Look up current information", "show_src": "Show source links", "news_depth": "News detail", "brief": "Brief", "indepth": "In-depth", "trusted_src": "Trusted news sources", "src_hint": "Only ticked sources are used. The rest stay off to save searches.", "reset_trusted": "Reset to trusted", "images": "Images", "vision_full": "Recognise objects in photos", "vision_full_d": "One-time ~250 MB download, then free and offline. Text reading (OCR) is always on.", "export": "Export chats", "clear": "Clear all chats", "new_chat": "New conversation", "recent": "Recent chats", "online": "Online", "placeholder": "Message Zippy...", "hint": "Enter to send · Shift+Enter for new line · 📎 attach images & text files", "empty_h": "What can I help with?", "empty_p": "Ask anything — news, research, coding, maths, files, or just a conversation.", "chip_news": "📰 India News", "chip_cmp": "📊 Compare", "chip_prob": "🌧 Probability", "chip_ai": "🤖 ML/AI", "chip_ideas": "💡 Ideas", "chip_mkts": "📈 Markets", "listening": "Listening…", "lang_set": "Language changed", "on_count": "{n} on", "grp_wire": "Wire services & official", "grp_india": "India", "grp_biz": "Business", "grp_world": "World", "grp_other": "Sports & science", "analysing": "Analysing image…", "reading_text": "Reading text…", "downloading": "Loading model", "ready": "Ready", "img_fail": "Could not analyse this image right now. Please retry.", "img_text_only": "Full analysis busy - read the text in the photo only", "test_say": "Hello, I am Zippy AI. I can search the web, read documents and help you in many languages.", "waking": "Starting…", "offline": "Offline", "w_waking": "Starting the server…", "w_waking_sub": "The free server was asleep. The first message can take up to a minute ({s}s)", "w_think": "Thinking…", "w_search": "Searching the web…", "w_write": "Writing the answer…", "w_look": "Looking at your image…", "w_read": "Reading details and text…", "w_quiz": "Preparing your quiz…", "w_quiz2": "Checking every answer…", "w_ocr": "Reading the text in your photo…", "w_secs": "{s}s", "w_busy": "Finding a free AI model for you…", "w_busy2": "Lots of people are chatting — still working on it…", "soft_fail": "Zippy needs a little more time right now. Tap Retry and it will pick up where it left off.", "img_retrying": "The free painters are busy — trying again automatically…", "img_soft": "This one is taking longer than usual. Tap Regenerate to try again.", "img_head": "Image generation", "img_start": "Warming up the image engine…", "img_elapsed": "{s}s elapsed", "img_fail_gen": "Could not create the image. Tap Regenerate.", "img_saved_missing": "This image is not saved on this device. Tap Regenerate to paint it again.", "regen": "Regenerate", "download": "Download", "prep_img": "Preparing…", "qz_of": "Question {i} of {n}", "qz_next": "Next", "qz_finish": "See results", "qz_keys": "Keys: A–D · Enter", "qz_correct": "Correct!", "qz_wrong": "Not quite. The answer is", "qz_retry": "Try again", "qz_review": "Review answers", "qz_score": "Score", "qz_r_great": "Outstanding!", "qz_r_good": "Great job!", "qz_r_ok": "Good effort!", "qz_r_low": "Keep practising!", "qz_r_sub": "You got {c} of {n} correct.", "qz_qs": "{n} questions", "your_ans": "Your answer", "right_ans": "Correct answer", "local_answer": "Answered on your device — no server or quota used.", "saver": "Quota saver", "saver_d": "Max saving uses small fast models for simple chat, sends history only for follow-ups and keeps answers tight.", "saver_max": "Max saving", "saver_bal": "Balanced", "saver_q": "Best quality", "use_title": "Usage today", "use_ai": "AI answers", "use_free": "free answers (no quota)", "use_pct": "answered free", "use_detail": "On this device: {s} saved answers reused · {l} answered on device · ~{k}k tokens sent", "use_loading": "Checking the server…", "use_server": "Server today: {a} AI calls · {s} saved answers reused · ~{k}k tokens · {x} calls skipped (limit nearly reached)", "use_left": "Requests left today (as reported by the provider)", "use_offline": "Server stats unavailable right now.", "saved_answer": "Saved answer — shown instantly, no quota used. Tap Retry for a fresh one.", "show_all": "Show all", "next_step": "Next step", "step_of": "Step {i} of {n}", "solved": "Solved ✓", "similar_q": "Similar question", "similar_prompt": "Give me one similar practice question (answer hidden) for:", "w_cards": "Making your flashcards…", "w_solve": "Working it out step by step…", "based_on": "Based on", "cloud_voice": "Natural voice", "cloud_voice_d": "Same human-like voice on every device", "voice_type": "Voice", "male": "Male", "female": "Female", "device_voice": "Device voice (used when natural voice is off)", "mist_title": "Mistake notebook", "mist_sub": "{n} questions you got wrong. Get each right twice in revision to clear it.", "mist_how": "Questions you get wrong in quizzes are saved here automatically.", "mist_empty": "No mistakes saved yet. Take a quiz — any question you get wrong will appear here for revision.", "mist_empty_short": "No mistakes saved yet", "mist_revise": "Revise as quiz", "mist_clear": "Clear all", "mist_clear_q": "Delete all saved mistakes?", "mist_quiz": "Revise my mistakes", "mist_missed": "missed {n} times", "fc_meta": "{n} cards · {d} to study now", "fc_learning": "{n} learning", "fc_known": "{n} known", "fc_q": "Question", "fc_a": "Answer", "fc_tap": "Tap to flip", "fc_again": "Again", "fc_again_s": "show soon", "fc_hard": "Hard", "fc_hard_s": "tomorrow", "fc_good": "Got it", "fc_good_s": "in {d} day(s)", "fc_keys": "Tap or Space to flip · swipe ← again · → got it · keys 1 2 3", "fc_done": "Session complete!", "fc_done_sub": "You know {k} of {n} cards. Come back later — due cards will be ready.", "fc_again_all": "Study all again", "fc_shuffle": "Shuffle", "fc_caught": "All caught up!", "fc_next": "Next review in about {d} day(s).", "fc_anyway": "Study anyway"}, "ta": {"settings": "அமைப்புகள்", "tab_general": "பொது", "tab_replies": "பதில்கள்", "tab_search": "செய்தி", "tab_data": "தரவு", "language": "மொழி", "lang_desc": "பதில், குரல், மைக் ஒன்றாக மாறும்.", "theme": "தீம்", "light": "வெளிச்சம்", "dark": "இருள்", "text_size": "எழுத்து அளவு", "small": "சிறியது", "medium": "நடுத்தரம்", "large": "பெரியது", "voice": "குரல்", "auto_read": "பதில்களை உரக்கப் படி", "speed": "வேகம்", "preview": "குரலைக் கேள்", "tone": "பாணி", "friendly": "நட்பு", "casual": "இயல்பு", "formal": "முறையான", "concise": "சுருக்கம்", "length": "நீளம்", "short": "குறுகியது", "standard": "சாதாரணம்", "detailed": "விரிவானது", "use_emoji": "எமோஜி பயன்படுத்து", "follow": "தொடர் கேள்விகளை பரிந்துரை", "tables": "ஒப்பீட்டிற்கு அட்டவணை", "more": "மேலும் விருப்பங்கள்", "xcode": "கோடை விளக்கு", "stepmath": "கணக்கு படிப்படியாக", "fmtnum": "இந்திய எண் வடிவம் (1,00,000)", "proctx": "பின்னணி தகவல் சேர்", "render_md": "உரை வடிவமைப்பு (markdown)", "timestamps": "செய்தியில் நேரம் காட்டு", "enter_send": "Enter அழுத்தினால் அனுப்பு", "autoscroll": "தானாக நகர்த்து", "autotitle": "உரையாடலுக்கு தானாகப் பெயரிடு", "autotitle_d": "ஒவ்வொரு உரையாடலுக்கும் ஒரு கூடுதல் கோரிக்கை", "charcount": "எழுத்து எண்ணிக்கை", "pitch": "சுருதி", "volume": "ஒலி அளவு", "web_search": "இணையத் தேடல்", "web_search_d": "நடப்புத் தகவலைத் தேடும்", "show_src": "மூல இணைப்புகளைக் காட்டு", "news_depth": "செய்தி விவரம்", "brief": "சுருக்கம்", "indepth": "ஆழமாக", "trusted_src": "நம்பகமான செய்தி மூலங்கள்", "src_hint": "டிக் செய்தவை மட்டுமே பயன்படும். மற்றவை தேடலைச் சேமிக்க அணைந்திருக்கும்.", "reset_trusted": "நம்பகமானவற்றுக்கு மீட்டமை", "images": "படங்கள்", "vision_full": "புகைப்படத்தில் பொருட்களை அடையாளம் காண்", "vision_full_d": "ஒருமுறை ~250 MB பதிவிறக்கம், பின் இலவசம். எழுத்து வாசிப்பு (OCR) எப்போதும் இயங்கும்.", "export": "உரையாடல்களை ஏற்றுமதி செய்", "clear": "அனைத்தையும் அழி", "new_chat": "புதிய உரையாடல்", "recent": "சமீபத்தியவை", "online": "ஆன்லைன்", "placeholder": "Zippy-க்கு செய்தி...", "hint": "அனுப்ப Enter · புதிய வரி Shift+Enter · 📎 படம்/உரை கோப்பு இணை", "empty_h": "நான் எப்படி உதவலாம்?", "empty_p": "செய்தி, ஆராய்ச்சி, கோடிங், கணிதம் என எதையும் கேளுங்கள்.", "chip_news": "📰 இந்திய செய்தி", "chip_cmp": "📊 ஒப்பீடு", "chip_prob": "🌧 நிகழ்தகவு", "chip_ai": "🤖 AI", "chip_ideas": "💡 யோசனைகள்", "chip_mkts": "📈 சந்தை", "listening": "கேட்கிறேன்…", "lang_set": "மொழி மாற்றப்பட்டது", "on_count": "{n} இயக்கத்தில்", "grp_wire": "செய்தி நிறுவனங்கள் & அரசு", "grp_india": "இந்தியா", "grp_biz": "வணிகம்", "grp_world": "உலகம்", "grp_other": "விளையாட்டு & அறிவியல்", "analysing": "படத்தை ஆராய்கிறது…", "reading_text": "எழுத்தை வாசிக்கிறது…", "downloading": "மாடல் ஏற்றுகிறது", "ready": "தயார்", "test_say": "வணக்கம், நான் Zippy AI. இணையத்தில் தேடி உங்களுக்கு உதவுவேன்.", "waking": "தொடங்குகிறது…", "offline": "ஆஃப்லைன்", "w_waking": "சர்வர் தொடங்குகிறது…", "w_waking_sub": "இலவச சர்வர் தூக்கத்திலிருந்து எழுகிறது. முதல் செய்திக்கு ஒரு நிமிடம் ஆகலாம் ({s}வி)", "w_think": "யோசிக்கிறது…", "w_search": "இணையத்தில் தேடுகிறது…", "w_write": "பதில் எழுதுகிறது…", "w_look": "உங்கள் படத்தைப் பார்க்கிறது…", "w_quiz": "வினாடி வினா தயாராகிறது…", "qz_next": "அடுத்து", "qz_finish": "முடிவுகள்", "qz_correct": "சரி!", "qz_retry": "மீண்டும்", "regen": "மீண்டும் உருவாக்கு"}, "hi": {"settings": "सेटिंग्स", "tab_general": "सामान्य", "tab_replies": "जवाब", "tab_search": "समाचार", "tab_data": "डेटा", "language": "भाषा", "lang_desc": "जवाब, आवाज़ और माइक साथ में बदलते हैं।", "theme": "थीम", "light": "हल्का", "dark": "गहरा", "text_size": "अक्षर का आकार", "small": "छोटा", "medium": "मध्यम", "large": "बड़ा", "voice": "आवाज़", "auto_read": "जवाब बोलकर सुनाएँ", "speed": "गति", "preview": "आवाज़ सुनें", "tone": "अंदाज़", "friendly": "दोस्ताना", "casual": "सहज", "formal": "औपचारिक", "concise": "संक्षिप्त", "length": "लंबाई", "short": "छोटा", "standard": "सामान्य", "detailed": "विस्तृत", "use_emoji": "इमोजी का उपयोग", "follow": "अगले सवाल सुझाएँ", "tables": "तुलना के लिए तालिका", "more": "और विकल्प", "xcode": "कोड समझाएँ", "stepmath": "गणित चरण-दर-चरण", "fmtnum": "भारतीय संख्या प्रारूप (1,00,000)", "proctx": "पृष्ठभूमि जानकारी जोड़ें", "render_md": "टेक्स्ट फ़ॉर्मेटिंग (markdown)", "timestamps": "संदेश पर समय दिखाएँ", "enter_send": "Enter से भेजें", "autoscroll": "अपने-आप स्क्रॉल", "autotitle": "चैट को अपने-आप नाम दें", "autotitle_d": "हर चैट पर एक अतिरिक्त अनुरोध लगता है", "charcount": "अक्षर गिनती", "pitch": "पिच", "volume": "वॉल्यूम", "web_search": "वेब खोज", "web_search_d": "ताज़ा जानकारी खोजें", "show_src": "स्रोत लिंक दिखाएँ", "news_depth": "समाचार का विवरण", "brief": "संक्षिप्त", "indepth": "गहराई से", "trusted_src": "भरोसेमंद समाचार स्रोत", "src_hint": "केवल चुने हुए स्रोत इस्तेमाल होते हैं। बाकी खोज बचाने के लिए बंद रहते हैं।", "reset_trusted": "भरोसेमंद पर रीसेट करें", "images": "चित्र", "vision_full": "फ़ोटो में वस्तुएँ पहचानें", "vision_full_d": "एक बार ~250 MB डाउनलोड, फिर मुफ़्त। टेक्स्ट पढ़ना (OCR) हमेशा चालू रहता है।", "export": "चैट निर्यात करें", "clear": "सभी चैट मिटाएँ", "new_chat": "नई बातचीत", "recent": "हाल की चैट", "online": "ऑनलाइन", "placeholder": "Zippy को संदेश लिखें...", "hint": "भेजने के लिए Enter · नई पंक्ति के लिए Shift+Enter · 📎 फ़ाइल जोड़ें", "empty_h": "मैं कैसे मदद करूँ?", "empty_p": "समाचार, शोध, कोडिंग, गणित — कुछ भी पूछें।", "chip_news": "📰 भारत समाचार", "chip_cmp": "📊 तुलना", "chip_prob": "🌧 संभावना", "chip_ai": "🤖 AI", "chip_ideas": "💡 आइडिया", "chip_mkts": "📈 बाज़ार", "listening": "सुन रहा हूँ…", "lang_set": "भाषा बदली गई", "on_count": "{n} चालू", "grp_wire": "एजेंसी व सरकारी", "grp_india": "भारत", "grp_biz": "व्यापार", "grp_world": "विश्व", "grp_other": "खेल व विज्ञान", "analysing": "चित्र का विश्लेषण…", "reading_text": "टेक्स्ट पढ़ रहा है…", "downloading": "मॉडल लोड हो रहा है", "ready": "तैयार", "test_say": "नमस्ते, मैं Zippy AI हूँ। मैं वेब पर खोजकर आपकी मदद कर सकता हूँ।", "waking": "शुरू हो रहा है…", "offline": "ऑफ़लाइन", "w_waking": "सर्वर शुरू हो रहा है…", "w_waking_sub": "मुफ़्त सर्वर सो रहा था। पहले संदेश में एक मिनट लग सकता है ({s}से)", "w_think": "सोच रहा है…", "w_search": "वेब पर खोज रहा है…", "w_write": "जवाब लिख रहा है…", "w_look": "आपकी तस्वीर देख रहा है…", "w_quiz": "क्विज़ तैयार हो रहा है…", "qz_next": "अगला", "qz_finish": "परिणाम देखें", "qz_correct": "सही!", "qz_retry": "फिर से", "regen": "फिर से बनाएँ"}, "te": {"settings": "సెట్టింగ్స్", "tab_general": "సాధారణం", "tab_replies": "సమాధానాలు", "tab_search": "వార్తలు", "tab_data": "డేటా", "language": "భాష", "lang_desc": "సమాధానం, వాయిస్, మైక్ కలిపి మారతాయి.", "theme": "థీమ్", "light": "లైట్", "dark": "డార్క్", "text_size": "అక్షరాల పరిమాణం", "small": "చిన్నది", "medium": "మధ్యస్థం", "large": "పెద్దది", "voice": "వాయిస్", "auto_read": "సమాధానాలను చదివి వినిపించు", "speed": "వేగం", "preview": "వాయిస్ వినండి", "tone": "శైలి", "friendly": "స్నేహపూర్వకం", "casual": "సాధారణం", "formal": "అధికారికం", "concise": "క్లుప్తంగా", "length": "నిడివి", "short": "చిన్నది", "standard": "సాధారణం", "detailed": "వివరంగా", "trusted_src": "నమ్మదగిన వార్తా మూలాలు", "new_chat": "కొత్త సంభాషణ", "recent": "ఇటీవలివి", "online": "ఆన్‌లైన్", "placeholder": "Zippyకి సందేశం...", "empty_h": "నేను ఎలా సహాయం చేయగలను?", "empty_p": "వార్తలు, పరిశోధన, కోడింగ్, లెక్కలు — ఏదైనా అడగండి.", "listening": "వింటున్నాను…", "lang_set": "భాష మార్చబడింది", "test_say": "నమస్కారం, నేను Zippy AI."}, "kn": {"settings": "ಸೆಟ್ಟಿಂಗ್ಸ್", "tab_general": "ಸಾಮಾನ್ಯ", "tab_replies": "ಉತ್ತರಗಳು", "tab_search": "ಸುದ್ದಿ", "tab_data": "ಡೇಟಾ", "language": "ಭಾಷೆ", "lang_desc": "ಉತ್ತರ, ಧ್ವನಿ, ಮೈಕ್ ಒಟ್ಟಿಗೆ ಬದಲಾಗುತ್ತವೆ.", "theme": "ಥೀಮ್", "light": "ಲೈಟ್", "dark": "ಡಾರ್ಕ್", "text_size": "ಅಕ್ಷರ ಗಾತ್ರ", "small": "ಚಿಕ್ಕದು", "medium": "ಮಧ್ಯಮ", "large": "ದೊಡ್ಡದು", "voice": "ಧ್ವನಿ", "auto_read": "ಉತ್ತರಗಳನ್ನು ಓದಿ ಹೇಳು", "speed": "ವೇಗ", "preview": "ಧ್ವನಿ ಕೇಳಿ", "tone": "ಶೈಲಿ", "friendly": "ಸ್ನೇಹಪರ", "casual": "ಸಾಮಾನ್ಯ", "formal": "ಔಪಚಾರಿಕ", "concise": "ಸಂಕ್ಷಿಪ್ತ", "length": "ಉದ್ದ", "short": "ಚಿಕ್ಕದು", "standard": "ಸಾಮಾನ್ಯ", "detailed": "ವಿವರವಾಗಿ", "trusted_src": "ವಿಶ್ವಾಸಾರ್ಹ ಸುದ್ದಿ ಮೂಲಗಳು", "new_chat": "ಹೊಸ ಸಂಭಾಷಣೆ", "recent": "ಇತ್ತೀಚಿನವು", "online": "ಆನ್‌ಲೈನ್", "placeholder": "Zippy ಗೆ ಸಂದೇಶ...", "empty_h": "ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?", "empty_p": "ಸುದ್ದಿ, ಸಂಶೋಧನೆ, ಕೋಡಿಂಗ್, ಗಣಿತ — ಏನಾದರೂ ಕೇಳಿ.", "listening": "ಕೇಳುತ್ತಿದ್ದೇನೆ…", "lang_set": "ಭಾಷೆ ಬದಲಾಯಿಸಲಾಗಿದೆ", "test_say": "ನಮಸ್ಕಾರ, ನಾನು Zippy AI."}, "ml": {"settings": "ക്രമീകരണങ്ങൾ", "tab_general": "പൊതുവായത്", "tab_replies": "മറുപടികൾ", "tab_search": "വാർത്ത", "tab_data": "ഡാറ്റ", "language": "ഭാഷ", "lang_desc": "മറുപടി, ശബ്ദം, മൈക്ക് ഒരുമിച്ച് മാറും.", "theme": "തീം", "light": "ലൈറ്റ്", "dark": "ഡാർക്ക്", "text_size": "അക്ഷര വലുപ്പം", "small": "ചെറുത്", "medium": "ഇടത്തരം", "large": "വലുത്", "voice": "ശബ്ദം", "auto_read": "മറുപടികൾ വായിച്ചു കേൾപ്പിക്കുക", "speed": "വേഗത", "preview": "ശബ്ദം കേൾക്കുക", "tone": "ശൈലി", "friendly": "സൗഹൃദം", "casual": "സാധാരണം", "formal": "ഔപചാരികം", "concise": "ചുരുക്കം", "length": "ദൈർഘ്യം", "short": "ചെറുത്", "standard": "സാധാരണം", "detailed": "വിശദമായി", "trusted_src": "വിശ്വസനീയ വാർത്താ ഉറവിടങ്ങൾ", "new_chat": "പുതിയ സംഭാഷണം", "recent": "സമീപകാലം", "online": "ഓൺലൈൻ", "placeholder": "Zippy-ക്ക് സന്ദേശം...", "empty_h": "ഞാൻ എങ്ങനെ സഹായിക്കണം?", "empty_p": "വാർത്ത, ഗവേഷണം, കോഡിംഗ്, ഗണിതം — എന്തും ചോദിക്കൂ.", "listening": "കേൾക്കുന്നു…", "lang_set": "ഭാഷ മാറ്റി", "test_say": "നമസ്കാരം, ഞാൻ Zippy AI ആണ്."}, "fr": {"settings": "Paramètres", "tab_general": "Général", "tab_replies": "Réponses", "tab_search": "Actualités", "tab_data": "Données", "language": "Langue", "lang_desc": "Réponses, voix et micro changent ensemble.", "theme": "Thème", "light": "Clair", "dark": "Sombre", "text_size": "Taille du texte", "small": "Petit", "medium": "Moyen", "large": "Grand", "voice": "Voix", "auto_read": "Lire les réponses à voix haute", "speed": "Vitesse", "preview": "Écouter la voix", "tone": "Ton", "friendly": "Amical", "casual": "Décontracté", "formal": "Formel", "concise": "Concis", "length": "Longueur", "short": "Court", "standard": "Standard", "detailed": "Détaillé", "trusted_src": "Sources d'actualité fiables", "new_chat": "Nouvelle conversation", "recent": "Récentes", "online": "En ligne", "placeholder": "Écrire à Zippy...", "hint": "Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne", "empty_h": "Comment puis-je aider ?", "empty_p": "Actualités, recherche, code, maths — demandez ce que vous voulez.", "listening": "J'écoute…", "lang_set": "Langue modifiée", "test_say": "Bonjour, je suis Zippy AI."}, "es": {"settings": "Ajustes", "tab_general": "General", "tab_replies": "Respuestas", "tab_search": "Noticias", "tab_data": "Datos", "language": "Idioma", "lang_desc": "Respuesta, voz y micrófono cambian juntos.", "theme": "Tema", "light": "Claro", "dark": "Oscuro", "text_size": "Tamaño del texto", "small": "Pequeño", "medium": "Mediano", "large": "Grande", "voice": "Voz", "auto_read": "Leer respuestas en voz alta", "speed": "Velocidad", "preview": "Escuchar voz", "tone": "Tono", "friendly": "Amistoso", "casual": "Informal", "formal": "Formal", "concise": "Conciso", "length": "Longitud", "short": "Corta", "standard": "Estándar", "detailed": "Detallada", "trusted_src": "Fuentes de noticias fiables", "new_chat": "Nueva conversación", "recent": "Recientes", "online": "En línea", "placeholder": "Escribe a Zippy...", "hint": "Intro para enviar · Mayús+Intro para nueva línea", "empty_h": "¿En qué puedo ayudarte?", "empty_p": "Noticias, investigación, código, mates — pregunta lo que quieras.", "listening": "Escuchando…", "lang_set": "Idioma cambiado", "test_say": "Hola, soy Zippy AI."}};
+const I18N={"en": {"settings": "Settings", "tab_general": "General", "tab_replies": "Replies", "tab_search": "News", "tab_data": "Data", "language": "Language", "lang_desc": "Replies, voice and microphone switch together.", "theme": "Theme", "light": "Light", "dark": "Dark", "text_size": "Text size", "small": "Small", "medium": "Medium", "large": "Large", "voice": "Voice", "auto_read": "Read replies aloud", "speed": "Speed", "preview": "Preview voice", "tone": "Tone", "friendly": "Friendly", "casual": "Casual", "formal": "Formal", "concise": "Concise", "length": "Length", "short": "Short", "standard": "Standard", "detailed": "Detailed", "use_emoji": "Use emojis", "follow": "Suggest follow-up questions", "tables": "Tables for comparisons", "more": "More options", "xcode": "Explain code", "stepmath": "Step-by-step maths", "fmtnum": "Indian number format (1,00,000)", "proctx": "Add background context", "render_md": "Format text (markdown)", "timestamps": "Show time on messages", "enter_send": "Enter key sends", "autoscroll": "Auto-scroll", "autotitle": "Auto-name chats", "autotitle_d": "Uses one extra request per chat", "charcount": "Character counter", "pitch": "Pitch", "volume": "Volume", "web_search": "Web search", "web_search_d": "Look up current information", "show_src": "Show source links", "news_depth": "News detail", "brief": "Brief", "indepth": "In-depth", "trusted_src": "Trusted news sources", "src_hint": "Only ticked sources are used. The rest stay off to save searches.", "reset_trusted": "Reset to trusted", "images": "Images", "vision_full": "Recognise objects in photos", "vision_full_d": "One-time ~250 MB download, then free and offline. Text reading (OCR) is always on.", "export": "Export chats", "clear": "Clear all chats", "new_chat": "New conversation", "recent": "Recent chats", "online": "Online", "placeholder": "Message Zippy...", "hint": "Enter to send · Shift+Enter for new line · 📎 attach images & text files", "empty_h": "What can I help with?", "empty_p": "Ask anything — news, research, coding, maths, files, or just a conversation.", "chip_news": "📰 India News", "chip_cmp": "📊 Compare", "chip_prob": "🌧 Probability", "chip_ai": "🤖 ML/AI", "chip_ideas": "💡 Ideas", "chip_mkts": "📈 Markets", "listening": "Listening…", "lang_set": "Language changed", "on_count": "{n} on", "grp_wire": "Wire services & official", "grp_india": "India", "grp_biz": "Business", "grp_world": "World", "grp_other": "Sports & science", "analysing": "Analysing image…", "reading_text": "Reading text…", "downloading": "Loading model", "ready": "Ready", "img_fail": "Could not analyse this image right now. Please retry.", "img_text_only": "Full analysis busy - read the text in the photo only", "test_say": "Hello, I am Zippy AI. I can search the web, read documents and help you in many languages.", "waking": "Starting…", "offline": "Offline", "w_waking": "Starting the server…", "w_waking_sub": "The free server was asleep. The first message can take up to a minute ({s}s)", "w_think": "Thinking…", "w_search": "Searching the web…", "w_write": "Writing the answer…", "w_look": "Looking at your image…", "w_read": "Reading details and text…", "w_quiz": "Preparing your quiz…", "w_quiz2": "Checking every answer…", "w_ocr": "Reading the text in your photo…", "w_secs": "{s}s", "w_busy": "Finding a free AI model for you…", "w_busy2": "Lots of people are chatting — still working on it…", "soft_fail": "Zippy needs a little more time right now. Tap Retry and it will pick up where it left off.", "img_retrying": "The free painters are busy — trying again automatically…", "img_soft": "This one is taking longer than usual. Tap Regenerate to try again.", "img_head": "Image generation", "img_start": "Warming up the image engine…", "img_elapsed": "{s}s elapsed", "img_fail_gen": "Could not create the image. Tap Regenerate.", "img_saved_missing": "This image is not saved on this device. Tap Regenerate to paint it again.", "regen": "Regenerate", "download": "Download", "prep_img": "Preparing…", "qz_of": "Question {i} of {n}", "qz_next": "Next", "qz_finish": "See results", "qz_keys": "Keys: A–D · Enter", "qz_correct": "Correct.", "qz_wrong": "Incorrect. The answer is", "qz_retry": "Try again", "qz_review": "Review answers", "qz_score": "Score", "qz_r_great": "Excellent result", "qz_r_good": "Good result", "qz_r_ok": "Fair result", "qz_r_low": "Needs more practice", "qz_r_sub": "You got {c} of {n} correct.", "qz_qs": "{n} questions", "your_ans": "Your answer", "right_ans": "Correct answer", "qt_tf": "True or false", "qt_blank": "Fill in the blank", "qt_ar": "Assertion & reason", "qt_ar_q": "Choose the correct option.", "qt_passage": "Read & answer", "fc_term": "Term", "fc_def": "Meaning", "fc_term_q": "What does it mean?", "fc_formula_for": "Formula for", "fc_formula": "Formula", "fc_when": "When?", "fc_date": "Date", "fc_timeline": "Timeline", "fc_fill": "Fill the blank", "fc_points": "Key points", "fc_n_points": "{n} points to recall", "quiz_default": "Quiz", "local_answer": "Answered on your device — no server or quota used.", "saver": "Quota saver", "saver_d": "Max saving uses small fast models for simple chat, sends history only for follow-ups and keeps answers tight.", "saver_max": "Max saving", "saver_bal": "Balanced", "saver_q": "Best quality", "use_title": "Usage today", "use_ai": "AI answers", "use_free": "free answers (no quota)", "use_pct": "answered free", "use_detail": "On this device: {s} saved answers reused · {l} answered on device · ~{k}k tokens sent", "use_loading": "Checking the server…", "use_server": "Server today: {a} AI calls · {s} saved answers reused · ~{k}k tokens · {x} calls skipped (limit nearly reached)", "use_left": "Requests left today (as reported by the provider)", "use_offline": "Server stats unavailable right now.", "saved_answer": "Saved answer — shown instantly, no quota used. Tap Retry for a fresh one.", "show_all": "Show all", "next_step": "Next step", "step_of": "Step {i} of {n}", "solved": "Solved ✓", "similar_q": "Similar question", "similar_prompt": "Give me one similar practice question (answer hidden) for:", "w_cards": "Making your flashcards…", "w_solve": "Working it out step by step…", "based_on": "Based on", "cloud_voice": "Natural voice", "cloud_voice_d": "Same human-like voice on every device", "voice_type": "Voice", "male": "Male", "female": "Female", "device_voice": "Device voice (used when natural voice is off)", "mist_title": "Mistake notebook", "mist_sub": "{n} questions you got wrong. Get each right twice in revision to clear it.", "mist_how": "Questions you get wrong in quizzes are saved here automatically.", "mist_empty": "No mistakes saved yet. Take a quiz — any question you get wrong will appear here for revision.", "mist_empty_short": "No mistakes saved yet", "mist_revise": "Revise as quiz", "mist_clear": "Clear all", "mist_clear_q": "Delete all saved mistakes?", "mist_quiz": "Revise my mistakes", "mist_missed": "missed {n} times", "fc_meta": "{n} cards · {d} to study now", "fc_learning": "{n} learning", "fc_known": "{n} known", "fc_q": "Question", "fc_a": "Answer", "fc_tap": "Tap to flip", "fc_again": "Again", "fc_again_s": "show soon", "fc_hard": "Hard", "fc_hard_s": "tomorrow", "fc_good": "Got it", "fc_good_s": "in {d} day(s)", "fc_keys": "Tap or Space to flip · swipe ← again · → got it · keys 1 2 3", "fc_done": "Session complete", "fc_done_sub": "You know {k} of {n} cards. Come back later — due cards will be ready.", "fc_again_all": "Study all again", "fc_shuffle": "Shuffle", "fc_caught": "All caught up", "fc_next": "Next review in about {d} day(s).", "fc_anyway": "Study anyway"}, "ta": {"settings": "அமைப்புகள்", "tab_general": "பொது", "tab_replies": "பதில்கள்", "tab_search": "செய்தி", "tab_data": "தரவு", "language": "மொழி", "lang_desc": "பதில், குரல், மைக் ஒன்றாக மாறும்.", "theme": "தீம்", "light": "வெளிச்சம்", "dark": "இருள்", "text_size": "எழுத்து அளவு", "small": "சிறியது", "medium": "நடுத்தரம்", "large": "பெரியது", "voice": "குரல்", "auto_read": "பதில்களை உரக்கப் படி", "speed": "வேகம்", "preview": "குரலைக் கேள்", "tone": "பாணி", "friendly": "நட்பு", "casual": "இயல்பு", "formal": "முறையான", "concise": "சுருக்கம்", "length": "நீளம்", "short": "குறுகியது", "standard": "சாதாரணம்", "detailed": "விரிவானது", "use_emoji": "எமோஜி பயன்படுத்து", "follow": "தொடர் கேள்விகளை பரிந்துரை", "tables": "ஒப்பீட்டிற்கு அட்டவணை", "more": "மேலும் விருப்பங்கள்", "xcode": "கோடை விளக்கு", "stepmath": "கணக்கு படிப்படியாக", "fmtnum": "இந்திய எண் வடிவம் (1,00,000)", "proctx": "பின்னணி தகவல் சேர்", "render_md": "உரை வடிவமைப்பு (markdown)", "timestamps": "செய்தியில் நேரம் காட்டு", "enter_send": "Enter அழுத்தினால் அனுப்பு", "autoscroll": "தானாக நகர்த்து", "autotitle": "உரையாடலுக்கு தானாகப் பெயரிடு", "autotitle_d": "ஒவ்வொரு உரையாடலுக்கும் ஒரு கூடுதல் கோரிக்கை", "charcount": "எழுத்து எண்ணிக்கை", "pitch": "சுருதி", "volume": "ஒலி அளவு", "web_search": "இணையத் தேடல்", "web_search_d": "நடப்புத் தகவலைத் தேடும்", "show_src": "மூல இணைப்புகளைக் காட்டு", "news_depth": "செய்தி விவரம்", "brief": "சுருக்கம்", "indepth": "ஆழமாக", "trusted_src": "நம்பகமான செய்தி மூலங்கள்", "src_hint": "டிக் செய்தவை மட்டுமே பயன்படும். மற்றவை தேடலைச் சேமிக்க அணைந்திருக்கும்.", "reset_trusted": "நம்பகமானவற்றுக்கு மீட்டமை", "images": "படங்கள்", "vision_full": "புகைப்படத்தில் பொருட்களை அடையாளம் காண்", "vision_full_d": "ஒருமுறை ~250 MB பதிவிறக்கம், பின் இலவசம். எழுத்து வாசிப்பு (OCR) எப்போதும் இயங்கும்.", "export": "உரையாடல்களை ஏற்றுமதி செய்", "clear": "அனைத்தையும் அழி", "new_chat": "புதிய உரையாடல்", "recent": "சமீபத்தியவை", "online": "ஆன்லைன்", "placeholder": "Zippy-க்கு செய்தி...", "hint": "அனுப்ப Enter · புதிய வரி Shift+Enter · 📎 படம்/உரை கோப்பு இணை", "empty_h": "நான் எப்படி உதவலாம்?", "empty_p": "செய்தி, ஆராய்ச்சி, கோடிங், கணிதம் என எதையும் கேளுங்கள்.", "chip_news": "📰 இந்திய செய்தி", "chip_cmp": "📊 ஒப்பீடு", "chip_prob": "🌧 நிகழ்தகவு", "chip_ai": "🤖 AI", "chip_ideas": "💡 யோசனைகள்", "chip_mkts": "📈 சந்தை", "listening": "கேட்கிறேன்…", "lang_set": "மொழி மாற்றப்பட்டது", "on_count": "{n} இயக்கத்தில்", "grp_wire": "செய்தி நிறுவனங்கள் & அரசு", "grp_india": "இந்தியா", "grp_biz": "வணிகம்", "grp_world": "உலகம்", "grp_other": "விளையாட்டு & அறிவியல்", "analysing": "படத்தை ஆராய்கிறது…", "reading_text": "எழுத்தை வாசிக்கிறது…", "downloading": "மாடல் ஏற்றுகிறது", "ready": "தயார்", "test_say": "வணக்கம், நான் Zippy AI. இணையத்தில் தேடி உங்களுக்கு உதவுவேன்.", "waking": "தொடங்குகிறது…", "offline": "ஆஃப்லைன்", "w_waking": "சர்வர் தொடங்குகிறது…", "w_waking_sub": "இலவச சர்வர் தூக்கத்திலிருந்து எழுகிறது. முதல் செய்திக்கு ஒரு நிமிடம் ஆகலாம் ({s}வி)", "w_think": "யோசிக்கிறது…", "w_search": "இணையத்தில் தேடுகிறது…", "w_write": "பதில் எழுதுகிறது…", "w_look": "உங்கள் படத்தைப் பார்க்கிறது…", "w_quiz": "வினாடி வினா தயாராகிறது…", "qz_next": "அடுத்து", "qz_finish": "முடிவுகள்", "qz_correct": "சரி!", "qz_retry": "மீண்டும்", "regen": "மீண்டும் உருவாக்கு"}, "hi": {"settings": "सेटिंग्स", "tab_general": "सामान्य", "tab_replies": "जवाब", "tab_search": "समाचार", "tab_data": "डेटा", "language": "भाषा", "lang_desc": "जवाब, आवाज़ और माइक साथ में बदलते हैं।", "theme": "थीम", "light": "हल्का", "dark": "गहरा", "text_size": "अक्षर का आकार", "small": "छोटा", "medium": "मध्यम", "large": "बड़ा", "voice": "आवाज़", "auto_read": "जवाब बोलकर सुनाएँ", "speed": "गति", "preview": "आवाज़ सुनें", "tone": "अंदाज़", "friendly": "दोस्ताना", "casual": "सहज", "formal": "औपचारिक", "concise": "संक्षिप्त", "length": "लंबाई", "short": "छोटा", "standard": "सामान्य", "detailed": "विस्तृत", "use_emoji": "इमोजी का उपयोग", "follow": "अगले सवाल सुझाएँ", "tables": "तुलना के लिए तालिका", "more": "और विकल्प", "xcode": "कोड समझाएँ", "stepmath": "गणित चरण-दर-चरण", "fmtnum": "भारतीय संख्या प्रारूप (1,00,000)", "proctx": "पृष्ठभूमि जानकारी जोड़ें", "render_md": "टेक्स्ट फ़ॉर्मेटिंग (markdown)", "timestamps": "संदेश पर समय दिखाएँ", "enter_send": "Enter से भेजें", "autoscroll": "अपने-आप स्क्रॉल", "autotitle": "चैट को अपने-आप नाम दें", "autotitle_d": "हर चैट पर एक अतिरिक्त अनुरोध लगता है", "charcount": "अक्षर गिनती", "pitch": "पिच", "volume": "वॉल्यूम", "web_search": "वेब खोज", "web_search_d": "ताज़ा जानकारी खोजें", "show_src": "स्रोत लिंक दिखाएँ", "news_depth": "समाचार का विवरण", "brief": "संक्षिप्त", "indepth": "गहराई से", "trusted_src": "भरोसेमंद समाचार स्रोत", "src_hint": "केवल चुने हुए स्रोत इस्तेमाल होते हैं। बाकी खोज बचाने के लिए बंद रहते हैं।", "reset_trusted": "भरोसेमंद पर रीसेट करें", "images": "चित्र", "vision_full": "फ़ोटो में वस्तुएँ पहचानें", "vision_full_d": "एक बार ~250 MB डाउनलोड, फिर मुफ़्त। टेक्स्ट पढ़ना (OCR) हमेशा चालू रहता है।", "export": "चैट निर्यात करें", "clear": "सभी चैट मिटाएँ", "new_chat": "नई बातचीत", "recent": "हाल की चैट", "online": "ऑनलाइन", "placeholder": "Zippy को संदेश लिखें...", "hint": "भेजने के लिए Enter · नई पंक्ति के लिए Shift+Enter · 📎 फ़ाइल जोड़ें", "empty_h": "मैं कैसे मदद करूँ?", "empty_p": "समाचार, शोध, कोडिंग, गणित — कुछ भी पूछें।", "chip_news": "📰 भारत समाचार", "chip_cmp": "📊 तुलना", "chip_prob": "🌧 संभावना", "chip_ai": "🤖 AI", "chip_ideas": "💡 आइडिया", "chip_mkts": "📈 बाज़ार", "listening": "सुन रहा हूँ…", "lang_set": "भाषा बदली गई", "on_count": "{n} चालू", "grp_wire": "एजेंसी व सरकारी", "grp_india": "भारत", "grp_biz": "व्यापार", "grp_world": "विश्व", "grp_other": "खेल व विज्ञान", "analysing": "चित्र का विश्लेषण…", "reading_text": "टेक्स्ट पढ़ रहा है…", "downloading": "मॉडल लोड हो रहा है", "ready": "तैयार", "test_say": "नमस्ते, मैं Zippy AI हूँ। मैं वेब पर खोजकर आपकी मदद कर सकता हूँ।", "waking": "शुरू हो रहा है…", "offline": "ऑफ़लाइन", "w_waking": "सर्वर शुरू हो रहा है…", "w_waking_sub": "मुफ़्त सर्वर सो रहा था। पहले संदेश में एक मिनट लग सकता है ({s}से)", "w_think": "सोच रहा है…", "w_search": "वेब पर खोज रहा है…", "w_write": "जवाब लिख रहा है…", "w_look": "आपकी तस्वीर देख रहा है…", "w_quiz": "क्विज़ तैयार हो रहा है…", "qz_next": "अगला", "qz_finish": "परिणाम देखें", "qz_correct": "सही!", "qz_retry": "फिर से", "regen": "फिर से बनाएँ"}, "te": {"settings": "సెట్టింగ్స్", "tab_general": "సాధారణం", "tab_replies": "సమాధానాలు", "tab_search": "వార్తలు", "tab_data": "డేటా", "language": "భాష", "lang_desc": "సమాధానం, వాయిస్, మైక్ కలిపి మారతాయి.", "theme": "థీమ్", "light": "లైట్", "dark": "డార్క్", "text_size": "అక్షరాల పరిమాణం", "small": "చిన్నది", "medium": "మధ్యస్థం", "large": "పెద్దది", "voice": "వాయిస్", "auto_read": "సమాధానాలను చదివి వినిపించు", "speed": "వేగం", "preview": "వాయిస్ వినండి", "tone": "శైలి", "friendly": "స్నేహపూర్వకం", "casual": "సాధారణం", "formal": "అధికారికం", "concise": "క్లుప్తంగా", "length": "నిడివి", "short": "చిన్నది", "standard": "సాధారణం", "detailed": "వివరంగా", "trusted_src": "నమ్మదగిన వార్తా మూలాలు", "new_chat": "కొత్త సంభాషణ", "recent": "ఇటీవలివి", "online": "ఆన్‌లైన్", "placeholder": "Zippyకి సందేశం...", "empty_h": "నేను ఎలా సహాయం చేయగలను?", "empty_p": "వార్తలు, పరిశోధన, కోడింగ్, లెక్కలు — ఏదైనా అడగండి.", "listening": "వింటున్నాను…", "lang_set": "భాష మార్చబడింది", "test_say": "నమస్కారం, నేను Zippy AI."}, "kn": {"settings": "ಸೆಟ್ಟಿಂಗ್ಸ್", "tab_general": "ಸಾಮಾನ್ಯ", "tab_replies": "ಉತ್ತರಗಳು", "tab_search": "ಸುದ್ದಿ", "tab_data": "ಡೇಟಾ", "language": "ಭಾಷೆ", "lang_desc": "ಉತ್ತರ, ಧ್ವನಿ, ಮೈಕ್ ಒಟ್ಟಿಗೆ ಬದಲಾಗುತ್ತವೆ.", "theme": "ಥೀಮ್", "light": "ಲೈಟ್", "dark": "ಡಾರ್ಕ್", "text_size": "ಅಕ್ಷರ ಗಾತ್ರ", "small": "ಚಿಕ್ಕದು", "medium": "ಮಧ್ಯಮ", "large": "ದೊಡ್ಡದು", "voice": "ಧ್ವನಿ", "auto_read": "ಉತ್ತರಗಳನ್ನು ಓದಿ ಹೇಳು", "speed": "ವೇಗ", "preview": "ಧ್ವನಿ ಕೇಳಿ", "tone": "ಶೈಲಿ", "friendly": "ಸ್ನೇಹಪರ", "casual": "ಸಾಮಾನ್ಯ", "formal": "ಔಪಚಾರಿಕ", "concise": "ಸಂಕ್ಷಿಪ್ತ", "length": "ಉದ್ದ", "short": "ಚಿಕ್ಕದು", "standard": "ಸಾಮಾನ್ಯ", "detailed": "ವಿವರವಾಗಿ", "trusted_src": "ವಿಶ್ವಾಸಾರ್ಹ ಸುದ್ದಿ ಮೂಲಗಳು", "new_chat": "ಹೊಸ ಸಂಭಾಷಣೆ", "recent": "ಇತ್ತೀಚಿನವು", "online": "ಆನ್‌ಲೈನ್", "placeholder": "Zippy ಗೆ ಸಂದೇಶ...", "empty_h": "ನಾನು ಹೇಗೆ ಸಹಾಯ ಮಾಡಲಿ?", "empty_p": "ಸುದ್ದಿ, ಸಂಶೋಧನೆ, ಕೋಡಿಂಗ್, ಗಣಿತ — ಏನಾದರೂ ಕೇಳಿ.", "listening": "ಕೇಳುತ್ತಿದ್ದೇನೆ…", "lang_set": "ಭಾಷೆ ಬದಲಾಯಿಸಲಾಗಿದೆ", "test_say": "ನಮಸ್ಕಾರ, ನಾನು Zippy AI."}, "ml": {"settings": "ക്രമീകരണങ്ങൾ", "tab_general": "പൊതുവായത്", "tab_replies": "മറുപടികൾ", "tab_search": "വാർത്ത", "tab_data": "ഡാറ്റ", "language": "ഭാഷ", "lang_desc": "മറുപടി, ശബ്ദം, മൈക്ക് ഒരുമിച്ച് മാറും.", "theme": "തീം", "light": "ലൈറ്റ്", "dark": "ഡാർക്ക്", "text_size": "അക്ഷര വലുപ്പം", "small": "ചെറുത്", "medium": "ഇടത്തരം", "large": "വലുത്", "voice": "ശബ്ദം", "auto_read": "മറുപടികൾ വായിച്ചു കേൾപ്പിക്കുക", "speed": "വേഗത", "preview": "ശബ്ദം കേൾക്കുക", "tone": "ശൈലി", "friendly": "സൗഹൃദം", "casual": "സാധാരണം", "formal": "ഔപചാരികം", "concise": "ചുരുക്കം", "length": "ദൈർഘ്യം", "short": "ചെറുത്", "standard": "സാധാരണം", "detailed": "വിശദമായി", "trusted_src": "വിശ്വസനീയ വാർത്താ ഉറവിടങ്ങൾ", "new_chat": "പുതിയ സംഭാഷണം", "recent": "സമീപകാലം", "online": "ഓൺലൈൻ", "placeholder": "Zippy-ക്ക് സന്ദേശം...", "empty_h": "ഞാൻ എങ്ങനെ സഹായിക്കണം?", "empty_p": "വാർത്ത, ഗവേഷണം, കോഡിംഗ്, ഗണിതം — എന്തും ചോദിക്കൂ.", "listening": "കേൾക്കുന്നു…", "lang_set": "ഭാഷ മാറ്റി", "test_say": "നമസ്കാരം, ഞാൻ Zippy AI ആണ്."}, "fr": {"settings": "Paramètres", "tab_general": "Général", "tab_replies": "Réponses", "tab_search": "Actualités", "tab_data": "Données", "language": "Langue", "lang_desc": "Réponses, voix et micro changent ensemble.", "theme": "Thème", "light": "Clair", "dark": "Sombre", "text_size": "Taille du texte", "small": "Petit", "medium": "Moyen", "large": "Grand", "voice": "Voix", "auto_read": "Lire les réponses à voix haute", "speed": "Vitesse", "preview": "Écouter la voix", "tone": "Ton", "friendly": "Amical", "casual": "Décontracté", "formal": "Formel", "concise": "Concis", "length": "Longueur", "short": "Court", "standard": "Standard", "detailed": "Détaillé", "trusted_src": "Sources d'actualité fiables", "new_chat": "Nouvelle conversation", "recent": "Récentes", "online": "En ligne", "placeholder": "Écrire à Zippy...", "hint": "Entrée pour envoyer · Maj+Entrée pour une nouvelle ligne", "empty_h": "Comment puis-je aider ?", "empty_p": "Actualités, recherche, code, maths — demandez ce que vous voulez.", "listening": "J'écoute…", "lang_set": "Langue modifiée", "test_say": "Bonjour, je suis Zippy AI."}, "es": {"settings": "Ajustes", "tab_general": "General", "tab_replies": "Respuestas", "tab_search": "Noticias", "tab_data": "Datos", "language": "Idioma", "lang_desc": "Respuesta, voz y micrófono cambian juntos.", "theme": "Tema", "light": "Claro", "dark": "Oscuro", "text_size": "Tamaño del texto", "small": "Pequeño", "medium": "Mediano", "large": "Grande", "voice": "Voz", "auto_read": "Leer respuestas en voz alta", "speed": "Velocidad", "preview": "Escuchar voz", "tone": "Tono", "friendly": "Amistoso", "casual": "Informal", "formal": "Formal", "concise": "Conciso", "length": "Longitud", "short": "Corta", "standard": "Estándar", "detailed": "Detallada", "trusted_src": "Fuentes de noticias fiables", "new_chat": "Nueva conversación", "recent": "Recientes", "online": "En línea", "placeholder": "Escribe a Zippy...", "hint": "Intro para enviar · Mayús+Intro para nueva línea", "empty_h": "¿En qué puedo ayudarte?", "empty_p": "Noticias, investigación, código, mates — pregunta lo que quieras.", "listening": "Escuchando…", "lang_set": "Idioma cambiado", "test_say": "Hola, soy Zippy AI."}};
 // Packs: en/ta/hi are complete; te/kn/ml/fr/es cover the main screen and top settings (rest falls back to English).
 function uiCode(){try{const c=(S.langId||'en-gb').split('-')[0];return I18N[c]?c:'en';}catch{return 'en';}}
 function tt(k,vars){
@@ -2216,7 +2320,7 @@ function loadChat(id){
   dispMsgs.forEach(m=>{
     if(m.role==='user')renderUser(m.content,m.time,false,m.files);
     else if(m.quiz){renderQuiz(m.quiz,m.time,false);}
-    else if(m.flashcards){renderFlashcards(m.flashcards,m.time,false,m.sources||[]);}
+    else if(m.flashcards){renderFlashcards(m.flashcards,m.time,false,[]);}
     else if(m.imagePrompt){
       if(m.content)renderBot(m.content,m.time,false,m.lu||'','',[]);
       const card=renderImageCard(m.imagePrompt);
@@ -2227,7 +2331,11 @@ function loadChat(id){
         img.onerror=()=>setImageCardError(card,tt('img_saved_missing'));img.src=m.imageUrl;
       } else setImageCardError(card,tt('img_saved_missing'));
     } else {
-      renderBot(m.content,m.time,false,m.lu||'',m.thinking||'',m.sources||[],!!m.study,!!m.steps);
+      const tc=m.lu&&FLASH_RE_FE.test(m.lu)?parseTextCards(m.content):null;
+      const tq=!tc&&m.lu&&QUIZ_RE_FE.test(m.lu)?parseTextQuiz(m.content):null;
+      if(tc)renderFlashcards(tc,m.time,false,[]);
+      else if(tq)renderQuiz(tq,m.time,false);
+      else renderBot(m.content,m.time,false,m.lu||'',m.thinking||'',m.sources||[],!!m.study,!!m.steps);
     }
   });
   document.getElementById('messages').scrollTop=9999;loadSB();updatePrev();
@@ -2618,6 +2726,29 @@ const FcStore={
   get(id){return this.all()[id]||{box:{},due:{}};},
   put(id,st){const a=this.all();a[id]=st;const ks=Object.keys(a);if(ks.length>80)delete a[ks[0]];try{localStorage.setItem(this.key(),JSON.stringify(a));}catch{}},
 };
+// The fixed faces for each card kind (the AI only supplies front + back text)
+function cardFaces(c,K){
+  const F=c.front,B=String(c.back||'');
+  const txt=h=>`<div class="fc-txt">${h}</div>`;
+  if(K==='term')return{fl:tt('fc_term'),bl:tt('fc_def'),tag:'',front:txt(richText(F))+`<div class="fc-sub">${esc(tt('fc_term_q'))}</div>`,
+    back:`<div class="fc-chip">${richText(F)}</div>`+txt(richText(B))};
+  if(K==='formula'){const m=B.match(/\$\$?[^$]+\$\$?|\\\([\s\S]+?\\\)|\\\[[\s\S]+?\\\]/);
+    let main=B,note='';if(m){main=m[0];note=(B.slice(0,m.index)+B.slice(m.index+m[0].length)).replace(/^[\s,.;:–-]+|[\s,.;:–-]+$/g,'');}
+    return{fl:tt('fc_formula_for'),bl:tt('fc_formula'),tag:'',front:txt(richText(F)),
+      back:txt(richText(main))+(note?`<div class="fc-note">${richText(note)}</div>`:'')};}
+  if(K==='date'){const m=B.match(/(c\.\s*|around\s*)?\d{3,4}(\s*(AD|BCE?|CE))?/i);
+    const rest=m?(B.slice(0,m.index)+B.slice(m.index+m[0].length)).replace(/^[\s,.;:–\-—]+/,''):B;
+    return{fl:tt('fc_when'),bl:tt('fc_date'),tag:'',front:txt(richText(F)),
+      back:(m?`<div class="fc-year">${esc(m[0].trim())}</div>`:'')+(rest.trim()?txt(richText(rest)):'')};}
+  if(K==='cloze'){const parts=F.split(/_{3,}|\[\s*blank\s*\]/i);
+    const short=plainTxt(B).length<=40;
+    return{fl:tt('fc_fill'),bl:tt('fc_a'),tag:'',front:txt(parts.map(richText).join('<span class="fc-gap"></span>')),
+      back:short?txt(parts.map(richText).join(`<span class="fc-fill">${richText(B)}</span>`)):txt(richText(B))};}
+  if(K==='list'){const items=B.split(/\n+|;\s+|\s•\s|(?:^|\s)\d+[.)]\s+/).map(x=>x.replace(/^[-•*]\s*/,'').trim()).filter(x=>x.length>1);
+    return{fl:tt('fc_q'),bl:tt('fc_points'),tag:'',front:txt(richText(F))+`<div class="fc-count">${esc(tt('fc_n_points',{n:items.length}))}</div>`,
+      back:`<ol class="fc-pts">${items.map(x=>`<li><span>${richText(x)}</span></li>`).join('')}</ol>`};}
+  return{fl:tt('fc_q'),bl:tt('fc_a'),tag:'',front:txt(richText(F)),back:txt(richText(B))};
+}
 class Deck{
   constructor(el,data){
     this.el=el;this.d=data;this.n=data.cards.length;
@@ -2632,7 +2763,9 @@ class Deck{
     let q=all?this.d.cards.map((c,i)=>i):this.due();
     if(!q.length&&!all){this.idle();return;}
     this.queue=q;this.total=q.length;this.doneN=0;this.hardOnce=new Set();
-    this.el.innerHTML=`<div class="fc-head"><div class="fc-badge">🃏</div><div style="min-width:0"><div class="fc-title">${esc(this.d.title)}</div>
+    const sub=subjectOf(this.d.title+' '+this.d.title+' '+this.d.cards.map(c=>c.front+' '+c.back).join(' '));
+    this.el.classList.add('th-'+sub.id);
+    this.el.innerHTML=`<div class="fc-head"><div class="fc-badge">${ICON.cards}</div><div style="min-width:0"><div class="fc-title">${esc(this.d.title)}</div>
       <div class="fc-meta" data-meta></div></div><div class="fc-stats"><span class="fc-pill l" data-l></span><span class="fc-pill k" data-k></span></div></div>
       <div class="fc-prog"><span data-p></span></div><div class="fc-body" data-b></div>`;
     this.body=this.el.querySelector('[data-b]');
@@ -2648,10 +2781,11 @@ class Deck{
   show(){
     if(!this.queue.length){this.finish();return;}
     const i=this.queue[0],c=this.d.cards[i];this.flipped=false;
-    this.body.innerHTML=`<div class="fc-stage"><div class="fc-card fc-enter" data-card>
+    const K=cardKind(c),faces=cardFaces(c,K);
+    this.body.innerHTML=`<div class="fc-stage"><div class="fc-card fc-enter k-${K}" data-card>
         <span class="fc-swipe l">${esc(tt('fc_again'))}</span><span class="fc-swipe r">${esc(tt('fc_good'))}</span>
-        <div class="fc-face fc-front"><span class="fc-lbl">${esc(tt('fc_q'))}</span><div class="fc-txt">${richText(c.front)}</div><div class="fc-tap">${esc(tt('fc_tap'))}</div></div>
-        <div class="fc-face fc-back"><span class="fc-lbl">${esc(tt('fc_a'))}</span><div class="fc-txt">${richText(c.back)}</div></div></div></div>
+        <div class="fc-face fc-front"><span class="fc-lbl">${esc(faces.fl)}</span>${faces.tag?`<span class="fc-kind">${esc(faces.tag)}</span>`:''}${faces.front}<div class="fc-tap">${esc(tt('fc_tap'))}</div></div>
+        <div class="fc-face fc-back"><span class="fc-lbl">${esc(faces.bl)}</span>${faces.back}</div></div></div>
       <div class="fc-acts" data-acts>
         <button type="button" class="fc-btn a" data-r="0">${esc(tt('fc_again'))}<small>${esc(tt('fc_again_s'))}</small></button>
         <button type="button" class="fc-btn h" data-r="1">${esc(tt('fc_hard'))}<small>${esc(tt('fc_hard_s'))}</small></button>
@@ -2689,7 +2823,7 @@ class Deck{
     else if(r===1){this.st.box[i]=Math.max(1,box);this.st.due[i]=Date.now()+864e5;
       if(!this.hardOnce.has(i)){this.hardOnce.add(i);this.queue.push(this.queue.shift());}else{this.queue.shift();this.doneN++;}}
     else{const nb=Math.min(5,box+1);this.st.box[i]=nb;this.st.due[i]=Date.now()+FC_DAYS[nb]*864e5;this.queue.shift();this.doneN++;
-      const rc=this.card.getBoundingClientRect();if(nb>=2)Confetti(rc.left+rc.width/2,rc.top+30,18,.5);}
+      }
     FcStore.put(this.id,this.st);
     const go=()=>this.show();
     this.card.style.transform='';
@@ -2699,10 +2833,10 @@ class Deck{
   finish(){
     const c=this.counts();
     this.head();
-    this.body.innerHTML=`<div class="fc-done"><div class="big">🎉</div><h3>${esc(tt('fc_done'))}</h3>
+    this.body.innerHTML=`<div class="fc-done"><div class="big">${ICON.ok}</div><h3>${esc(tt('fc_done'))}</h3>
       <p>${esc(tt('fc_done_sub',{k:c.k,n:this.n}))}</p><div class="qz-res-acts">
-      <button type="button" class="qz-btn pri" data-again>↻ ${esc(tt('fc_again_all'))}</button>
-      <button type="button" class="qz-btn sec" data-shuffle>🔀 ${esc(tt('fc_shuffle'))}</button></div></div>`;
+      <button type="button" class="qz-btn pri" data-again>${esc(tt('fc_again_all'))}</button>
+      <button type="button" class="qz-btn sec" data-shuffle>${esc(tt('fc_shuffle'))}</button></div></div>`;
     const r=this.el.getBoundingClientRect();Confetti(r.left+r.width/2,r.top+100,80,1.2);
     this.body.querySelector('[data-again]').onclick=()=>this.start(true);
     this.body.querySelector('[data-shuffle]').onclick=()=>{this.start(true);this.queue.sort(()=>Math.random()-.5);this.show();};
@@ -2710,8 +2844,8 @@ class Deck{
   idle(){
     const next=Math.min(...Object.values(this.st.due).filter(Boolean));
     const days=Math.max(1,Math.round((next-Date.now())/864e5));
-    this.el.innerHTML=`<div class="fc-head"><div class="fc-badge">🃏</div><div><div class="fc-title">${esc(this.d.title)}</div>
-      <div class="fc-meta">${esc(tt('fc_meta',{n:this.n,d:0}))}</div></div></div><div class="fc-body"><div class="fc-done"><div class="big">✅</div>
+    this.el.innerHTML=`<div class="fc-head"><div class="fc-badge">${ICON.cards}</div><div><div class="fc-title">${esc(this.d.title)}</div>
+      <div class="fc-meta">${esc(tt('fc_meta',{n:this.n,d:0}))}</div></div></div><div class="fc-body"><div class="fc-done"><div class="big">${ICON.ok}</div>
       <h3>${esc(tt('fc_caught'))}</h3><p>${esc(tt('fc_next',{d:days}))}</p><div class="qz-res-acts">
       <button type="button" class="qz-btn pri" data-again>${esc(tt('fc_anyway'))}</button></div></div></div>`;
     this.el.querySelector('[data-again]').onclick=()=>this.start(true);
@@ -2965,9 +3099,11 @@ class Quiz{
   }
   start(){
     this.i=0;this.score=0;this.picks=[];this.answered=false;
+    const sub=subjectOf((this.d.title||'')+' '+(this.d.title||'')+' '+this.d.questions.map(q=>q.q).join(' '));
+    this.el.classList.add('th-'+sub.id);
     this.el.innerHTML=`
-      <div class="qz-head"><div class="qz-badge">🧠</div>
-        <div style="min-width:0"><div class="qz-title">${esc(this.d.title||'Quiz')}</div><div class="qz-meta">${esc(tt('qz_qs',{n:this.n}))}</div></div>
+      <div class="qz-head"><div class="qz-badge">${this.review?ICON.review:ICON.quiz}</div>
+        <div style="min-width:0"><div class="qz-title">${esc(this.d.title||'Quiz')}</div><div class="qz-meta">${sub.name?esc(sub.name)+' · ':''}${esc(tt('qz_qs',{n:this.n}))}</div></div>
         <div class="qz-score" data-score>${esc(tt('qz_score'))}: 0/${this.n}</div></div>
       <div class="qz-prog"><span data-prog></span></div>
       <div class="qz-dots">${this.d.questions.map(()=>'<span class="qz-dot"></span>').join('')}</div>
@@ -2983,10 +3119,31 @@ class Quiz{
   }
   show(){
     const q=this.d.questions[this.i];this.answered=false;
+    const L=this.layout=qLayout(q);
+    let top='',qhtml=richText(q.q);
+    if(L==='ar'){
+      const m=q.q.match(/assertion\s*(?:\(a\))?\s*[:\-–]\s*([\s\S]+?)\s*reason\s*(?:\(r\))?\s*[:\-–]\s*([\s\S]+?)(?:\n\s*([\s\S]*))?$/i);
+      if(m){top=`<div class="qz-ar"><div class="a"><b>A</b><span>${richText(m[1])}</span></div><div class="r"><b>R</b><span>${richText(m[2])}</span></div></div>`;
+        qhtml=richText(m[3]&&m[3].trim()?m[3]:tt('qt_ar_q'));}
+    } else if(L==='blank'){
+      const parts=q.q.split(/_{3,}|\[\s*blank\s*\]|\.{4,}|…{2,}/i);
+      qhtml=parts.map(richText).join('<span class="qz-blank" data-blank>?</span>');
+    } else if(L==='passage'){
+      let pas=q.passage||'',qq=q.q;
+      if(!pas){const m=q.q.match(/^([\s\S]+[.!”"'])\s+([^.!?]*\?)\s*$/);if(m){pas=m[1];qq=m[2];}}
+      if(pas){top=`<div class="qz-passage">${richText(pas)}</div>`;qhtml=richText(qq);}
+    }
+    const cls={tf:'tf',grid:'grid',blank:'chips'}[L]||'';
+    const opt=(o,k)=>{
+      if(L==='tf'){const yes=/^(true|yes|correct|right)/i.test(plainTxt(o));
+        return `<button type="button" class="qz-opt ${yes?'yes':'no'}" data-k="${k}"><span class="qz-key">${'ABCDEF'[k]}</span><span class="tf-ic">${yes?ICON.ok:ICON.no}</span><span>${richText(o)}</span></button>`;}
+      return `<button type="button" class="qz-opt" data-k="${k}"><span class="qz-key">${'ABCDEF'[k]}</span><span>${richText(o)}</span></button>`;
+    };
+    const tag={tf:tt('qt_tf'),blank:tt('qt_blank'),ar:tt('qt_ar'),passage:tt('qt_passage')}[L];
     this.body.innerHTML=`<div class="qz-slide">
-      <div class="qz-qn">${esc(tt('qz_of',{i:this.i+1,n:this.n}))}</div>
-      <div class="qz-q">${richText(q.q)}</div>
-      <div class="qz-opts">${q.options.map((o,k)=>`<button type="button" class="qz-opt" data-k="${k}"><span class="qz-key">${'ABCDEF'[k]}</span><span>${richText(o)}</span></button>`).join('')}</div>
+      <div class="qz-qn">${esc(tt('qz_of',{i:this.i+1,n:this.n}))}${tag?`<span class="qz-type">${esc(tag)}</span>`:''}</div>
+      ${top}<div class="qz-q">${qhtml}</div>
+      <div class="qz-opts ${cls}">${q.options.map(opt).join('')}</div>
       <div class="qz-exp" data-exp><div><div class="qz-exp-in"></div></div></div>
       <div class="qz-foot"><span class="qz-hint">${esc(tt('qz_keys'))}</span>
         <button type="button" class="qz-btn pri qz-next" data-next>${esc(this.i===this.n-1?tt('qz_finish'):tt('qz_next'))} →</button></div></div>`;
@@ -3010,10 +3167,11 @@ class Quiz{
       this.score++;
       const sc=this.el.querySelector('[data-score]');sc.textContent=`${tt('qz_score')}: ${this.score}/${this.n}`;
       sc.classList.remove('bump');void sc.offsetWidth;sc.classList.add('bump');
-      const r=b.getBoundingClientRect();Confetti(r.left+r.width*0.15,r.top+r.height/2,26,0.6);
     }
+    const blank=this.body.querySelector('[data-blank]');
+    if(blank){blank.innerHTML=ok?richText(q.options[k]):`<s>${richText(q.options[k])}</s>${richText(q.options[q.answer])}`;blank.classList.add(ok?'ok':'bad');}
     const exp=this.body.querySelector('[data-exp]');
-    exp.querySelector('.qz-exp-in').innerHTML=(ok?`<b>✅ ${esc(tt('qz_correct'))}</b> `:`<b>❌ ${esc(tt('qz_wrong'))} ${'ABCDEF'[q.answer]}.</b> `)+richText(q.explain||'');
+    exp.querySelector('.qz-exp-in').innerHTML=(ok?`<b class="v-ok">${esc(tt('qz_correct'))}</b> `:`<b class="v-bad">${esc(tt('qz_wrong'))}: ${richText(q.options[q.answer])}.</b> `)+richText(q.explain||'');
     requestAnimationFrame(()=>exp.classList.add('show'));
     const nx=this.body.querySelector('[data-next]');nx.classList.add('show');setTimeout(()=>nx.focus({preventScroll:true}),120);
     this.dots();
@@ -3025,21 +3183,20 @@ class Quiz{
   }
   result(){
     const pct=Math.round(this.score/this.n*100),C=2*Math.PI*62;
-    const col=pct>=80?'#22c55e':pct>=50?'var(--acc)':'#f59e0b';
+    const col='var(--acc)';
     const head=pct>=90?tt('qz_r_great'):pct>=70?tt('qz_r_good'):pct>=40?tt('qz_r_ok'):tt('qz_r_low');
     this.el.querySelectorAll('.qz-dot').forEach(d=>d.classList.remove('cur'));
     this.body.innerHTML=`<div class="qz-res">
       <div class="qz-ring"><svg viewBox="0 0 150 150"><circle class="bg" cx="75" cy="75" r="62"/><circle class="fg" cx="75" cy="75" r="62" stroke="${col}" stroke-dasharray="${C}" stroke-dashoffset="${C}"/></svg>
         <div class="qz-ring-txt"><div class="qz-ring-num" data-num>0%</div><div class="qz-ring-lbl">${this.score}/${this.n}</div></div></div>
       <h3>${esc(head)}</h3><p>${esc(tt('qz_r_sub',{c:this.score,n:this.n}))}</p>
-      <div class="qz-res-acts"><button type="button" class="qz-btn pri" data-retry>↻ ${esc(tt('qz_retry'))}</button><button type="button" class="qz-btn sec" data-rev>${esc(tt('qz_review'))}</button></div>
+      <div class="qz-res-acts"><button type="button" class="qz-btn pri" data-retry>${esc(tt('qz_retry'))}</button><button type="button" class="qz-btn sec" data-rev>${esc(tt('qz_review'))}</button></div>
       <div class="qz-rev" data-revbox></div></div>`;
     const fg=this.body.querySelector('.fg'),num=this.body.querySelector('[data-num]');
     requestAnimationFrame(()=>requestAnimationFrame(()=>{fg.style.strokeDashoffset=C*(1-pct/100);}));
     const t0=performance.now();
     const step=t=>{const p=Math.min(1,(t-t0)/1300),e=1-Math.pow(1-p,3);num.textContent=Math.round(pct*e)+'%';if(p<1)requestAnimationFrame(step);};
     requestAnimationFrame(step);
-    if(pct>=60){const r=this.el.getBoundingClientRect();setTimeout(()=>Confetti(r.left+r.width/2,r.top+120,pct>=90?160:90,1.3),500);}
     this.body.querySelector('[data-retry]').onclick=()=>this.start();
     this.body.querySelector('[data-rev]').onclick=e=>{
       const box=this.body.querySelector('[data-revbox]');
@@ -3063,6 +3220,90 @@ class Quiz{
   }
 }
 
+// A quiz that arrived as plain text (numbered questions, A–D options, answers inline or in an answer key)
+function parseTextQuiz(text){
+  const t=String(text||'').replace(/[*`#]+/g,'').replace(/(^|\s)_([^_\n]+)_(?=\s|$)/g,'$1$2');
+  const OPT=/^\s*[\(\[]?([A-Fa-f])[\)\].:]\s+(.+)$/, ANS=/^\s*(?:correct\s+)?(?:answer|ans)\s*[:\-–—]?\s*[\(\[]?([A-Fa-f])\b[\)\]]?\s*[-–—:.)]?\s*(.*)$/i,
+        WHY=/^\s*(?:why|explanation|reason)\s*[:\-–—]\s*(.+)$/i, QN=/^\s*(?:q(?:uestion)?\s*)?(\d{1,2})\s*[.):\-]\s*(.+)$/i,
+        KEY=/^\s*(?:q\s*)?(\d{1,2})\s*[.):\-]?\s*[\(\[]?([A-Fa-f])[\)\]]?\s*(?:[-–—:.]\s*(.*))?$/;
+  const qs=[],key={};let cur=null,keymode=false,title='';
+  for(const line of t.split('\n')){
+    if(!line.trim())continue;
+    const tm=line.match(/^\s*(?:title|quiz)\s*[:\-–—]\s*(.+)$/i);if(tm&&!qs.length){title=tm[1].trim();continue;}
+    if(/^\s*(answers?|answer key|solutions?)\s*[:\-]?\s*$/i.test(line)){keymode=true;continue;}
+    const k=line.match(KEY);
+    if((keymode||(!cur&&qs.length))&&k){key[+k[1]]=[k[2].toUpperCase(),(k[3]||'').trim()];continue;}
+    const o=line.match(OPT);if(o&&cur&&!keymode){cur.opts.push(o[2].trim());continue;}
+    const a=line.match(ANS);if(a&&cur){cur.ans=a[1].toUpperCase();cur.why=a[2].trim()||cur.why;continue;}
+    const cw=line.match(/^\s*(correct|right|wrong|incorrect)\s*(?:answer)?\s*[:\-–—]\s*(.+)$/i);
+    if(cw&&cur){if(/^(correct|right)$/i.test(cw[1]))cur.right=cw[2].trim();else(cur.wrongs=cur.wrongs||[]).push(cw[2].trim());continue;}
+    const w=line.match(WHY);if(w&&cur){cur.why=w[1].trim();continue;}
+    const q=line.match(QN);if(q&&!keymode&&!OPT.test(q[2])){cur={n:+q[1],q:q[2].trim(),opts:[],ans:null,why:''};qs.push(cur);}
+  }
+  const out=[];
+  const mix=(opts,right)=>{const o=[...opts];for(let j=o.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[o[j],o[r]]=[o[r],o[j]];}return{options:o,answer:o.indexOf(right)};};
+  for(const q of qs){
+    const tfq=q.right&&/^(true|false|yes|no)\.?$/i.test(q.right.trim());
+    if(q.right&&((q.wrongs||[]).length>=2||tfq)){const w=tfq?[/^(t|y)/i.test(q.right)?'False':'True']:q.wrongs.slice(0,3);out.push({q:q.q,...mix([q.right,...w],q.right),explain:q.why});continue;}
+    if(!q.ans&&key[q.n]){q.ans=key[q.n][0];q.why=key[q.n][1]||q.why;}
+    const i='ABCDEF'.indexOf(q.ans||'?');
+    if(q.opts.length>=2&&q.opts.length<=6&&i>=0&&i<q.opts.length)out.push({q:q.q,...mix(q.opts,q.opts[i]),explain:q.why});
+  }
+  return out.length>=3?{title:title||tt('quiz_default'),questions:out}:null;
+}
+
+// ── Layouts are fixed; which one is used depends on the content ──
+const SUBJECTS=[
+  ['math','📐','Maths',/\b(maths?|mathematics|algebra|geometry|trigonometr\w*|calculus|equations?|polynomials?|integers?|fractions?|percentages?|probability|statistics|matri(x|ces)|theorems?|quadratic|arithmetic|mensuration|triangles?|circles?|derivatives?|integrals?)\b/gi],
+  ['phy','⚡','Physics',/\b(physics|force|motion|velocity|acceleration|energy|electric\w*|current|voltage|magnet\w*|light|refraction|reflection|lens|waves?|gravit\w*|newton|momentum|optics|circuits?|resistance|power|work|pressure|sound)\b/gi],
+  ['chem','⚗️','Chemistry',/\b(chemistry|atoms?|molecules?|elements?|compounds?|reactions?|acids?|bases?|salts?|periodic|bonds?|metals?|carbon|moles?|ions?|oxid\w*|chemical|valency|electrons?|ph)\b/gi],
+  ['bio','🧬','Biology',/\b(biology|cells?|enzymes?|photosynthesis|organs?|tissues?|plants?|animals?|genes?|dna|heredity|evolution|digest\w*|blood|heart|respiration|reproduction|bacteria|virus\w*|hormones?|nutrition|life processes|kidneys?|neurons?)\b/gi],
+  ['hist','🏛️','History',/\b(history|historical|empires?|wars?|revolution|kings?|dynast\w*|mughals?|british|independence|freedom|ancient|medieval|colonial\w*|nationalism|gandhi|centur(y|ies)|battles?|movement|rulers?)\b/gi],
+  ['geo','🌍','Geography',/\b(geography|climate|rivers?|mountains?|soils?|maps?|continents?|oceans?|resources|agriculture|monsoon|latitude|longitude|population|earth|minerals?|forests?|crops?)\b/gi],
+  ['lang','📖','Language',/\b(english|grammar|nouns?|verbs?|adjectives?|adverbs?|tenses?|vocabulary|synonyms?|antonyms?|poems?|poets?|story|author|hindi|tamil|sanskrit|french|literature|prose|idioms?|meaning|word)\b/gi],
+  ['tech','💻','Computers',/\b(computers?|programming|python|java|html|code|algorithms?|internet|software|hardware|database|networks?|binary|cpu)\b/gi],
+  ['eco','📊','Economics & Civics',/\b(economics|economy|gdp|money|banks?|markets?|trade|business|accounts?|commerce|demand|supply|budget|tax\w*|civics|government|constitution|democracy|rights|parliament|elections?|consumer)\b/gi],
+];
+function subjectOf(text){
+  const t=String(text||'');let best=null,bn=0;
+  for(const s of SUBJECTS){const n=(t.match(s[3])||[]).length;if(n>bn){bn=n;best=s;}}
+  return best&&bn>=1?{id:best[0],icon:best[1],name:best[2]}:{id:'gen',icon:'✨',name:''};
+}
+const ICON={
+  quiz:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="M8 8.5l1.5 1.5L12 7.5M8 15l1.5 1.5L12 14M14.5 9h2.5M14.5 15.5h2.5"/></svg>',
+  cards:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="14" height="13" rx="2.5"/><path d="M7 4h11.5A2.5 2.5 0 0 1 21 6.5V16"/></svg>',
+  review:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5z"/><path d="M4 20.5A2.5 2.5 0 0 0 6.5 23H20v-5"/><path d="M9 8l6 6M15 8l-6 6"/></svg>',
+  ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>',
+  no:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M6.5 6.5l11 11M17.5 6.5l-11 11"/></svg>'};
+const plainTxt=x=>String(x??'').replace(/[*`]/g,'').replace(/\$[^$]*\$/g,'x').trim();
+function qLayout(q){
+  const o=q.options.map(x=>plainTxt(x).toLowerCase().replace(/[.!]$/,''));
+  if(o.length===2&&o.every(x=>/^(true|false|yes|no|correct|incorrect|right|wrong)$/.test(x)))return 'tf';
+  if(/assertion\s*(\(a\))?\s*[:\-–]/i.test(q.q)&&/reason\s*(\(r\))?\s*[:\-–]/i.test(q.q))return 'ar';
+  if(/_{3,}|\[\s*blank\s*\]|\.{4,}|…{2,}/i.test(q.q))return 'blank';
+  if(q.passage||plainTxt(q.q).length>240)return 'passage';
+  if(q.options.length>=3&&q.options.every(x=>plainTxt(x).length<=24))return 'grid';
+  return 'list';
+}
+function cardKind(c){
+  const f=plainTxt(c.front),b=String(c.back||''),bp=plainTxt(b);
+  if(/_{3,}|\[\s*blank\s*\]/i.test(c.front))return 'cloze';
+  const items=b.split(/\n+|;\s+|\s•\s|(?:^|\s)\d+[.)]\s+/).map(x=>x.replace(/^[-•*]\s*/,'').trim()).filter(x=>x.length>1);
+  if(items.length>=3&&items.length<=7)return 'list';
+  if((/\$[^$]+\$|\\\(|\\\[/.test(b)||/^[^a-z]{0,6}[A-Za-z]\w{0,3}\s*=\s*\S/.test(bp))&&bp.length<90&&f.length<80&&!/\b(when|year)\b/i.test(f))return 'formula';
+  if(/^(when|in which year|what year|in what year)\b/i.test(f)||/^\s*(c\.\s*|around\s*)?\d{3,4}(\s*(ad|bce?|ce))?\b/i.test(bp))return 'date';
+  if(!/\?\s*$/.test(f)&&f.split(/\s+/).length<=4&&f.length<=40)return 'term';
+  return 'qa';
+}
+const FLASH_RE_FE=/\b(fla?s?h?[\s-]?c[ar]{2}ds?|flashcard\w*|revision cards?|memory cards?|cue cards?|study cards?)\b/i;
+// Flashcards that arrived as text ("Front:/Back:", "Q:/A:", "Term:/Definition:") → the built-in card layout
+function parseTextCards(text){
+  const t=String(text||'').replace(/[*`#]+/g,'').replace(/(^|\s)_([^_\n]+)_(?=\s|$)/g,'$1$2');
+  const tm=t.match(/^\s*(?:title|deck)\s*[:\-–—]\s*(.+)$/im);
+  const cards=[];const re=/^\s*(?:\d+[.)]\s*)?(?:front|q(?:uestion)?|term)\s*[:\-–—]\s*(.+?)\s*\n\s*(?:back|a(?:nswer)?|definition)\s*[:\-–—]\s*([\s\S]+?)(?=\n\s*(?:\d+[.)]\s*)?(?:front|q(?:uestion)?|term)\s*[:\-–—]|$(?![\s\S]))/gim;
+  let m;while((m=re.exec(t))){const f=m[1].trim(),b=m[2].trim();if(f&&b)cards.push({front:f,back:b});}
+  return cards.length>=3?{title:(tm?tm[1].trim():'Flashcards').slice(0,80),cards}:null;
+}
 function renderQuiz(quiz,time,animate=true){
   if(!quiz||!Array.isArray(quiz.questions)||!quiz.questions.length)return;
   rmEmpty();
@@ -3262,7 +3503,7 @@ const AnswerCache={
     if(t.split(/\s+/).length<3)return null;
     if(/\b(it|its|this|that|these|those|he|she|they|him|her|them|his|their|above|previous|again|more|continue|same|also|else|another|next|last|earlier|before)\b/i.test(t))return null;   // depends on the chat
     if(/\b(news|latest|today|tonight|yesterday|tomorrow|now|current|currently|live|price|prices|rate|rates|weather|forecast|score|scores|match|election|stock|market|trending|20\d\d)\b/i.test(t))return null; // changes over time
-    if(QUIZ_RE_FE.test(t)||/flash ?cards?|revision cards?|\b(draw|paint|generate|create|make|design)\b.{0,30}\b(image|picture|photo|logo|poster|drawing|wallpaper)\b|^\/(imagine|draw)/i.test(t)||MIST_CMD.test(t))return null;
+    if(QUIZ_RE_FE.test(t)||FLASH_RE_FE.test(t)||/\b(draw|paint|generate|create|make|design)\b.{0,30}\b(image|picture|photo|logo|poster|drawing|wallpaper)\b|^\/(imagine|draw)/i.test(t)||MIST_CMD.test(t))return null;
     return [t.toLowerCase().replace(/[\W_]+/g,' ').trim(),S.langId,S.tone,S.len,S.useEmoji,S.useTables,S.fmtNum].join('|');
   },
   get(k){if(!k)return null;const a=this.all(),v=a[k];if(!v||Date.now()-v.ts>this.TTL)return null;return v;},
@@ -3346,7 +3587,7 @@ async function sendMsg(){
   const hasImgs=filesSnap.some(f=>f.type.startsWith('image/'));
   const isNews=/\b(news|latest|today|price|weather|forecast|score|election|stock|market|rate)\b/i.test(text);
   if(serverState!=='online')warmBackend();
-  addWait(/flash ?cards?|revision cards?/i.test(text)?'cards':hasImgs?'vision':QUIZ_RE_FE.test(text)?'quiz':/\b(solve|calculate|find|prove|evaluate|simplify)\b|\d\s*[-+*/=^]\s*\d/i.test(text)?'solve':isNews&&S.webSearch?'search':'chat');
+  addWait(FLASH_RE_FE.test(text)?'cards':hasImgs?'vision':QUIZ_RE_FE.test(text)?'quiz':/\b(solve|calculate|find|prove|evaluate|simplify)\b|\d\s*[-+*/=^]\s*\d/i.test(text)?'solve':isNews&&S.webSearch?'search':'chat');
   attached=[];updatePrev();
   const chatId=curId;
   const fresh=forceFresh;forceFresh=false;
@@ -3383,12 +3624,11 @@ async function sendMsg(){
     apiHist.push({role:'user',content:text+histNote(filesSnap)});
 
     if(data.flashcards&&data.flashcards.cards&&data.flashcards.cards.length){
-      renderFlashcards(data.flashcards,rt,true,sources);
+      renderFlashcards(data.flashcards,rt,true,[]);
       dispMsgs.push({role:'bot',content:'',time:rt,lu:text,flashcards:data.flashcards,sources});
       apiHist.push({role:'assistant',content:`[I made ${data.flashcards.cards.length} flashcards "${data.flashcards.title}": `+data.flashcards.cards.map(c=>c.front).join(' ; ').slice(0,900)+']'});
     } else if(data.quiz&&data.quiz.questions&&data.quiz.questions.length){
       renderQuiz(data.quiz,rt,true);
-      if(S.showSrc&&sources.length){const sb=document.createElement('div');sb.className='sources-block';sb.style.maxWidth='620px';sb.innerHTML=`<div class="sources-lbl">🔗 Based on</div>${sources.slice(0,3).map(srcCard).join('')}`;document.getElementById('msgwrap').lastElementChild.querySelector('.mbody').appendChild(sb);}
       dispMsgs.push({role:'bot',content:'',time:rt,lu:text,quiz:data.quiz});
       apiHist.push({role:'assistant',content:`[I made an interactive quiz "${data.quiz.title}": `+data.quiz.questions.map((q,i)=>`${i+1}) ${q.q} → ${q.options[q.answer]}`).join(' ; ').slice(0,1200)+']'});
     } else if(imagePrompt){
@@ -3397,6 +3637,16 @@ async function sendMsg(){
       dispMsgs.push({role:'bot',content:reply,time:rt,lu:text,imagePrompt});
       apiHist.push({role:'assistant',content:(reply?reply+'\n\n':'')+`[I generated this image: "${imagePrompt}"]`});
       startImageJob(card,imagePrompt,chatId);
+    } else if(FLASH_RE_FE.test(text)&&parseTextCards(reply)){   // flashcards came back as text → fixed card layout
+      const dk=parseTextCards(reply);
+      renderFlashcards(dk,rt,true,[]);
+      dispMsgs.push({role:'bot',content:'',time:rt,lu:text,flashcards:dk});
+      apiHist.push({role:'assistant',content:`[I made ${dk.cards.length} flashcards "${dk.title}"]`});
+    } else if(QUIZ_RE_FE.test(text)&&parseTextQuiz(reply)){   // quiz came back as text → make it interactive
+      const qz=parseTextQuiz(reply);
+      renderQuiz(qz,rt,true);
+      dispMsgs.push({role:'bot',content:'',time:rt,lu:text,quiz:qz});
+      apiHist.push({role:'assistant',content:`[I made an interactive quiz "${qz.title}"]`});
     } else {
       const shown=reply||'No response received.';
       renderBot(shown,rt,true,text,thinking,sources,!!data.study,!!data.steps);
