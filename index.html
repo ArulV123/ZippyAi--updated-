@@ -1307,6 +1307,9 @@ body.studio-open{overflow:hidden}
 
 
 /* ═══ SIMULATIONS ═══ */
+.sv-rough{stroke:#b45309;stroke-width:7;stroke-dasharray:2 3;opacity:.55}.sv-floor.rough{stroke:#92400e}
+.sv-roughlab{fill:#b45309;font-weight:700}.sv-flash rect{fill:#fff7ed;stroke:#f59e0b}.sv-flash text{fill:#b45309;font-size:12.5px;font-weight:750}
+@keyframes svFlash{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
 .fl-foot{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.fl-foot span{display:inline-flex;align-items:center;gap:6px}.fl-you{width:10px;height:10px;border-radius:50%;background:#9333ea;display:inline-block}
 .sc-calc{position:absolute;right:10px;top:42px;z-index:3;background:color-mix(in srgb,var(--surf2) 94%,transparent);border:1px solid var(--bdr2);border-left:3px solid var(--acc);
   border-radius:10px;padding:7px 11px;display:grid;gap:4px;box-shadow:0 6px 18px rgba(0,0,0,.1);max-width:62%;pointer-events:none}
@@ -4275,7 +4278,7 @@ SC_CUES.thermo={ev:[[/\b((at|reaches?) (the )?(end|final state|state B))\b/i,'en
     [/\b(piston)\b/i,'piston'],[/\b(p[–-]v|pv|graph|curve|diagram|isotherm|adiabat)\b/i,'curve'],[/\b(gas|molecules|particles)\b/i,'gas'],
     [/\b(pressure|volume|state)\b/i,'point'],[/\b(temperature)\b/i,'gas']],
   move:/\b(expands?|compress\w*|moves?|goes|watch|again)\b/i};
-SC_CUES.system={ev:[],tg:[[/\b(tension|string force|pull of the string)\b/i,'T'],[/\b(normal( force| reaction)?|reaction force)\b/i,'N'],[/\b(friction\w*)\b/i,'f'],
+SC_CUES.system={ev:[[/\b(enters?|reaches?|reaching|moves? onto|gets? to|arrives? at) (the )?(rough|frictional|friction(al)? (part|region|patch|surface|zone))\b|\bfriction (starts|begins|comes in|acts now)\b/i,'rough'],[/\b(comes? to (rest|a stop|a halt)|stops? (moving|completely)|finally stops|is at rest)\b/i,'stop']],tg:[[/\b(tension|string force|pull of the string)\b/i,'T'],[/\b(normal( force| reaction)?|reaction force)\b/i,'N'],[/\b(friction\w*)\b/i,'f'],
     [/\b(weight|gravity|gravitational|mg)\b/i,'mg'],[/\b(applied force|external force|force F|F\s*=|F pulls|F pushes)\b|\bpush(es|ed)? (it|the|on)\b/i,'F'],[/\b(acceleration|accelerates?)\b/i,'a'],[/\b(velocity|speed)\b/i,'v']],
   move:/\b(moves?|moving|starts?|released?|let (it|them) go|accelerat\w*|slides?|rolls?|rolling|swings?|falls?|watch|runs?|in motion|together)\b/i,
   still:/\b(at this instant|initially|before (it|they) move|free[- ]body|at rest|forces acting|first,? (look|draw|list))\b/i};
@@ -4354,6 +4357,7 @@ class SceneCard{
   placePtr(instant){
     if(!this.ptr||!this.ptrId)return;const b=this.boxOf(this.ptrId);if(!b)return;
     const v=this.cur||this.view||this.full,k=v.w/640;
+    const off=b.x+b.w<v.x||b.x>v.x+v.w||b.y+b.h<v.y||b.y>v.y+v.h;this.ptr.style.opacity=off?0:1;if(off)return;
     // the arrow stops at the edge of the part, coming from whichever side has room
     const cy=Math.max(v.y+30*k,Math.min(v.y+v.h-12*k,b.y+b.h/2)),fromLeft=(b.x-v.x)>95*k||(v.x+v.w-(b.x+b.w))<95*k;
     const x=fromLeft?b.x-3*k:b.x+b.w+3*k;
@@ -5072,8 +5076,10 @@ function sysBuild(P,spec){
     add(ub.body,1);add(ua.body,-1);
   });
   function applyForces(){
-    for(const f of forces){const B=bodies[f.on];if(!B)continue;const b=B.body;
-      if(f.fx||f.fy)b.applyForce(V(f.fx||0,f.fy||0),f.at?V(f.at[0],f.at[1]):b.getWorldCenter(),true);if(f.torque)b.applyTorque(f.torque,true);}
+    for(const f of forces){const B=bodies[f.on];if(!B)continue;const b=B.body;let fx=f.fx||0,fy=f.fy||0;
+      if(f.drag||f.drag2){const v=b.getLinearVelocity(),sp=Math.hypot(v.x,v.y),c=(f.drag||0)+(f.drag2||0)*sp;fx-=c*v.x;fy-=c*v.y;}   // R = −kv or −kv|v|
+      f.cur=[fx,fy];
+      if(fx||fy)b.applyForce(V(fx,fy),f.at?V(f.at[0],f.at[1]):b.getWorldCenter(),true);if(f.torque)b.applyTorque(f.torque,true);}
     for(const id in joints){const J=joints[id];if(J.type!=='spring')continue;
       const pa=J.A.getWorldPoint(J.la),pb=J.B.getWorldPoint(J.lb),d=P.Vec2.sub(pb,pa),L=d.length()||1e-9,F=J.k*(L-J.L0);J.F=F;
       const u=V(d.x/L,d.y/L);J.A.applyForce(V(u.x*F,u.y*F),pa,true);J.B.applyForce(V(-u.x*F,-u.y*F),pb,true);}
@@ -5105,33 +5111,60 @@ function sysBuild(P,spec){
 const PLANCK_URL='https://cdn.jsdelivr.net/npm/planck@1.4.2/dist/planck.min.js';
 const sysSub=s=>String(s).replace(/_(\d)/g,(m,d)=>'₀₁₂₃₄₅₆₇₈₉'[d]);
 SIM_MODELS.system={
-  events:['end','start'],vectors:['mg','N','f','T','F','v','a'],
+  events:['end','start','rough','stop'],vectors:['mg','N','f','T','F','v','a'],
   init(p){
     const S=sysBuild(planck,p);
-    // fit everything (bodies, surfaces, pulleys, pivots) on the stage, keeping true proportions
-    const pts=[];const add=(x,y)=>pts.push([x,y]);
-    for(const id of S.order){const B=S.bodies[id],b=B.body.getPosition(),sp=B.spec,e=sp.shape==='rod'||sp.shape==='plank'||sp.shape==='beam'?(sp.L||sp.w||1)/2:sp.r||Math.max(sp.w||.5,sp.h||.5)/2;add(b.x-e,b.y-e);add(b.x+e,b.y+e);}
-    for(const k in S.surfaces){const s=S.surfaces[k];add(...s.from);add(...s.to);}
+    // fit the bodies and where they actually go (a dry run), not the whole floor; a body that travels far is followed by the camera
+    const ext=id=>{const sp=S.bodies[id].spec;return sp.shape==='rod'||sp.shape==='plank'||sp.shape==='beam'?(sp.L||sp.w||1)/2:sp.r||Math.max(sp.w||.5,sp.h||.5)/2;};
+    const pts=[],add=(x,y)=>pts.push([x,y]);
+    for(const id of S.order){const b=S.bodies[id].body.getPosition(),e=ext(id);add(b.x-e,b.y-e);add(b.x+e,b.y+e);}
     for(const k in S.joints){const J=S.joints[k];if(J.c){add(J.c.x-J.r,J.c.y-J.r);add(J.c.x+J.r,J.c.y+J.r+.15);}if(J.at)add(J.at.x,J.at.y);}
-    const xs=pts.map(p=>p[0]),ys=pts.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
-    const padX=(x1-x0||1)*.18+.2,padY=(y1-y0||1)*.25+.3;x0-=padX;x1+=padX;y0-=padY;y1+=padY;
+    const dur=p.duration||4,path=[];
+    try{for(let i=0,n=Math.round(dur*120);i<n;i++){S.step(1/120);if(i%6===0)for(const id of S.order){if(S.bodies[id].spec.fixed)continue;const b=S.bodies[id].body.getPosition(),e=ext(id);
+        if(Math.abs(b.x)<1e4&&Math.abs(b.y)<1e4)path.push([b.x-e,b.y-e,id],[b.x+e,b.y+e,id]);}}}catch{}
+    S.reset();
+    const minSize=Math.min(...S.order.map(id=>ext(id)*2)),maxSpan=Math.max(3,minSize*SIM_W/52);   // a body stays at least ~50 px wide
+    const all=pts.concat(path),xsA=all.map(p=>p[0]);let far=null;
+    if(Math.max(...xsA)-Math.min(...xsA)>maxSpan&&path.length){
+      const mover=S.order.filter(id=>!S.bodies[id].spec.fixed).map(id=>{const q=path.filter(p=>p[2]===id).map(p=>p[0]);return[id,q.length?Math.max(...q)-Math.min(...q):0];}).sort((a,b)=>b[1]-a[1])[0][0];
+      far={id:mover};const own=path.filter(p=>p[2]===mover),x0m=own[0][0];
+      all.length=0;pts.forEach(q=>{if(Math.abs(q[0]-x0m)<maxSpan*.7)all.push(q);});own.forEach(q=>{if(q[0]-x0m<maxSpan*.6&&q[0]-x0m>-maxSpan*.2)all.push(q);});}
+    // surfaces: ramps and floors near the action are part of the picture
+    const xb=all.map(p=>p[0]),win=[Math.min(...xb)-.6,Math.max(...xb)+.6];
+    for(const k in S.surfaces){const f=S.surfaces[k];for(const q of[f.from,f.to]){const cx=Math.max(win[0],Math.min(win[1],q[0]));
+      const t=(cx-f.from[0])/((f.to[0]-f.from[0])||1e-9),y=f.from[1]+(f.to[1]-f.from[1])*Math.max(0,Math.min(1,isFinite(t)?t:0));all.push([cx,Math.abs(f.to[0]-f.from[0])<1e-9?q[1]:y]);}}
+    const xs=all.map(p=>p[0]),ys=all.map(p=>p[1]);let x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
+    const padX=(x1-x0||1)*.12+.2,padY=(y1-y0||1)*.25+.3;x0-=padX;x1+=padX;y0-=padY;y1+=padY;
     const k=Math.min(SIM_W/(x1-x0),(SIM_H-30)/(y1-y0)),ox=(SIM_W-(x1-x0)*k)/2-x0*k,oy=SIM_H-((SIM_H-30-(y1-y0)*k)/2)+y0*k;
-    const s={S,k,X:x=>ox+x*k,Y:y=>oy-y*k,p,t:0,bounds:{x0:x0-(x1-x0),x1:x1+(x1-x0),y0:y0-(y1-y0)*1.5,y1:y1+(y1-y0)},dur:p.duration||4,comp:!!p.components,fmax:1,acc:0};
+    const s={S,k,ox,oy,camX:0,X:x=>ox+(x-s.camX)*k,Y:y=>oy-y*k,p,t:0,bounds:far?{x0:-1e9,x1:1e9,y0:y0-(y1-y0)*3,y1:y1+(y1-y0)*3}:{x0:x0-(x1-x0),x1:x1+(x1-x0),y0:y0-(y1-y0)*1.5,y1:y1+(y1-y0)},
+      dur:p.duration||4,comp:!!p.components,fmax:1,acc:0,follow:far&&far.id,rough:{},rest:{}};
     S.reset();this.scaleForces(s);return s;
   },
   scaleForces(s){let m=1e-6;const S=s.S;for(const id of S.order){const B=S.bodies[id];if(B.spec.fixed)continue;m=Math.max(m,B.body.getMass()*S.g,Math.hypot(B.N.x,B.N.y));}
-    for(const f of S.forces)m=Math.max(m,Math.hypot(f.fx||0,f.fy||0));for(const k in S.joints)m=Math.max(m,S.joints[k].T||0,Math.abs(S.joints[k].F||0));s.fmax=m;},
+    for(const f of S.forces){m=Math.max(m,Math.hypot(f.fx||0,f.fy||0));
+      if(f.drag||f.drag2){const B=S.bodies[f.on];if(B){const v=Math.hypot(B.spec.vx||0,B.spec.vy||0);m=Math.max(m,((f.drag||0)+(f.drag2||0)*v)*v);}}}
+    for(const id in S.surfaces){const mu=S.surfaces[id].mu||0;for(const b of S.order){const B=S.bodies[b];if(!B.spec.fixed)m=Math.max(m,mu*B.body.getMass()*S.g);}}for(const k in S.joints)m=Math.max(m,S.joints[k].T||0,Math.abs(S.joints[k].F||0));s.fmax=m;},
   step(s,dt){s.acc+=dt;let ev;while(s.acc>=1/240){s.S.step(1/240);s.acc-=1/240;}s.t=s.S.t;
+    if(s.follow){const p=s.S.bodies[s.follow].body.getPosition(),want=p.x-(SIM_W*.36-s.ox)/s.k;s.camX+=(want-s.camX)*Math.min(1,dt*6);}
+    for(const id of s.S.order){const B=s.S.bodies[id];if(B.spec.fixed)continue;
+      const sf=this.surfaceOf(s,id),v=B.body.getLinearVelocity(),sp=Math.hypot(v.x,v.y);
+      const was=s.rough[id];if(sf&&was!==sf.id){s.rough[id]=sf.id;
+        if(sf.mu>0&&sp>.05&&was!==undefined&&!(s.S.surfaces[was]&&s.S.surfaces[was].mu>0)){s.flash={id,t:s.t,mu:sf.mu,f:sf.mu*B.body.getMass()*s.S.g};ev=ev||'rough';}}   // smooth → rough
+      if(sp>.3)s.rest[id]=1;else if(s.rest[id]===1&&sp<.02&&Math.hypot(B.a.x,B.a.y)<.3){s.rest[id]=2;ev=ev||'stop';}}
     const out=s.S.order.some(id=>{const p=s.S.bodies[id].body.getPosition();return p.x<s.bounds.x0||p.x>s.bounds.x1||p.y<s.bounds.y0||p.y>s.bounds.y1;});
     if(out||s.t>=s.dur)ev='end';return ev;},
-  statics(s){
+  statics(s){return s.follow?'':this.ground(s);},
+  ground(s){
     const{S,X,Y,k}=s;let o='';
     for(const id in S.surfaces){const f=S.surfaces[id],[a,b]=[f.from,f.to],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=dy/L,ny=-dx/L;
-      o+=`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" class="sv-floor" data-id="${id}"/>`;
+      if(f.mu>0)o+=`<line x1="${X(a[0])}" y1="${Y(a[1])+3}" x2="${X(b[0])}" y2="${Y(b[1])+3}" class="sv-rough" data-id="rough_${id}"/>`;
+      o+=`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" class="sv-floor${f.mu>0?' rough':''}" data-id="${id}"/>`;
       const n=Math.max(4,Math.round(L*k/16));for(let i=0;i<n;i++){const t=(i+.5)/n,px=X(a[0]+dx*t),py=Y(a[1]+dy*t);o+=`<line x1="${px}" y1="${py}" x2="${px+nx*7-dx/L*6}" y2="${py-ny*7+dy/L*6}" class="sv-hatch"/>`;}
       if(Math.abs(dy)>1e-3&&Math.abs(dx)>1e-3){const ang=Math.atan2(Math.abs(dy),Math.abs(dx))*180/Math.PI,lo=dy>0?a:b;
         o+=`<text x="${X(lo[0])+(dy*dx>0?34:-34)}" y="${Y(lo[1])-6}" class="sv-small" text-anchor="middle" data-id="angle">${Math.round(ang)}°</text>`;}
-      if(f.mu)o+=`<text x="${X((a[0]+b[0])/2)}" y="${Y((a[1]+b[1])/2)+18}" class="sv-small" text-anchor="middle">μ = ${f.mu}</text>`;}
+      const many=Object.keys(S.surfaces).length>1,va=Math.max(Math.min(X(a[0]),X(b[0])),0),vb=Math.min(Math.max(X(a[0]),X(b[0])),SIM_W),mx=vb-va>120?(va+vb)/2:X((a[0]+b[0])/2);   // label sits on the part you can see
+      if(f.mu)o+=`<text x="${mx}" y="${Y((a[1]+b[1])/2)+20}" class="sv-small sv-roughlab" text-anchor="middle">rough · μ = ${f.mu}</text>`;
+      else if(many)o+=`<text x="${mx}" y="${Y((a[1]+b[1])/2)+20}" class="sv-small" text-anchor="middle">smooth</text>`;}
     for(const id in S.joints){const J=S.joints[id];
       if(J.type==='pulley'){const cx=X(J.c.x),cy=Y(J.c.y),r=J.r*k;o+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r-26}" class="sv-string"/><rect x="${cx-24}" y="${cy-r-32}" width="48" height="6" class="sv-wall"/>
         <circle cx="${cx}" cy="${cy}" r="${Math.max(6,r)}" class="sv-pulley" data-id="pulley"/><circle cx="${cx}" cy="${cy}" r="2.5" class="sv-pin"/>`;}
@@ -5139,7 +5172,7 @@ SIM_MODELS.system={
     return o;
   },
   draw(s,V){
-    const{S,X,Y,k}=s,P=S.P;let o='';const F=72/s.fmax,lab=(id,sp)=>sysSub(sp.label||id);
+    const{S,X,Y,k}=s,P=S.P;let o=s.follow?this.ground(s):'';const F=72/s.fmax,lab=(id,sp)=>sysSub(sp.label||id);
     // strings and springs
     for(const id in S.joints){const J=S.joints[id];
       if(J.type==='pulley'){const j=J.joint,a=j.getAnchorA(),b=j.getAnchorB(),ga=J.ga,gb=J.gb;
@@ -5170,14 +5203,17 @@ SIM_MODELS.system={
     for(const id of S.order){const B=S.bodies[id],sp=B.spec;if(sp.fixed)continue;const b=B.body,p=b.getPosition(),x=X(p.x),y=Y(p.y),m=b.getMass(),L=sysSub(sp.label&&sp.label.length<=4?sp.label:id);
       if(want('mg',id)&&!S.mutual)o+=vec(x,y,0,-m*S.g,'f-g','mg'+(S.order.length>1?`(${L})`:''),'mg_'+id,id);
       if(want('N',id)&&Math.hypot(B.N.x,B.N.y)>1e-3)o+=vec(x,y,B.N.x,B.N.y,'f-t','N'+(S.order.length>1?`(${L})`:''),'N_'+id,id);
-      if(want('f',id)&&Math.hypot(B.f.x,B.f.y)>1e-3)o+=vec(x,y,B.f.x,B.f.y,'f-f','f'+(S.order.length>1?`(${L})`:''),'f_'+id,id);
+      if((want('f',id)||Object.values(S.surfaces).some(q=>q.mu>0))&&Math.hypot(B.f.x,B.f.y)>1e-3){const sz=Math.max(sp.w||.5,sp.h||.5)*k/2;
+        o+=vec(x,y+sz*.85,B.f.x,B.f.y,'f-f','f'+(S.order.length>1?`(${L})`:''),'f_'+id,id);}
+      if(s.flash&&s.flash.id===id&&s.t-s.flash.t<2.6){const age=s.t-s.flash.t,op=Math.min(1,age/.25,(2.6-age)/.5),ty=y-Math.max(sp.h||.5,sp.w||.5)*k/2-34;
+        o+=`<g class="sv-flash" data-id="flash" style="opacity:${op.toFixed(2)}"><rect x="${x-118}" y="${ty-17}" width="236" height="24" rx="12"/><text x="${x}" y="${ty}" text-anchor="middle">friction starts: f = μmg = ${fmt(s.flash.f)} N</text></g>`;}
       for(const jid in S.joints){const J=S.joints[jid];if(!want('T',jid)&&!V.has('T')&&!V.has('T_'+jid))continue;
         if(J.type==='spring'){const isA=J.spec.a===id,isB=J.spec.b===id;if(!isA&&!isB)continue;const a=J.A.getWorldPoint(J.la),c=J.B.getWorldPoint(J.lb),d=isA?P.Vec2.sub(c,a):P.Vec2.sub(a,c),n=d.length()||1;
           o+=vec(x,y,d.x/n*J.F,d.y/n*J.F,'f-t','F_s','T_'+jid,id);continue;}
         if(!J.joint||!(J.T>1e-3))continue;const isA=J.spec.a===id,isB=J.spec.b===id;if(!isA&&!isB)continue;
         let to;if(J.type==='pulley')to=isA?J.ga:J.gb;else if(J.type==='pivot')continue;else{const a=J.joint.getAnchorA(),c=J.joint.getAnchorB();to=isA?c:a;}
         const from=isA?J.joint.getAnchorA():J.joint.getAnchorB(),d=P.Vec2.sub(to,from),n=d.length()||1;o+=vec(x,y,d.x/n*J.T,d.y/n*J.T,'f-t','T','T_'+jid,id);}
-      for(const f of S.forces)if(f.on===id&&(V.has('F')||V.has(f.id)))o+=vec(x,y,f.fx||0,f.fy||0,'f-a',sysSub(f.label||f.id),f.id,id);
+      for(const f of S.forces)if(f.on===id&&(V.has('F')||V.has(f.id)||f.drag||f.drag2)){const c=f.cur||[f.fx||0,f.fy||0];o+=vec(x,y,c[0],c[1],'f-a',sysSub(f.label||f.id),f.id,id);}
       if(want('v',id)){const v=b.getLinearVelocity(),sc=Math.min(28,110/Math.max(.5,Math.hypot(v.x,v.y)*1.3));o+=simArrow(x,y,v.x*sc,-v.y*sc,'f-v','v'+(S.order.length>1?`(${L})`:''),'v_'+id);}
       if(want('a',id)&&Math.hypot(B.a.x,B.a.y)>.02){const sc=Math.min(14,90/Math.max(.5,Math.hypot(B.a.x,B.a.y)));o+=simArrow(x,y,B.a.x*sc,-B.a.y*sc,'f-a','a'+(S.order.length>1?`(${L})`:''),'a_'+id);}
     }
@@ -5187,13 +5223,15 @@ SIM_MODELS.system={
     for(const k in s.S.surfaces){const f=s.S.surfaces[k],ax=f.from[0],ay=f.from[1],dx=f.to[0]-ax,dy=f.to[1]-ay,L2=dx*dx+dy*dy,t=Math.max(0,Math.min(1,((p.x-ax)*dx+(p.y-ay)*dy)/L2)),
       d=Math.hypot(p.x-ax-dx*t,p.y-ay-dy*t);if(d<bd){bd=d;best=f;}}
     const sz=Math.max(B.spec.w||B.spec.r*2||.5,B.spec.h||B.spec.r*2||.5);return bd<sz*1.2?best:null;},
-  box(s,id){const B=s.S.bodies[id.replace(/^(mg|N|f|v|a)_/,'')];if(B){const p=B.body.getPosition();return simBox(s.X(p.x)-80,s.Y(p.y)-80,160,160);}return simBox(0,0,SIM_W,SIM_H);},
+  box(s,id){if(id==='flash'&&s.flash)id=s.flash.id;const B=s.S.bodies[id.replace(/^(mg|N|f|v|a)_/,'')];if(B){const p=B.body.getPosition();return simBox(s.X(p.x)-80,s.Y(p.y)-80,160,160);}return simBox(0,0,SIM_W,SIM_H);},
   read(s){const S=s.S,dyn=S.order.filter(id=>!S.bodies[id].spec.fixed).slice(0,3);
     const parts=dyn.map(id=>{const B=S.bodies[id],v=B.body.getLinearVelocity(),L=sysSub(B.spec.label&&B.spec.label.length<=4?B.spec.label:id);
       return `${L}: a = ${fmt(Math.hypot(B.a.x,B.a.y))} m/s²`+(dyn.length<3?`, v = ${fmt(Math.hypot(v.x,v.y))} m/s`:'');});
     const T=Object.values(S.joints).filter(J=>J.joint&&J.type!=='pivot'&&J.T>1e-3).slice(0,2).map(J=>`T = ${fmt(J.T)} N`);
+    dyn.forEach(id=>{const B=S.bodies[id],f=Math.hypot(B.f.x,B.f.y);if(f>1e-3)T.push(`f = ${fmt(f)} N`);});
+    S.forces.filter(f=>(f.drag||f.drag2)&&f.cur).forEach(f=>T.push(`${sysSub(f.id)} = ${fmt(Math.hypot(...f.cur))} N`));
     return `t = ${fmt(s.t)} s · `+parts.concat(T).join(' · ');},
-  reset(s){s.S.reset();s.t=0;s.acc=0;},
+  reset(s){s.S.reset();s.t=0;s.acc=0;s.camX=0;s.rough={};s.rest={};s.flash=null;},
   period(s){return s.dur;},
 };
 
@@ -5811,7 +5849,11 @@ const SIM_Q={
   circular:s=>({angle:(s.ph*180/Math.PI)%360,v:s.v,ac:s.v*s.v/s.r}),
   system:s=>{const o={},S=s.S;for(const id of S.order){const b=S.bodies[id].body,p=b.getPosition(),v=b.getLinearVelocity(),B=S.bodies[id];
       Object.assign(o,{['x_'+id]:p.x,['y_'+id]:p.y,['vx_'+id]:v.x,['vy_'+id]:v.y,['v_'+id]:Math.hypot(v.x,v.y),['a_'+id]:Math.hypot(B.a.x,B.a.y),['w_'+id]:b.getAngularVelocity()});}
-    for(const k in S.joints){const J=S.joints[k];o['T_'+k]=J.T||Math.abs(J.F||0);}return o;},
+    for(const k in S.joints){const J=S.joints[k];o['T_'+k]=J.T||Math.abs(J.F||0);}
+    for(const id of S.order){const B=S.bodies[id];o['f_'+id]=Math.hypot(B.f.x,B.f.y);o['N_'+id]=Math.hypot(B.N.x,B.N.y);}
+    for(const f of S.forces)o['F_'+f.id]=Math.hypot(...(f.cur||[f.fx||0,f.fy||0]));
+    const d=S.order.filter(id=>!S.bodies[id].spec.fixed);if(d.length){const B=S.bodies[d[0]],v=B.body.getLinearVelocity(),p=B.body.getPosition();Object.assign(o,{v:Math.hypot(v.x,v.y),a:Math.hypot(B.a.x,B.a.y),x:p.x,t:s.t,f:o['f_'+d[0]]});}
+    return o;},
   space:s=>{if(s.type==='nbody'){const o={};s.B.forEach(b=>{o['v_'+b.id]=v3.len(b.v);o['r_'+b.id]=v3.len(b.x);});return o;}
     const ph=SIM_MODELS.space.physics(s);return{Omega:ph.O.phd,L:v3.len(ph.L),Lz:ph.Lz,theta:s.th*180/Math.PI,KE:ph.KE};},
   fluid:s=>{const F=SIM_MODELS.fluid.forces(s);return s.setup==='viscous'?{v:s.vy,y:s.y,Fv:F.Fv}:s.setup==='buoyancy'?{y:s.y,v:s.vy,B:F.B}:{};},
@@ -5873,6 +5915,7 @@ class SimView{
       const n=Math.max(1,Math.ceil(simDt/.004));for(let i=0;i<n&&!ev;i++)ev=this.M.step(this.s,simDt/n)||null;
       if(this.spec.model==='projectile'&&ev==='land'){this.render();if(!this.waiters.some(w=>w.ev==='land')){setTimeout(()=>{if(this.running){this.M.reset(this.s);}},700);}}
       if(this.spec.model==='system'&&ev==='end'){this.render();if(!this.waiters.some(w=>w.ev==='end')){this.running=false;setTimeout(()=>{if(this._loopOn){this.M.reset(this.s);this.render();this.running=true;this.loop();}},900);return;}}
+      if(ev==='rough'&&!this.waiters.some(w=>w.ev==='rough')){const r=this.target||1;this.target=Math.min(r,.28);setTimeout(()=>{if(this.target<r)this.target=r;},1600);}
       if(this.M.loopEv&&ev===this.M.loopEv&&!this.waiters.some(w=>w.ev===ev)){this.render();this.running=false;setTimeout(()=>{if(this._loopOn){this.M.reset(this.s);this.render();this.running=true;this.loop();}},1100);return;}
       if(this.spec.model==='fluid'&&ev==='bottom'){this.render();if(!this.waiters.some(w=>w.ev==='bottom'))setTimeout(()=>{if(this.running)this.M.reset(this.s);},500);}
       if(this.spec.model==='incline'&&ev==='bottom'){this.render();if(!this.waiters.some(w=>w.ev==='bottom'))setTimeout(()=>{if(this.running)this.M.reset(this.s);},700);}
