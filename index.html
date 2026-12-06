@@ -1307,6 +1307,12 @@ body.studio-open{overflow:hidden}
 
 
 /* ═══ SIMULATIONS ═══ */
+.sc .sc-steps{display:none!important}                                   /* the talking script stays hidden: voice + subtitles carry it */
+.sc.has-stage.fresh .sc-board,.sc.has-stage.fresh .sc-ex,.sc.has-stage.fresh .sc-sol,.sc.has-stage.fresh .sc-side{display:none!important}
+.sc.has-stage.playing .sc-board,.sc.has-stage.playing .sc-ex,.sc.has-stage.playing .sc-sol{display:none!important}
+.sc.has-stage:not(.fresh):not(.playing) .sc-board,.sc.has-stage:not(.fresh):not(.playing) .sc-ex{animation:scReveal .6s ease-out}
+@keyframes scReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
 @container stage (max-width:520px){      /* a small picture: labels inside it stay readable */
   .sc-fig .sv-small,.sc-fig .sv-blab,.sc-fig .sv-mark text,.sc-fig .sv-vlab,.sc-fig .sv-lab,.sc-fig text.sv-v{font-size:21px}
   .sc-fig .sv-flash text{font-size:20px}.sc-fig .sv-flash rect{display:none}
@@ -4145,7 +4151,7 @@ class GraphAnim{
   anim(ms,fn){const g=this.gen;return new Promise(res=>{const t0=performance.now(),tick=t=>{if(g!==this.gen)return res();const k=Math.min(1,(t-t0)/ms);fn(k);k<1?requestAnimationFrame(tick):res();};requestAnimationFrame(tick);});}
   setHidden(id,h){const p=this.fnPath(id);if(!p)return;if(!h){p.style.strokeDasharray='';p.style.strokeDashoffset='';return;}const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;}
   // before playing from step k: curves that a later step draws start hidden
-  prepare(steps,from){this.gen++;this.L.innerHTML='';const later=new Set();
+  prepare(steps,from){this.gen++;this.L.innerHTML='';this.traced=false;const later=new Set();
     steps.forEach((st,i)=>{const d=st.g&&st.g.draw;if(i>=from&&d)(Array.isArray(d)?d:[d]).forEach(x=>later.add(x));});
     this.auto=!steps.some(st=>st.g);if(this.auto&&from===0)this.ids().forEach(x=>later.add(x));
     this.ids().forEach(id=>this.setHidden(id,later.has(id)));this.c.svg.classList.toggle('ga-pre',later.size>0);}
@@ -4207,6 +4213,9 @@ class GraphAnim{
   run(st,ms,first){
     const g=st.g||{},jobs=[];this.zooming=false;
     if(this.auto){if(first)jobs.push(()=>this.draw(this.ids(),Math.max(1800,ms*.8)));
+      else if(!this.traced&&/\b(as x|increas\w*|decreas\w*|grows?|changes?|rises?|falls?|goes up|goes down|moves along|values?|curve|graph|slope|rate)\b/i.test(scPlain(st.say))){
+        this.traced=true;const f=this.ids()[0],{x0,x1}=this.x,tan=GA_SLOPE.test(scPlain(st.say));
+        jobs.push(()=>this.trace({fn:f,from:x0+(x1-x0)*.06,to:x1-(x1-x0)*.06,tangent:tan},Math.max(2600,ms*.95)));}
       const pt=st.show&&this.x.points.find(p=>p.id===st.show&&p.on);
       if(pt&&GA_SLOPE.test(scPlain(st.say)))jobs.push(()=>this.tangent({fn:pt.on,at:pt.x},ms));}
     else{
@@ -4344,6 +4353,7 @@ class SceneCard{
   constructor(el,sc){
     this.el=el;this.sc=sc;
     const fig=sc.sim?{svg:'<g data-static></g><g data-dyn></g>',boxes:{},W:SIM_W,H:SIM_H,sim:true}:sc.graph?scGraph(sc.graph):sc.geometry?scGeometry(sc.geometry):null;this.fig=fig;
+    if(fig)el.classList.add('has-stage','fresh');
     el.innerHTML=`<div class="sc-head"><div class="qz-badge"><svg viewBox="0 0 24 24"><path d="M3 20h18M5 20V9M10 20V4M15 20v-8M20 20V7"/></svg></div>
         <div style="min-width:0;flex:1"><div class="qz-title">${esc(sc.title)}</div><div class="qz-meta">${esc(tt('sc_meta',{n:sc.steps.length}))}</div></div></div>
       ${fig?`<div class="sc-mediawrap"><div class="sc-media"><div class="sc-stage${fig.sim?' sim':''}"><svg class="sc-fig" viewBox="0 0 ${fig.W} ${fig.H}" role="img" aria-label="${esc(sc.title)}">${fig.svg}<g data-ink></g>
@@ -4416,7 +4426,11 @@ class SceneCard{
   boxOf(id){
     if(!id||!this.svg)return null;
     const els=[...this.svg.querySelectorAll(`[data-id="${CSS.escape(id)}"]`)].filter(e=>!e.closest('[data-ink]'));
-    let b=null;for(const e of els){try{const r=e.getBBox();if(r.width+r.height<1)continue;b=b?{x:Math.min(b.x,r.x),y:Math.min(b.y,r.y),w:Math.max(b.x+b.w,r.x+r.width)-Math.min(b.x,r.x),h:Math.max(b.y+b.h,r.y+r.height)-Math.min(b.y,r.y)}:{x:r.x,y:r.y,w:r.width,h:r.height};}catch{}}
+    const root=this.svg.getScreenCTM&&this.svg.getScreenCTM(),inv=root&&root.inverse();
+    let b=null;for(const e of els){try{let r=e.getBBox();if(r.width+r.height<1)continue;
+      const m=inv&&e.getScreenCTM?inv.multiply(e.getScreenCTM()):null;              // include the part's own transform (moved / rotated bodies)
+      if(m&&!(m.a===1&&m.b===0&&m.c===0&&m.d===1&&m.e===0&&m.f===0)){const P=[[r.x,r.y],[r.x+r.width,r.y],[r.x,r.y+r.height],[r.x+r.width,r.y+r.height]].map(([x,y])=>[m.a*x+m.c*y+m.e,m.b*x+m.d*y+m.f]);
+        const xs=P.map(q=>q[0]),ys=P.map(q=>q[1]);r={x:Math.min(...xs),y:Math.min(...ys),width:Math.max(...xs)-Math.min(...xs),height:Math.max(...ys)-Math.min(...ys)};}b=b?{x:Math.min(b.x,r.x),y:Math.min(b.y,r.y),w:Math.max(b.x+b.w,r.x+r.width)-Math.min(b.x,r.x),h:Math.max(b.y+b.h,r.y+r.height)-Math.min(b.y,r.y)}:{x:r.x,y:r.y,w:r.width,h:r.height};}catch{}}
     if(!b&&this.simv)b=this.simv.box(id);if(!b&&this.fig)b=this.fig.boxes[id];return b||null;
   }
   // ── pointer ──
@@ -4435,11 +4449,11 @@ class SceneCard{
     this.ptr.style.transition=instant?'none':'transform .6s cubic-bezier(.2,.8,.2,1),opacity .3s';
     this.ptr.style.transform=`translate(${x}px,${cy}px) scale(${fromLeft?k:-k},${k})`;
   }
-  ringGeo(b){const v=this.cur||this.view,sw=Math.max(1.6,v.w/230),pad=Math.max(8,v.w*.02),rx=Math.min(b.w/2+pad,v.w*.15),ry=Math.min(b.h/2+pad,v.h*.2);
+  ringGeo(b){const v=this.cur||this.view,sw=Math.max(1.6,v.w/230),pad=Math.max(6,v.w*.016),wide=b.w>b.h*2.2,rx=Math.min(b.w/2+pad,v.w*(wide?.45:.15)),ry=Math.min(b.h/2+pad,v.h*.2);
     return{sw,d:scPenPath(b.x+b.w/2,b.y+b.h/2,Math.max(12,rx),Math.max(12,ry))};}
   ring(id){
     if(!this.ink)return;this.ink.innerHTML='';this.ringId=null;const b=this.boxOf(id);if(!b)return;
-    const v=this.view,sw=Math.max(1.6,v.w/230),pad=Math.max(8,v.w*.02),rx=Math.min(b.w/2+pad,v.w*.15),ry=Math.min(b.h/2+pad,v.h*.2);
+    const v=this.view,sw=Math.max(1.6,v.w/230),pad=Math.max(6,v.w*.016),wide=b.w>b.h*2.2,rx=Math.min(b.w/2+pad,v.w*(wide?.45:.15)),ry=Math.min(b.h/2+pad,v.h*.2);   // long arrows get a long rounded outline
     const cx=Math.max(v.x+rx+4,Math.min(v.x+v.w-rx-4,b.x+b.w/2)),cy=Math.max(v.y+ry+4,Math.min(v.y+v.h-ry-4,b.y+b.h/2));
     this.ink.innerHTML=`<path class="sc-ink" d="${scPenPath(cx,cy,Math.max(12,rx),Math.max(12,ry))}" pathLength="1" stroke-width="${sw}"/>`;this.ringId=id;
   }
@@ -4459,8 +4473,8 @@ class SceneCard{
   track(){cancelAnimationFrame(this.traf);let out=false;
     const tick=()=>{if(!this.playing){this.traf=0;return;}const sv=this.simv;
       if(this.calc)this.calcTick();
-      if(sv&&sv.running&&!sv.optics){
-        if(this.ptrId&&this.ptr&&this.ptr.style.opacity!=='0')this.placePtr(true);
+      if(sv&&!sv.optics&&(sv.running||this.ringId)){                // keep circle + pointer on the part, moving or just stopped
+        if(this.ptrId&&this.ptr&&this.ptr.style.opacity!=='0'&&sv.running)this.placePtr(true);
         const p=this.ringId&&this.ink&&this.ink.querySelector('.sc-ink');
         if(p){const b=this.boxOf(this.ringId);if(b){const g=this.ringGeo(b);p.setAttribute('d',g.d);p.classList.add('live');
           const v=this.cur;if(v&&this.full&&!this.following&&(b.x<v.x||b.y<v.y||b.x+b.w>v.x+v.w||b.y+b.h>v.y+v.h)){if(!out){out=true;this.setView(this.full,700);}}else out=false;}}}
@@ -4481,6 +4495,16 @@ class SceneCard{
       this.fraf=requestAnimationFrame(tick);};
     this.fraf=requestAnimationFrame(tick);
   }
+  // slow the motion right down, glide in on the part being talked about and circle it — then release
+  cine(id,keepRate){const sv=this.simv;if(!sv)return;
+    if(!this.cineOn){this.cinePrev=sv.target||1;this.cineOn=true;}
+    if(!keepRate)sv.target=Math.min(this.cinePrev,.22);
+    if(SC_VECTORS.has(id)&&!sv.vecs.has(id)){sv.vecs.add(id);sv.render();}
+    this.highlight(id);if(this.ink)this.ink.innerHTML='';this.ringId=null;
+    this.follow(id,.4);this.pointAt(id);
+    clearTimeout(this.ringT);this.ringT=setTimeout(()=>{if(this.ptrId===id&&this.cineOn){this.ring(id);}},650);}
+  cineOff(keepView){const sv=this.simv;this.cineOn=false;clearTimeout(this.ringT);
+    if(sv&&sv.running)sv.target=this.cinePrev||1;if(!keepView)this.zoomOut();}
   zoomOut(){this.follow(null);this.ringId=null;if(this.ink)this.ink.innerHTML='';this.pointAt(null);this.highlight(null);if(this.full)this.setView(this.full,800);}
   // focus a part: the scene is still → zoom in, circle, point. still moving → follow it and point.
   focusPart(id){
@@ -4553,7 +4577,7 @@ class SceneCard{
       this.atEv=null;
       this.zoomOut();
       const anchor={pendulum:'bob',spring:'mass',projectile:'ball',incline:'block',circular:'obj'}[this.model];
-      sv.play(a.rate&&a.rate<1?a.rate:.38);setTimeout(()=>{if(this.run===run&&sv.running)this.follow(anchor,.7);},500);
+      sv.play(a.rate&&a.rate<1?a.rate:.38);setTimeout(()=>{if(this.run===run&&sv.running&&anchor&&!this.cineOn)this.follow(anchor,.7);},500);   // never cancel a close-up in progress
       info.reached=new Promise(res=>{let done=false;const fin=()=>{if(done)return;done=true;sv.pause();this.atEv=info.ev;this.follow(null);res();};
         sv.until(info.ev,fin);setTimeout(()=>{if(!done&&this.run===run){sv.snap(info.ev);fin();}},7000);});
       return;
@@ -4565,7 +4589,7 @@ class SceneCard{
     else if(a.do==='play'||a.do==='slow'||(info.resume&&!sv.running)){this.atEv=null;sv.setVectors(a.vectors||this.sc.sim.vectors||['v']);sv.play(a.do==='slow'?(a.rate||.3):(a.rate||1));this.zoomOut();}
   }
   async play(from){
-    this.stop(true);this.playing=true;this.el.classList.add('playing');this.track();if(from===0)this.clearEq();
+    this.stop(true);this.playing=true;this.el.classList.add('playing');this.el.classList.remove('fresh');this.track();if(from===0)this.clearEq();
     const my=this.run=(this.run||0)+1;
     const btn=this.el.querySelector('[data-play]');btn.querySelector('span').textContent=tt('sc_stop');btn.querySelector('svg').innerHTML='<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
     if(this.ready){await this.ready;if(my!==this.run)return;}
@@ -4622,6 +4646,8 @@ class SceneCard{
           m.target=id;}
         if(model==='system'&&this.simv){const w=scPlain(seg.t);
           if(/\bcomponents?\b/i.test(w)&&!this.simv.s.comp){this.simv.s.comp=true;this.simv.render();}
+          if(!m.target&&/\b(retard\w*|resist\w*|drag|resistive|opposing force|damping)\b/i.test(w)){
+            const df=this.simv.s.S.forces.find(f=>f.drag||f.drag2);if(df&&this.svg.querySelector(`[data-id="${CSS.escape(df.id)}"]`))m.target=df.id;}
           if(!m.target){const kind=scCue('system',w),body=sysBodyIn(this,w);
             m.target=kind?(body&&this.svg.querySelector(`[data-id="${kind}_${body}"]`)?`${kind}_${body}`:(this.svg.querySelector(`[data-id^="${kind}_"],[data-id="${kind}"]`)?.dataset.id||null)):body;
             if(kind&&!this.simv.vecs.has(kind)&&!m.target){this.simv.vecs.add(kind);this.simv.render();m.target=this.svg.querySelector(`[data-id^="${kind}_"]`)?.dataset.id||null;}}}
@@ -4630,9 +4656,16 @@ class SceneCard{
 
           if(this.ga){const st=this.sc.steps[m.k];this.ga.run(st,Math.min(9000,Math.max(1600,scPlain(st.say).length*62)),m.k===0);}}
         const inf=infos[m.k];
-        if(inf.ev&&inf.gateAt!=null&&i<inf.gateAt){if(m.target&&!['bob','mass','ball','block'].includes(m.target))this.pointAt(m.target);return;}   // still approaching
+        if(inf.ev&&inf.gateAt!=null&&i<inf.gateAt){                    // still approaching the moment: glide with what is named, circle it
+          if(m.target&&!/^(plot|L\d+$)/.test(m.target)&&this.simv&&this.simv.running){this.cine(m.target,true);this.lastTarget=m.target;}else if(m.target)this.pointAt(m.target);return;}
+        const onStage=m.target&&!/^(plot|L\d+$)/.test(m.target);                    // graphs under the stage and board lines have their own highlight
+        if(onStage&&this.simv&&this.simv.running&&!this.simv.optics&&!inf.ev){this.cine(m.target);this.lastTarget=m.target;return;}
+        if(this.cineOn)this.cineOff(!!m.target);
+        if(!m.target&&this.lastTarget&&!(this.ga&&this.ga.zooming)){this.lastTarget=null;this.zoomOut();}   // that moment is explained: let go
+        if(m.target)this.lastTarget=m.target;
         if(m.target&&!(m.first&&this.ga&&this.ga.zooming))this.focusPart(m.target);
         else if(m.first&&!this.simv&&!(this.ga&&this.ga.zooming))this.zoomOut();}});
+    if(this.cineOn)this.cineOff();
     if(my!==this.run)return;
     this.finish();
   }
@@ -6248,16 +6281,38 @@ const SAY_UNITS=[[/m\s*\/\s*s\s*(?:\^?2|²)|m\s*s(?:\^?-2|⁻²)/,'metres per se
   [/kg/,'kilograms'],[/cm/,'centimetres'],[/mm/,'millimetres'],[/km/,'kilometres'],[/N/,'newtons'],[/J/,'joules'],[/W/,'watts'],[/Pa/,'pascals'],[/m/,'metres'],[/s/,'seconds'],[/rad/,'radians']];
 function saySym(t){
   t=String(t||'');
+  const mathy=/[=()^√∫×÷]/.test(t);                                               // a sentence with working in it
+  t=t.replace(/\b(\d)mg(?![a-z])/g,'$1 \u0001').replace(/(\d)\s*mg\b/g,'$1 milligrams');        // 2mg = 2 × m × g; 5 mg = milligrams
   for(const[re,w]of SAY_UNITS)t=t.replace(new RegExp(`(\\d)\\s*(?:${re.source})(?![A-Za-z²⁻^/])`,'g'),`$1 ${w}`);
   t=t.replace(/(\d*)\s*e\s*\^\s*\{\s*([-−]?)\s*([^}]+)\}|(\d*)\s*e\s*\^\s*([-−]?)\s*(\w+)/g,(m,c1,s1,x1,c2,s2,x2)=>`${(c1||c2)?(c1||c2)+' ':''}e to the power ${(s1||s2)?'minus ':''}${(x1||x2).replace(/(\d)([a-z])/gi,'$1 $2')}`)
-   .replace(/\bd([a-zθ])\s*\/\s*d([a-z])\b/gi,'d $1 by d $2')                                   // dv/dt → d v by d t
-    .replace(/\b([a-zA-Z])(?:_?0|₀)(?![\d.])/g,'$1 naught').replace(/\b([a-zA-Z])_?\{?(f|i)\}?\b(?=\s*[=,.)]|\s)/g,(m,a,b)=>`${a} ${b==='f'?'final':'initial'}`)
-    .replace(/(^|[=\s(,:])[-−–]\s*(\d)/g,'$1minus $2')                                              // F = −8v → F equals minus 8 v
-    .replace(/(\d)\s*([a-zA-Zθωμ])(?![a-zA-Z])/g,'$1 $2')                                           // 8v → 8 v
-    .replace(/(^|[\s(])[-−–]\s?(?=[a-zA-Z(])/g,'$1minus ').replace(/\b(?!m\/s)([a-z]{1,2})\s*\/\s*([a-z])\b/gi,'$1 over $2')
-    .replace(/\s=\s/g,' equals ').replace(/μ/g,'mu').replace(/≈/g,' approximately ');
-  return t.replace(/\b(\d+(?:\.\d+)?\s*)?mg(h|L|l|r|sin|cos|tan)?(?![A-Za-z])/g,(m,num,suf)=>num&&!suf&&!/^\d$/.test(num)?m:`${num?num.trim()+' ':''}m g${suf?' '+suf:''}`)
-    .replace(/\bmv(²|\^2)/g,'m v squared').replace(/\bmω²r\b/g,'m omega squared r').replace(/\bmv\b/g,'m v');
+   .replace(/\bd([a-zθ])\s*\/\s*d([a-z])\b/gi,'d $1 by d $2')                                       // dv/dt → d v by d t
+   .replace(/\b([a-zA-Z])(?:_?0|₀)(?![\d.])/g,'$1 naught').replace(/\b([a-zA-Z])_\{?(f|i)\}?(?![a-z])/g,(m,a,b)=>`${a} ${b==='f'?'final':'initial'}`)
+   .replace(/\b([a-zA-Z])_\{?(\w{1,3})\}?/g,'$1 $2').replace(/([a-zA-Z])([₁₂₃₄])/g,(m,a,b)=>`${a} ${'₁₂₃₄'.indexOf(b)+1}`)
+   .replace(/√\s*\(([^)]+)\)/g,'the square root of $1,').replace(/√\s*(\S+)/g,'the square root of $1')
+   .replace(/\^\s*2\b|²/g,' squared').replace(/\^\s*3\b|³/g,' cubed').replace(/\^\s*\{?\s*([-−]?\w+)\}?/g,(m,x)=>` to the power ${x.replace(/^[-−]/,'minus ')}`)
+   .replace(/\b1\s*\/\s*2\b|½/g,'one half').replace(/\b1\s*\/\s*3\b|⅓/g,'one third').replace(/\b1\s*\/\s*4\b|¼/g,'one quarter')
+   .replace(/\|\s*([a-zA-Z])\s*\|/g,'the magnitude of $1').replace(/\b([fgh])\s*\(\s*([a-z])\s*\)/g,'$1 of $2').replace(/∞/g,'infinity')
+   .replace(/(\d)([a-z]{2,3})\b(?![a-z])/g,(m,d,l)=>/^(am|pm|th|st|nd|rd|kg|cm|mm|km|ms|mol)$/.test(l)?m:d+' '+l.split('').join(' '))
+   .replace(/∫/g,'the integral of ').replace(/Σ|∑/g,'the sum of ').replace(/∴/g,'therefore ').replace(/∝/g,' is proportional to ');
+  // division: numbers "divided by", letters "over"
+  t=t.replace(/\)\s*[/÷]\s*/g,'), all divided by ').replace(/(squared|cubed)\s*\/\s*/g,'$1 over ').replace(/(\d)\s*\(/g,'$1 times (')
+   .replace(/(\d(?:\.\d+)?|\))\s*[/÷]\s*(\d|\()/g,'$1 divided by $2').replace(/(\))\s*[/÷]\s*([a-zA-Z])/g,'$1 divided by $2')
+   .replace(/\b(?!m\/s)([a-zA-Z]{1,2})\s*\/\s*([a-zA-Z]{1,2})\b(?![a-z])/g,'$1 over $2').replace(/(\d)\s*\/\s*([a-zA-Z])\b/g,'$1 over $2');
+  // minus: in working, and before a number/letter at the start of a term
+  t=t.replace(/(^|[=\s(,:])[-−–]\s*(?=[\d(a-zA-Zθωμ√])/g,'$1minus ')
+   .replace(/(\d|\)|\b[a-zA-Z]\b|squared|cubed)\s*[-−–]\s*(?=[\d(√]|\b[a-zA-Z]\b)/g,(m,a)=>`${a} ${mathy||/[a-zA-Z)]/.test(a)?'minus':'to'} `);
+  t=t.replace(/\s*[×✕*·]\s*/g,' times ').replace(/\s*\+\s*/g,' plus ').replace(/±/g,' plus or minus ')
+   .replace(/\s*(?:⇒|=>|→|⟹)\s*/g,', which gives ').replace(/\s*≈\s*/g,' is approximately ').replace(/\s*≠\s*/g,' is not equal to ')
+   .replace(/\s*≤\s*/g,' is less than or equal to ').replace(/\s*≥\s*/g,' is greater than or equal to ')
+   .replace(/\s+<\s+/g,' is less than ').replace(/\s+>\s+/g,' is greater than ').replace(/\s*=\s*/g,' equals ')
+   .replace(/(\d)\s*%/g,'$1 percent').replace(/(\d)\s*°\s*C\b/g,'$1 degrees Celsius').replace(/(\d)\s*°/g,'$1 degrees')
+   .replace(/\bln\s*\(?/g,'the natural log of ').replace(/[()[\]{}]/g,' ');
+  const G={θ:'theta',ω:'omega',α:'alpha',β:'beta',γ:'gamma',Δ:'delta',δ:'delta',λ:'lambda',μ:'mu',π:'pi',ρ:'rho',σ:'sigma',τ:'tau',φ:'phi',ϕ:'phi',ε:'epsilon',η:'eta',Ω:'ohms',ν:'nu'};
+  t=t.replace(/[θωαβγΔδλμπρστφϕεηΩν]/g,c=>' '+G[c]+' ');
+  t=t.replace(/(\d)\s*([a-zA-Z])(?![a-zA-Z])/g,'$1 $2');                                              // 8v → 8 v
+  t=t.replace(/(^|[^\d\s]\s*|[a-z]\s)\bmg(h|L|l|r)?\b/g,(m,p,s)=>`${p}m g${s?' '+s:''}`).replace(/\bmv\b/g,'m v');
+  t=t.replace(/\u0001/g,'m g');
+  return t.replace(/\s+([,.;:!?])/g,'$1').replace(/,\s*,/g,',').replace(/\s{2,}/g,' ').trim();
 }
 const SpeechPlan=(()=>{
   const MOODS=[
