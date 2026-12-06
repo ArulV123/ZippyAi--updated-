@@ -1211,8 +1211,13 @@ body.studio-open{overflow:hidden}
 .sc-tex .katex-display>.katex{text-align:left}
 .sc-pen{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}
 .sc-pen path{stroke-width:2}
-.sc-ans{margin:2px 16px 12px;padding:10px 12px;border-radius:10px;border:1px solid var(--bdr2);background:var(--surf2);font-size:.92rem;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
-.sc-ans>span{font-size:.68rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--dim)}
+.sc-ans{margin:12px 16px;padding:12px 14px 12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,#16a34a 35%,transparent);border-left:4px solid #16a34a;
+  background:color-mix(in srgb,#16a34a 9%,var(--surf));font-size:1.08rem;font-weight:700;color:var(--txt);display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  box-shadow:0 1px 0 color-mix(in srgb,#16a34a 12%,transparent)}
+.sc-ans>span{display:inline-flex;align-items:center;gap:6px;color:#15803d!important}
+.sc-ans>span svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sc-ex-b p.sc-final{background:color-mix(in srgb,#16a34a 9%,transparent);border-left-color:#16a34a!important;border-radius:0 8px 8px 0;padding:6px 10px;font-weight:650}
+.sc-ans>span{font-size:.68rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase}
 .sc-steps{list-style:none;margin:0;padding:4px 10px 10px;display:grid;gap:2px;border-top:1px solid var(--bdr)}
 .sc-steps li{display:flex;gap:10px;align-items:flex-start;padding:8px 8px;border-radius:9px;font-size:.88rem;line-height:1.55;color:var(--txt2);cursor:pointer;transition:background .25s,color .25s}
 .sc-steps li:hover{background:var(--surf2)}
@@ -1221,7 +1226,8 @@ body.studio-open{overflow:hidden}
 .sc-sn{flex-shrink:0;width:22px;height:22px;border-radius:50%;border:1px solid var(--bdr2);display:flex;align-items:center;justify-content:center;font-size:.7rem;font-weight:700;color:var(--dim);margin-top:1px;transition:all .25s}
 .sc-steps li.on .sc-sn{background:var(--acc);border-color:var(--acc);color:#fff}
 .sc-steps li.done .sc-sn{border-color:#16a34a;color:#16a34a}
-.sc-bar{position:sticky;bottom:0;display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--bdr);background:var(--surf)}
+.sc-bar{display:flex;align-items:center;gap:12px;padding:10px 14px;border-top:1px solid var(--bdr);border-bottom:1px solid var(--bdr);background:var(--surf)}
+.sc-bar+.sc-board{margin-top:0}
 .sc-play{display:inline-flex;align-items:center;gap:7px;border:none;background:var(--acc);color:#fff;border-radius:999px;padding:8px 16px 8px 12px;font-size:.82rem;font-weight:650;cursor:pointer;white-space:nowrap}
 .sc-play svg{width:15px;height:15px;fill:currentColor}
 .sc-play:hover{filter:brightness(1.06)}
@@ -1308,14 +1314,15 @@ body.studio-open{overflow:hidden}
 
 /* ═══ SIMULATIONS ═══ */
 .sc .sc-steps{display:none!important}                                   /* the talking script stays hidden: voice + subtitles carry it */
-.sc.has-stage.fresh .sc-board,.sc.has-stage.fresh .sc-ex,.sc.has-stage.fresh .sc-sol,.sc.has-stage.fresh .sc-side{display:none!important}
-.sc.has-stage.playing .sc-board,.sc.has-stage.playing .sc-ex,.sc.has-stage.playing .sc-sol{display:none!important}
+.sc.has-stage.fresh .sc-board{display:none!important}
+@container (max-width:619px){.sc.has-stage.fresh .sc-side{display:none!important}}
+.sc.has-stage.playing .sc-board{display:none!important}
 .sc.has-stage:not(.fresh):not(.playing) .sc-board,.sc.has-stage:not(.fresh):not(.playing) .sc-ex{animation:scReveal .6s ease-out}
 @keyframes scReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
 @container stage (max-width:520px){      /* a small picture: labels inside it stay readable */
-  .sc-fig .sv-small,.sc-fig .sv-blab,.sc-fig .sv-mark text,.sc-fig .sv-vlab,.sc-fig .sv-lab,.sc-fig text.sv-v{font-size:21px}
-  .sc-fig .sv-flash text{font-size:20px}.sc-fig .sv-flash rect{display:none}
+  .sc-fig:not(.sv-u) .sv-small,.sc-fig:not(.sv-u) .sv-blab,.sc-fig:not(.sv-u) .sv-mark text,.sc-fig:not(.sv-u) .sv-vlab,.sc-fig:not(.sv-u) .sv-lab,.sc-fig:not(.sv-u) text.sv-v{font-size:21px}
+  .sc-fig:not(.sv-u) .sv-flash text{font-size:20px}.sc-fig:not(.sv-u) .sv-flash rect{display:none}
 }
 @container (max-width:619px){            /* phones: the readout sits above and the subtitle below the picture — nothing covers it */
   .sc-stage .sim-read{position:static;margin:0 2px 4px;white-space:normal}
@@ -1361,7 +1368,7 @@ body.studio-open{overflow:hidden}
 @keyframes scWipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 .sv-mark line{stroke:#7c3aed;stroke-width:1.6;stroke-dasharray:5 4}.sv-mark circle{fill:#7c3aed}.sv-mark text{fill:#6d28d9;font-size:11.5px;font-weight:750;paint-order:stroke;stroke:var(--surf2);stroke-width:3px}
 .sv-mark.on line{stroke-width:2.4;stroke-dasharray:none}
-.sv-rough{stroke:#b45309;stroke-width:7;stroke-dasharray:2 3;opacity:.55}.sv-floor.rough{stroke:#92400e}
+.sv-rough{stroke:#a8a29e;stroke-width:6;stroke-dasharray:2 3;opacity:.45}.sv-floor.rough{stroke:#92400e}
 .sv-roughlab{fill:#b45309;font-weight:700}.sv-flash rect{fill:#fff7ed;stroke:#f59e0b}.sv-flash text{fill:#b45309;font-size:12.5px;font-weight:750}
 @keyframes svFlash{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
 .fl-foot{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.fl-foot span{display:inline-flex;align-items:center;gap:6px}.fl-you{width:10px;height:10px;border-radius:50%;background:#9333ea;display:inline-block}
@@ -1373,7 +1380,8 @@ body.studio-open{overflow:hidden}
 .scc-row b{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:750;min-width:3.2em}.scc-eq{color:var(--txt2)}.scc-u{font-size:.78rem;color:var(--txt2)}
 .sc-ex{border-top:1px solid var(--bdr);padding:12px 16px 4px}
 .sc-ex-h{font-size:.72rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2);margin-bottom:4px}
-.sc-ex-b{font-size:.9rem;line-height:1.65;color:var(--txt);overflow-x:auto}.sc-ex-b p{margin:.35em 0}
+.sc-ex-b{font-size:.92rem;line-height:1.7;color:var(--txt);overflow-x:auto}.sc-ex-b p{margin:.5em 0}.sc-ex-b strong{color:var(--txt)}
+.sc-ex-b p:has(> strong:first-child){padding-left:10px;border-left:3px solid color-mix(in srgb,var(--acc) 35%,transparent)}
 .sc-ink.live{stroke-dashoffset:0!important;animation:none!important}
 .flc{border:1px solid var(--bdr);border-radius:16px;background:var(--surf);overflow:hidden;width:100%}
 .flc .mm-head{border-bottom:1px solid var(--bdr)}
@@ -1522,10 +1530,23 @@ body.studio-open{overflow:hidden}
 .f-g line{stroke:#dc2626}.f-g path{fill:#dc2626;stroke:#dc2626}.f-g .sv-lab{fill:#dc2626}
 .f-t line{stroke:#059669}.f-t path{fill:#059669;stroke:#059669}.f-t .sv-lab{fill:#059669}
 .f-a line{stroke:#7c3aed}.f-a path{fill:#7c3aed;stroke:#7c3aed}.f-a .sv-lab{fill:#7c3aed}
-.f-f line{stroke:#d97706}.f-f path{fill:#d97706;stroke:#d97706}.f-f .sv-lab{fill:#d97706}
+.f-f line{stroke:#ea580c}.f-f path{fill:#ea580c;stroke:#ea580c}.f-f .sv-lab{fill:#c2410c}
+.sv line.sv-halo{stroke:var(--bg)!important;stroke-width:6.5!important;stroke-dasharray:none!important;opacity:.9}.f-f line:not(.sv-halo){stroke-width:3.2}
 .sv-lab{font-size:12.5px;font-weight:700;font-style:italic;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
 .sv-zero{fill:none;stroke:#2563eb;stroke-width:2;stroke-dasharray:3 2}
 .sv.is-focus line{stroke-width:4}.sv.is-focus .sv-lab{font-size:14px}
+/* live pictures: every label is a fixed size on screen, whatever the zoom (--u = SVG units per screen pixel) */
+svg.sv-u .sv-lab{font-size:calc(var(--u,1)*13px);stroke-width:calc(var(--u,1)*3.5px)}
+svg.sv-u .sv.is-focus .sv-lab{font-size:calc(var(--u,1)*14.5px)}
+svg.sv-u .sv-blab{font-size:calc(var(--u,1)*11px);stroke-width:calc(var(--u,1)*2.5px)}
+svg.sv-u .sv-small,svg.sv-u .sv-mark text{font-size:calc(var(--u,1)*11.5px)}
+svg.sv-u .sv-mark text{stroke-width:calc(var(--u,1)*3px)}
+svg.sv-u .sv-flash text{font-size:calc(var(--u,1)*12.5px)}
+svg.sv-u .sv-roughlab{paint-order:stroke;stroke:var(--bg);stroke-width:calc(var(--u,1)*3px)}
+.sv-com{fill:var(--txt);stroke:var(--surf2);stroke-width:1}
+.sv-field line{stroke:#a78bfa;stroke-width:1.6;opacity:.55}.sv-field path{fill:#a78bfa;opacity:.55}.sv-fieldlab{fill:#7c3aed;font-weight:700}
+.sv-vert{stroke-dasharray:3 4;opacity:.7}.sv-anglearc{fill:none;stroke:var(--txt2);stroke-width:1.3}
+.sv-vzero{fill:#2563eb}
 .sv-axis{stroke:var(--txt2);stroke-width:1.2;stroke-dasharray:8 4}
 .sv-lens{fill:color-mix(in srgb,#0ea5e9 14%,transparent);stroke:#0284c7;stroke-width:1.8}
 .sv-mirror{fill:none;stroke:var(--txt);stroke-width:3}
@@ -4282,7 +4303,8 @@ const scTex=t=>{t=String(t).trim();
 // ── the director: what to slow down for, and what to point at, from the words being spoken ──
 const SC_CUES={
   pendulum:{ev:[[/\b(at|reaches?|reaching|near|to|on) (the )?(very )?(top|highest point|highest position|extreme( position)?|turning point|end of (its|the) swing)\b|\b(momentar\w*|comes? to (a )?(rest|stop)|instantaneously at rest|velocity (is|becomes) (exactly |also )?zero|speed (is|becomes) (exactly |also )?zero|zero (velocity|speed)|stops? for a moment|no (velocity|speed))\b/i,'extreme'],[/\b(at|reaches?|reaching|passes?( through)?|through|crosses) (the )?(bottom|lowest point|mean position|middle|equilibrium( position)?)\b|\b(fastest|maximum (speed|velocity))\b/i,'mean']],
-    tg:[[/\b(mg ?sin|sin ?θ|sin ?theta|component|restoring|pulls? (it )?back|back towards)\b/i,'mgsin'],[/\b(mg ?cos|cos ?θ)\b/i,'mgcos'],[/\b(tension)\b/i,'T'],
+    tg:[[/\b(electric (force|field)|q ?E|pseudo[- ]?force|field)\b/i,'qE'],[/\b(effective (gravity|g|weight)|g ?eff\w*|net (constant )?force|resultant of)\b/i,'geff'],[/\b(equilibrium (position|line)?|tilt\w*|angle)\b/i,'mean'],
+      [/\b(mg ?sin|sin ?θ|sin ?theta|component|restoring|pulls? (it )?back|back towards)\b/i,'mgsin'],[/\b(mg ?cos|cos ?θ)\b/i,'mgcos'],[/\b(tension)\b/i,'T'],
       [/\b(gravity|weight|mg)\b/i,'mg'],[/\b(acceleration)\b/i,'a'],[/\b(velocity|speed)\b/i,'v'],[/\b(bob)\b/i,'bob'],[/\b(string)\b/i,'string'],[/\b(path|arc)\b/i,'path'],[/\b(mean position)\b/i,'mean']],
     move:/\b(swings?|moves?|again|continues?|returns?|back and forth|oscillat\w*|keeps? going)\b/i},
   spring:{ev:[[/\b(at|reaches?|to) (the )?(extreme( position)?|maximum (stretch|compression|displacement)|turning point)\b|\b(momentar\w*|comes? to (a )?(rest|stop)|velocity (is|becomes) (exactly |also )?zero|zero velocity|stops? for a moment)\b/i,'extreme'],[/\b(at|reaches?|reaching|passes?( through)?|through|crosses) (the )?(bottom|lowest point|mean position|middle|equilibrium( position)?)\b|\b(fastest|maximum (speed|velocity))\b/i,'mean']],
@@ -4360,19 +4382,20 @@ class SceneCard{
           <g class="sc-ptr" data-ptr style="opacity:0"><g class="ptr-in"><path class="p-shaft" d="M-78,-34 C-52,-34 -26,-15 -9,-3.4"/><path class="p-head" d="M0,0 L-13.3,1.4 L-9.1,-9.8 Z"/></g></g></svg>
           ${fig.sim?'<div class="sim-read" data-read></div>':''}<div class="sc-cap" data-cap></div></div>
           <aside class="sc-side" data-side><div class="sc-side-h">Working</div>${fig.sim?'<div class="sc-calc" data-calc hidden></div>':''}<div class="sc-eq" data-eq hidden></div>
-            <div class="sc-side-empty">Values and working appear here as they are explained.</div></aside></div></div>${fig.sim&&(sc.sim.plots||[]).length?'<div class="sc-plots" data-plots></div>':''}`:''}
-      <div class="sc-board">${sc.board.map((l,i)=>`<div class="sc-row" data-id="L${i+1}"><span class="sc-ln">${i+1}</span><div class="sc-tex">${scTex(l)}</div></div>`).join('')}</div>
-      ${sc.answer?`<div class="sc-ans"><span>${esc(tt('sc_answer'))}</span>${richText(/\\|\^|_/.test(sc.answer)&&!/\$/.test(sc.answer)?'$'+sc.answer+'$':sc.answer)}</div>`:''}
-      <ol class="sc-steps">${sc.steps.map((s,i)=>`<li data-i="${i}" tabindex="0"><span class="sc-sn">${i+1}</span><span>${richText(s.say)}</span></li>`).join('')}</ol>
-      ${sc.explain?`<div class="sc-ex"><div class="sc-ex-h">Explanation</div><div class="sc-ex-b" data-ex></div></div>`:''}
-      ${sc.solution?`<details class="sc-sol"><summary>${esc(tt('sc_full_sol'))}</summary><div class="sc-sol-b"></div></details>`:''}
+            <div class="sc-side-empty">Press play — the values and working appear here as they are explained.</div></aside></div></div>${fig.sim&&(sc.sim.plots||[]).length?'<div class="sc-plots" data-plots></div>':''}`:''}
       <div class="sc-bar"><button class="sc-play" data-play><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>${esc(tt('sc_play'))}</span></button>
-        <div class="sc-prog"><span data-prog></span></div><span class="sc-count" data-count>0 / ${sc.steps.length}</span></div>`;
+        <div class="sc-prog"><span data-prog></span></div><span class="sc-count" data-count>0 / ${sc.steps.length}</span></div>
+      <div class="sc-board">${sc.board.map((l,i)=>`<div class="sc-row" data-id="L${i+1}"><span class="sc-ln">${i+1}</span><div class="sc-tex">${scTex(l)}</div></div>`).join('')}</div>
+      ${sc.answer?`<div class="sc-ans"><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>${esc(tt('sc_answer'))}</span>${richText(/\\|\^|_/.test(sc.answer)&&!/\$/.test(sc.answer)?'$'+sc.answer+'$':sc.answer)}</div>`:''}
+      <ol class="sc-steps">${sc.steps.map((s,i)=>`<li data-i="${i}" tabindex="0"><span class="sc-sn">${i+1}</span><span>${richText(s.say)}</span></li>`).join('')}</ol>
+      ${sc.explain?`<div class="sc-ex"><div class="sc-ex-h">Step-by-step solution</div><div class="sc-ex-b" data-ex></div></div>`:''}
+      ${sc.solution?`<details class="sc-sol"><summary>${esc(tt('sc_full_sol'))}</summary><div class="sc-sol-b"></div></details>`:''}
+      `;
     this.svg=el.querySelector('.sc-fig');this.ink=el.querySelector('[data-ink]');this.ptr=el.querySelector('[data-ptr]');this.cap=el.querySelector('[data-cap]');
     this.full=fig?{x:0,y:0,w:fig.W,h:fig.H}:null;this.view=this.full&&{...this.full};
     this.model=sc.sim?sc.sim.model:sc.graph?'graph':sc.geometry?'geometry':'board';
     if(fig&&fig.ctx)this.ga=new GraphAnim(this,fig.ctx);
-    const exb=el.querySelector('[data-ex]');if(exb){const put=()=>{exb.innerHTML=rdMd(sc.explain);};put();if(typeof katex==='undefined'){let n=0;const w=setInterval(()=>{if(typeof katex!=='undefined'||++n>40){clearInterval(w);put();}},250);}}
+    const exb=el.querySelector('[data-ex]');if(exb){const put=()=>{exb.innerHTML=rdMd(sc.explain);exb.querySelectorAll('p').forEach(p=>{const b=p.querySelector('strong:first-child');if(b&&/^(final )?answer|^result|^therefore/i.test(b.textContent.trim()))p.classList.add('sc-final');});};put();if(typeof katex==='undefined'){let n=0;const w=setInterval(()=>{if(typeof katex!=='undefined'||++n>40){clearInterval(w);put();}},250);}}
     const sol=el.querySelector('.sc-sol');if(sol)sol.addEventListener('toggle',()=>{if(sol.open)sol.querySelector('.sc-sol-b').innerHTML=rdMd(sc.solution);});
     if(sc.sim){const rd=el.querySelector('[data-read]'),make=()=>{this.simv=new SimView(this.svg,sc.sim,t=>{rd.textContent=t;});
         const ph=el.querySelector('[data-plots]');if(ph&&!this.simv.optics){this.simv.plots=new SimPlots(ph,sc.sim.plots);this.simv.render();}
@@ -4390,8 +4413,9 @@ class SceneCard{
     const up=()=>{st=null;};svg.addEventListener('pointerup',up);svg.addEventListener('pointercancel',up);
   }
   // ── camera ──
-  setView(v,ms=650){
-    if(!this.svg)return;const from={...this.view},t0=performance.now();this.view=v;cancelAnimationFrame(this.raf);
+  setView(v,ms=1100){                                             // slow, eased camera moves
+    if(!this.svg)return;const from={...(this.cur||this.view)},t0=performance.now();this.view=v;cancelAnimationFrame(this.raf);   // start from where the camera really is
+    const dz=Math.abs(Math.log((from.w||1)/(v.w||1)));ms=Math.max(ms,700+dz*900);
     const step=t=>{const k=Math.min(1,(t-t0)/ms),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;
       const cur={};['x','y','w','h'].forEach(z=>cur[z]=from[z]+(v[z]-from[z])*e);this.applyView(cur);if(k<1)this.raf=requestAnimationFrame(step);};
     this.raf=requestAnimationFrame(step);
@@ -4412,15 +4436,16 @@ class SceneCard{
     const t=setInterval(()=>{if(n<99)take();if(++n<18)return;clearInterval(t);if(!b)return;
       const narrow=(this.svg.getBoundingClientRect().width||640)<540,ar=W/H,pad=.16;   // the picture's own width decides
       let w=b.w*(1+2*pad),h=b.h*(1+2*pad)+40;if(w/h>ar)h=w/ar;else w=h*ar;
-      const minW=W*(narrow?.42:.6);if(w<minW){h*=minW/w;w=minW;}if(w>W){w=W;h=H;}
+      const minW=W*(narrow?.62:.72);if(w<minW){h*=minW/w;w=minW;}if(w>W){w=W;h=H;}   // never uncomfortably close
       const cx=b.x+b.w/2,cy=b.y+b.h/2;
       const F={x:Math.max(0,Math.min(W-w,cx-w/2)),y:Math.max(0,Math.min(H-h,cy-h/2)),w,h};
-      this.full=F;if(!this.playing||!this.following)this.setView(F,700);},140);
+      if(!this.full0)this.full0=this.full;this.full=F;if(!this.playing||!this.following)this.setView(F,1200);},140);
   }
-  applyView(v){this.cur=v;this.svg.setAttribute('viewBox',`${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.w.toFixed(2)} ${v.h.toFixed(2)}`);this.placePtr(true);}
-  frame(b,zoom=.42){         // a view around box b, same shape as the stage
-    const F=this.full,ar=F.w/F.h;let w=Math.max(F.w*zoom,b.w*1.7),h=Math.max(F.h*zoom,b.h*1.7);if(w/h>ar)h=w/ar;else w=h*ar;w=Math.min(w,F.w);h=Math.min(h,F.h);
-    const cx=b.x+b.w/2,cy=b.y+b.h/2;return{x:Math.max(0,Math.min(F.w-w,cx-w/2)),y:Math.max(0,Math.min(F.h-h,cy-h/2)),w,h};
+  applyView(v){this.cur=v;this.svg.setAttribute('viewBox',`${v.x.toFixed(2)} ${v.y.toFixed(2)} ${v.w.toFixed(2)} ${v.h.toFixed(2)}`);if(this.svg.classList.contains('sv-u')){simU(this.svg);const sv=this.simv;if(sv&&!sv.running&&sv.s){const now=performance.now();if(!(this._rr>now-60)){this._rr=now;try{sv.render();}catch{}}}}this.placePtr(true);}
+  frame(b,zoom=.42){         // a view around box b, same shape as the stage, inside the current full view, never closer than ×2
+    const F=this.full,F0=this.full0||F,ar=F.w/F.h,fx=F.x||0,fy=F.y||0;
+    const nar=(this.svg.getBoundingClientRect().width||640)<420;let w=Math.max(F.w*zoom,b.w*1.7,F0.w/(nar?1.65:2.05)),h=Math.max(F.h*zoom,b.h*(nar?2.2:1.7));if(w/h>ar)h=w/ar;else w=h*ar;w=Math.min(w,F.w);h=Math.min(h,F.h);
+    const cx=b.x+b.w/2,cy=b.y+b.h/2;return{x:Math.max(fx,Math.min(fx+F.w-w,cx-w/2)),y:Math.max(fy,Math.min(fy+F.h-h,cy-h/2)),w,h};
   }
   // where a part really is on screen right now (its drawn shape), falling back to the model's box
   boxOf(id){
@@ -4501,10 +4526,11 @@ class SceneCard{
     if(!keepRate)sv.target=Math.min(this.cinePrev,.22);
     if(SC_VECTORS.has(id)&&!sv.vecs.has(id)){sv.vecs.add(id);sv.render();}
     this.highlight(id);if(this.ink)this.ink.innerHTML='';this.ringId=null;
-    this.follow(id,.4);this.pointAt(id);
+    this.follow(id,.58);this.pointAt(id);
     clearTimeout(this.ringT);this.ringT=setTimeout(()=>{if(this.ptrId===id&&this.cineOn){this.ring(id);}},650);}
   cineOff(keepView){const sv=this.simv;this.cineOn=false;clearTimeout(this.ringT);
-    if(sv&&sv.running)sv.target=this.cinePrev||1;if(!keepView)this.zoomOut();}
+    if(sv&&sv.running)sv.target=this.cinePrev||1;
+    if(!keepView){clearTimeout(this.relT);this.relT=setTimeout(()=>{if(this.playing&&!this.cineOn)this.zoomOut();},1500);}}
   zoomOut(){this.follow(null);this.ringId=null;if(this.ink)this.ink.innerHTML='';this.pointAt(null);this.highlight(null);if(this.full)this.setView(this.full,800);}
   // focus a part: the scene is still → zoom in, circle, point. still moving → follow it and point.
   focusPart(id){
@@ -4661,7 +4687,9 @@ class SceneCard{
         const onStage=m.target&&!/^(plot|L\d+$)/.test(m.target);                    // graphs under the stage and board lines have their own highlight
         if(onStage&&this.simv&&this.simv.running&&!this.simv.optics&&!inf.ev){this.cine(m.target);this.lastTarget=m.target;return;}
         if(this.cineOn)this.cineOff(!!m.target);
-        if(!m.target&&this.lastTarget&&!(this.ga&&this.ga.zooming)){this.lastTarget=null;this.zoomOut();}   // that moment is explained: let go
+        if(m.target)clearTimeout(this.relT);
+        if(!m.target&&this.lastTarget&&!(this.ga&&this.ga.zooming)){clearTimeout(this.relT);   // that moment is explained: ease out, unless something new comes
+          this.relT=setTimeout(()=>{if(this.playing&&!this.cineOn){this.lastTarget=null;this.zoomOut();}},1500);}
         if(m.target)this.lastTarget=m.target;
         if(m.target&&!(m.first&&this.ga&&this.ga.zooming))this.focusPart(m.target);
         else if(m.first&&!this.simv&&!(this.ga&&this.ga.zooming))this.zoomOut();}});
@@ -4964,50 +4992,86 @@ const simArrow=(x1,y1,dx,dy,cls,label,id,opt={})=>{
   const L=Math.hypot(dx,dy);
   if(L<3){                                         // a zero vector: a ring and "= 0"
     return `<g class="sv ${cls}" data-id="${id}"><circle cx="${x1}" cy="${y1}" r="7" class="sv-zero"/>${label?`<text x="${x1+12}" y="${y1-12}" class="sv-lab">${label} = 0</text>`:''}</g>`;}
-  const ux=dx/L,uy=dy/L,hx=x1+dx,hy=y1+dy,h=Math.min(11,L*.45),w=h*.55;
+  const ux=dx/L,uy=dy/L,hx=x1+dx,hy=y1+dy,h=Math.min(11*(opt.hs||1),L*.45),w=h*.55;
   const p1=[hx-ux*h-uy*w,hy-uy*h+ux*w],p2=[hx-ux*h+uy*w,hy-uy*h-ux*w];
   const lx=hx+ux*14+(opt.lo?opt.lo[0]:0),ly=hy+uy*14+4+(opt.lo?opt.lo[1]:0);
-  return `<g class="sv ${cls}${opt.dash?' dash':''}" data-id="${id}"><line x1="${x1}" y1="${y1}" x2="${hx-ux*h*.6}" y2="${hy-uy*h*.6}"/>
-    <path d="M${hx},${hy} L${p1[0]},${p1[1]} L${p2[0]},${p2[1]} Z"/>${label?`<text x="${lx}" y="${ly}" class="sv-lab" text-anchor="middle">${label}</text>`:''}</g>`;
+  return `<g class="sv ${cls}${opt.dash?' dash':''}" data-id="${id}"><line x1="${x1}" y1="${y1}" x2="${hx-ux*h*.6}" y2="${hy-uy*h*.6}" class="sv-halo"/><line x1="${x1}" y1="${y1}" x2="${hx-ux*h*.6}" y2="${hy-uy*h*.6}"/>
+    <path d="M${hx},${hy} L${p1[0]},${p1[1]} L${p2[0]},${p2[1]} Z"/>${label?`<text x="${opt.lab?opt.lab[0]:lx}" y="${opt.lab?opt.lab[1]:ly}" class="sv-lab" text-anchor="middle">${label}</text>`:''}</g>`;
 };
 const simBox=(x,y,w,h)=>({x,y,w,h});
+// Label layout: every label is put at the first candidate spot that overlaps nothing already placed (bodies, arrows, other labels).
+const simLay=(V0={x:0,y:0,w:SIM_W,h:SIM_H})=>{const R=[],X0=V0.x,Y0=V0.y,W=V0.x+V0.w,H=V0.y+V0.h;return{R,V:V0,
+  add(x,y,w,h){R.push({x,y,w,h});},
+  seg(x0,y0,x1,y1,r){const n=Math.max(1,Math.ceil(Math.hypot(x1-x0,y1-y0)/(r*1.5)));for(let i=0;i<=n;i++){const t=i/n;R.push({x:x0+(x1-x0)*t-r,y:y0+(y1-y0)*t-r,w:2*r,h:2*r});}},
+  hit(b){let o=0;for(const r of R){const ix=Math.min(b.x+b.w,r.x+r.w)-Math.max(b.x,r.x),iy=Math.min(b.y+b.h,r.y+r.h)-Math.max(b.y,r.y);if(ix>0&&iy>0)o+=ix*iy;}
+    if(b.x<X0)o+=(X0-b.x)*b.h*4;if(b.x+b.w>W)o+=(b.x+b.w-W)*b.h*4;if(b.y<Y0)o+=(Y0-b.y)*b.w*4;if(b.y+b.h>H)o+=(b.y+b.h-H)*b.w*4;return o;},
+  place(cands,w,h,optional=false){let best=null,bo=Infinity;           // cands: centre points [cx,cy]
+    for(let i=0;i<cands.length;i++){const[cx,cy]=cands[i],b={x:cx-w/2,y:cy-h/2,w,h},o=this.hit(b)+i*.01;if(o<bo){bo=o;best=b;if(o<1)break;}}
+    if(optional&&bo>=1)return null;R.push(best);return{x:best.x+best.w/2,y:best.y+best.h/2,b:best};}};};
+const simTxtW=(t,fs,u=1)=>String(t).replace(/<[^>]+>/g,'').length*fs*.62*u;
 const fmt=(v,d=2)=>(Math.abs(v)<10**-d/2?0:v).toFixed(d);
 const SIM_MODELS={
   // ── simple pendulum: θ'' = −(g/L) sin θ, integrated with RK4 ──
   pendulum:{
-    events:['extreme','mean','start'],vectors:['v','mg','T','a','mgsin','mgcos'],
-    init(p){const L=p.L||1,g=p.g||9.8,th0=(p.theta0||20)*Math.PI/180;return{L,g,th0,m:p.m||1,th:th0,w:0,t:0,R:232,px:320,py:40};},
-    step(s,dt){const f=(th,w)=>[w,-(s.g/s.L)*Math.sin(th)];let k1=f(s.th,s.w),k2=f(s.th+k1[0]*dt/2,s.w+k1[1]*dt/2),k3=f(s.th+k2[0]*dt/2,s.w+k2[1]*dt/2),k4=f(s.th+k3[0]*dt,s.w+k3[1]*dt);
-      const pw=s.w,pth=s.th;s.th+=dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);s.w+=dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);s.t+=dt;
-      if(pw*s.w<0&&Math.abs(s.th)>s.th0*.5){s.th=Math.sign(s.th)*s.th0;s.w=0;return'extreme';}     // the true turning point
-      if(pth*s.th<0){const wm=Math.sqrt(2*s.g/s.L*(1-Math.cos(s.th0)));s.th=0;s.w=Math.sign(s.w)*wm;return'mean';}},
+    // gx / gy: a steady extra acceleration on the bob (electric force qE/m, or the pseudo-force of an accelerating car/lift).
+    // It acts with gravity as one "effective gravity" g_eff, and the bob swings about the tilted line of g_eff.
+    events:['extreme','mean','start'],vectors:['v','mg','T','a','mgsin','mgcos','qE','geff'],
+    init(p){const L=p.L||1,g=p.g||9.8,gx=+p.gx||0,gy=+p.gy||0,gv=g+gy,ge=Math.hypot(gx,gv)||g,te=Math.atan2(gx,gv),amp=(p.theta0||20)*Math.PI/180,
+        R=Math.abs(te)>.05?205:232,px=320-R*Math.sin(te)*.55;
+      return{L,g,gx,gy,ge,te,th0:amp,m:p.m||1,field:p.field||'qE',pi:+p.pi||Math.PI,th:te+amp,w:0,t:0,R,px,py:40};},
+    step(s,dt){const f=(th,w)=>[w,-(s.ge/s.L)*Math.sin(th-s.te)];let k1=f(s.th,s.w),k2=f(s.th+k1[0]*dt/2,s.w+k1[1]*dt/2),k3=f(s.th+k2[0]*dt/2,s.w+k2[1]*dt/2),k4=f(s.th+k3[0]*dt,s.w+k3[1]*dt);
+      const pw=s.w,pth=s.th-s.te;s.th+=dt/6*(k1[0]+2*k2[0]+2*k3[0]+k4[0]);s.w+=dt/6*(k1[1]+2*k2[1]+2*k3[1]+k4[1]);s.t+=dt;const ph=s.th-s.te;
+      if(pw*s.w<0&&Math.abs(ph)>s.th0*.5){s.th=s.te+Math.sign(ph)*s.th0;s.w=0;return'extreme';}     // the true turning point
+      if(pth*ph<0){const wm=Math.sqrt(2*s.ge/s.L*(1-Math.cos(s.th0)));s.th=s.te;s.w=Math.sign(s.w)*wm;return'mean';}},
     bob(s){return[s.px+s.R*Math.sin(s.th),s.py+s.R*Math.cos(s.th)];},
-    statics(s){const a=s.th0,R=s.R,x1=s.px-R*Math.sin(a),y1=s.py+R*Math.cos(a),x2=s.px+R*Math.sin(a);
-      return `<rect x="${s.px-70}" y="${s.py-14}" width="140" height="14" class="sv-wall" data-id="pivot"/>${Array.from({length:9},(_,i)=>`<line x1="${s.px-66+i*16}" y1="${s.py-14}" x2="${s.px-58+i*16}" y2="${s.py-24}" class="sv-hatch"/>`).join('')}
-        <path d="M${x1},${y1} A${R},${R} 0 0 0 ${x2},${y1}" class="sv-path" data-id="path"/>
-        <line x1="${s.px}" y1="${s.py}" x2="${s.px}" y2="${s.py+R+30}" class="sv-guide" data-id="mean"/><text x="${s.px+6}" y="${s.py+R+28}" class="sv-small">mean position</text>
-        <circle cx="${x1}" cy="${y1}" r="15" class="sv-ghost"/><circle cx="${x2}" cy="${y1}" r="15" class="sv-ghost" data-id="extreme"/>
-        <text x="${x2+20}" y="${y1+4}" class="sv-small">extreme</text><text x="${x1-20}" y="${y1+4}" class="sv-small" text-anchor="end">extreme</text>`;},
-    draw(s,V){const[bx,by]=this.bob(s),c=Math.cos(s.th),sn=Math.sin(s.th),vmax=Math.sqrt(2*s.g*s.L*(1-Math.cos(s.th0)))||1,v=s.L*s.w,F=105/(s.m*s.g);
-      const T=s.m*(s.g*c+s.L*s.w*s.w),at=-s.g*sn,ac=s.L*s.w*s.w,A=80/s.g;let o=`<line x1="${s.px}" y1="${s.py}" x2="${bx}" y2="${by}" class="sv-string" data-id="string"/><circle cx="${s.px}" cy="${s.py}" r="4" class="sv-pin"/>`;
-      if(V.has('T'))o+=simArrow(bx,by,-sn*T*F,-c*T*F,'f-t','T','T');
-      if(V.has('mg'))o+=simArrow(bx,by,0,s.m*s.g*F,'f-g','mg','mg');
-      if(V.has('mgsin'))o+=simArrow(bx,by,-s.m*s.g*sn*c*F,s.m*s.g*sn*sn*F,'f-g','mg sin θ','mgsin',{dash:1});
-      if(V.has('mgcos'))o+=simArrow(bx,by,s.m*s.g*c*sn*F,s.m*s.g*c*c*F,'f-g','mg cos θ','mgcos',{dash:1,lo:[18,0]});
-      if(V.has('a'))o+=simArrow(bx,by,(at*c-ac*sn)*A,(-at*sn-ac*c)*A,'f-a','a','a');
-      o+=`<circle cx="${bx}" cy="${by}" r="15" class="sv-bob" data-id="bob"/>`;
-      if(V.has('v'))o+=simArrow(bx,by,v/vmax*110*c,-v/vmax*110*sn,'f-v','v','v');
+    statics(s){const R=s.R,P=a=>[s.px+R*Math.sin(a),s.py+R*Math.cos(a)],[x1,y1]=P(s.te-s.th0),[x2,y2]=P(s.te+s.th0),tilt=Math.abs(s.te)>.02,[ex,ey]=P(s.te);
+      let o='';
+      if(s.gx||s.gy){const up=s.gy<0,hor=Math.abs(s.gx)>=Math.abs(s.gy),sg=Math.sign(hor?s.gx:s.gy)||1,lab=s.field==='qE'?'E':'a';   // the field (or the vehicle's acceleration), faint in the background
+        for(let i=0;i<4;i++){if(hor){const y=s.py+70+i*62;o+=`<g class="sv-field"><line x1="${sg>0?24:616}" y1="${y}" x2="${sg>0?96:544}" y2="${y}"/><path d="M${sg>0?96:544},${y} l${-sg*9},-5 l0,10 Z"/></g>`;}
+          else{const x=60+i*175;o+=`<g class="sv-field"><line x1="${x}" y1="${sg>0?70:300}" x2="${x}" y2="${sg>0?140:230}"/><path d="M${x},${sg>0?140:230} l-5,${-sg*9} l10,0 Z"/></g>`;}}
+        o+=`<text x="${hor?(sg>0?60:580):60}" y="${hor?s.py+58:62}" class="sv-small sv-fieldlab" text-anchor="middle" data-id="field">${lab==='E'?'E (field)':'a (vehicle)'}</text>`;}
+      o+=`<rect x="${s.px-70}" y="${s.py-14}" width="140" height="14" class="sv-wall" data-id="pivot"/>${Array.from({length:9},(_,i)=>`<line x1="${s.px-66+i*16}" y1="${s.py-14}" x2="${s.px-58+i*16}" y2="${s.py-24}" class="sv-hatch"/>`).join('')}
+        <path d="M${x1},${y1} A${R},${R} 0 0 0 ${x2},${y2}" class="sv-path" data-id="path"/>
+        <line x1="${s.px}" y1="${s.py}" x2="${s.px+(R+30)*Math.sin(s.te)}" y2="${s.py+(R+30)*Math.cos(s.te)}" class="sv-guide" data-id="mean"/>
+        <circle cx="${x1}" cy="${y1}" r="15" class="sv-ghost"/><circle cx="${x2}" cy="${y2}" r="15" class="sv-ghost" data-id="extreme"/>`;
+      if(tilt){const r=58,a0=Math.PI/2,a1=Math.PI/2-s.te;        // vertical reference and the equilibrium angle
+        o+=`<line x1="${s.px}" y1="${s.py}" x2="${s.px}" y2="${s.py+R+20}" class="sv-guide sv-vert"/>
+          <path d="M${s.px},${s.py+r} A${r},${r} 0 0 ${s.te>0?0:1} ${s.px+r*Math.sin(s.te)},${s.py+r*Math.cos(s.te)}" class="sv-anglearc"/>
+          <text x="${s.px+(r+16)*Math.sin(s.te/2)}" y="${s.py+(r+16)*Math.cos(s.te/2)+4}" class="sv-small" text-anchor="middle" data-id="angle">${fmt(Math.abs(s.te)*180/Math.PI,1).replace(/\.0$/,'')}°</text>
+          <text x="${ex+(R*.0+22)*Math.cos(s.te)}" y="${ey+34}" class="sv-small" text-anchor="${s.te>0?'start':'end'}">equilibrium</text>`;}
+      else o+=`<text x="${s.px+6}" y="${s.py+R+28}" class="sv-small">mean position</text>`;
       return o;},
-    box(s,id){const[bx,by]=this.bob(s);
-      if(id==='path')return simBox(s.px-s.R*Math.sin(s.th0)-20,s.py+s.R*Math.cos(s.th0)-20,2*s.R*Math.sin(s.th0)+40,s.R*(1-Math.cos(s.th0))+40);
-      if(id==='extreme'){const x=s.px+s.R*Math.sin(s.th0),y=s.py+s.R*Math.cos(s.th0);return simBox(x-30,y-30,60,60);}
-      if(id==='mean')return simBox(s.px-30,s.py+s.R-30,60,60);
+    draw(s,V){const[bx,by]=this.bob(s),c=Math.cos(s.th),sn=Math.sin(s.th),ph=s.th-s.te,v=s.L*s.w,u=s.u||1,hs=Math.sqrt(Math.max(.45,Math.min(1.6,u)));
+      const mgE=s.m*s.ge,F=85*hs/Math.max(mgE,s.m*s.g),T=s.m*(s.ge*Math.cos(ph)+s.L*s.w*s.w),at=-s.ge*Math.sin(ph),ac=s.L*s.w*s.w,A=70*hs/s.ge,
+        vmax=Math.sqrt(2*s.ge*s.L*(1-Math.cos(s.th0)))||1,ct=Math.cos(ph),st=Math.sin(ph);
+      let o=`<line x1="${s.px}" y1="${s.py}" x2="${bx}" y2="${by}" class="sv-string" data-id="string"/><circle cx="${s.px}" cy="${s.py}" r="4" class="sv-pin"/>`;
+      const fl=s.field==='qE'?'qE':'ma (pseudo)';
+      if(V.has('T'))o+=simArrow(bx,by,-sn*T*F,-c*T*F,'f-t','T','T',{hs});
+      if(V.has('mg'))o+=simArrow(bx,by,0,s.m*s.g*F,'f-g','mg','mg',{hs});
+      if(V.has('qE')&&(s.gx||s.gy))o+=simArrow(bx,by,s.m*s.gx*F,s.m*s.gy*F,'f-a',fl,'qE',{hs});
+      if(V.has('geff')&&(s.gx||s.gy))o+=simArrow(bx,by,mgE*Math.sin(s.te)*F,mgE*Math.cos(s.te)*F,'f-g','mg_eff','geff',{hs,dash:1});
+      const gl=s.gx||s.gy?'mg_eff':'mg';
+      if(V.has('mgsin'))o+=simArrow(bx,by,-mgE*st*c*F,mgE*st*sn*F,'f-g',`${gl} sin θ`,'mgsin',{hs,dash:1});
+      if(V.has('mgcos'))o+=simArrow(bx,by,mgE*ct*sn*F,mgE*ct*c*F,'f-g',`${gl} cos θ`,'mgcos',{hs,dash:1});
+      if(V.has('a'))o+=simArrow(bx,by,(at*c-ac*sn)*A,(-at*sn-ac*c)*A,'f-a','a','a',{hs});
+      o+=`<circle cx="${bx}" cy="${by}" r="15" class="sv-bob" data-id="bob"/>`;
+      if(V.has('v')){if(Math.abs(v)/vmax*110*hs<3)o+=`<g class="sv f-v" data-id="v"><text x="${bx}" y="${by-22*u}" class="sv-lab sv-vzero" text-anchor="middle">v = 0</text></g>`;
+        else o+=simArrow(bx,by,v/vmax*110*hs*c,-v/vmax*110*hs*sn,'f-v','v','v',{hs});}
+      return o;},
+    box(s,id){const[bx,by]=this.bob(s),P=a=>[s.px+s.R*Math.sin(a),s.py+s.R*Math.cos(a)];
+      if(id==='path'){const[x1,y1]=P(s.te-s.th0),[x2,y2]=P(s.te+s.th0),[x3,y3]=P(s.te);return simBox(Math.min(x1,x2)-20,Math.min(y1,y2,y3)-20,Math.abs(x2-x1)+40,Math.max(y1,y2,y3)-Math.min(y1,y2,y3)+40);}
+      if(id==='extreme'){const[x,y]=P(s.te+s.th0);return simBox(x-30,y-30,60,60);}
+      if(id==='mean'){const[x,y]=P(s.te);return simBox(x-30,y-30,60,60);}
       if(id==='pivot')return simBox(s.px-40,s.py-30,80,50);
+      if(id==='angle')return simBox(s.px-50,s.py+20,100,90);
+      if(id==='field')return simBox(0,s.py+30,200,240);
       if(id==='string')return simBox(Math.min(s.px,bx)-10,s.py-10,Math.abs(bx-s.px)+20,by-s.py+20);
-      if(['v','mg','T','a','mgsin','mgcos','bob'].includes(id))return simBox(bx-80,by-80,160,160);},
-    read(s){const v=Math.abs(s.L*s.w);return `t = ${fmt(s.t)} s · θ = ${fmt(s.th*180/Math.PI,1)}° · v = ${fmt(v)} m/s · a = ${fmt(Math.hypot(s.g*Math.sin(s.th),s.L*s.w*s.w))} m/s²`;},
-    reset(s){s.th=s.th0;s.w=0;s.t=0;},
-    period(s){return 2*Math.PI*Math.sqrt(s.L/s.g);},
+      if(['v','mg','T','a','mgsin','mgcos','bob','qE','geff'].includes(id))return simBox(bx-90,by-90,180,180);},
+    read(s){const v=Math.abs(s.L*s.w),dev=(s.th-s.te)*180/Math.PI;
+      return s.gx||s.gy?`t = ${fmt(s.t)} s · from equilibrium ${fmt(dev,1)}° · v = ${fmt(v)} m/s · g_eff = ${fmt(s.ge)} m/s²`
+        :`t = ${fmt(s.t)} s · θ = ${fmt(s.th*180/Math.PI,1)}° · v = ${fmt(v)} m/s · a = ${fmt(Math.hypot(s.g*Math.sin(s.th),s.L*s.w*s.w))} m/s²`;},
+    reset(s){s.th=s.te+s.th0;s.w=0;s.t=0;},
+    period(s){return 2*Math.PI*Math.sqrt(s.L/s.ge);},
   },
   // ── mass on a spring: x = A cos ωt ──
   spring:{
@@ -5215,7 +5279,9 @@ function sysBuild(P,spec){
     add(ub.body,1);add(ua.body,-1);
   });
   function applyForces(){
-    for(const f of forces){const B=bodies[f.on];if(!B)continue;const b=B.body;let fx=f.fx||0,fy=f.fy||0;
+    for(const f of forces){const B=bodies[f.on];if(!B)continue;const b=B.body;
+      if((f.t_on!=null&&t<f.t_on-1e-9)||(f.t_off!=null&&t>=f.t_off-1e-9)){f.cur=[0,0];continue;}   // only acts for its time window
+      let fx=f.fx||0,fy=f.fy||0;
       if(f.drag||f.drag2){const v=b.getLinearVelocity(),sp=Math.hypot(v.x,v.y),c=(f.drag||0)+(f.drag2||0)*sp;fx-=c*v.x;fy-=c*v.y;}   // R = −kv or −kv|v|
       f.cur=[fx,fy];
       if(fx||fy)b.applyForce(V(fx,fy),f.at?V(f.at[0],f.at[1]):b.getWorldCenter(),true);if(f.torque)b.applyTorque(f.torque,true);}
@@ -5252,7 +5318,7 @@ function sysBuild(P,spec){
 const PLANCK_URL='https://cdn.jsdelivr.net/npm/planck@1.4.2/dist/planck.min.js';
 const sysSub=s=>String(s).replace(/_(\d)/g,(m,d)=>'₀₁₂₃₄₅₆₇₈₉'[d]);
 // a force as it is right now (R = −kv uses the current velocity, never a stale value)
-function sysForceNow(S,f){const B=S.bodies[f.on];let fx=f.fx||0,fy=f.fy||0;
+function sysForceNow(S,f){const B=S.bodies[f.on];if((f.t_on!=null&&S.t<f.t_on-1e-9)||(f.t_off!=null&&S.t>=f.t_off-1e-9))return[0,0];let fx=f.fx||0,fy=f.fy||0;
   if(B&&(f.drag||f.drag2)){const v=B.body.getLinearVelocity(),sp=Math.hypot(v.x,v.y),c=(f.drag||0)+(f.drag2||0)*sp;fx-=c*v.x;fy-=c*v.y;}return[fx,fy];}
 // acceleration from the forces themselves (exact) when a body only has applied forces + floor contact; else the measured one
 function sysAcc(S,id){const B=S.bodies[id];if(!B)return 0;const fs=S.forces.filter(f=>f.on===id);
@@ -5295,7 +5361,8 @@ SIM_MODELS.system={
       if(f.drag||f.drag2){const B=S.bodies[f.on];if(B){const v=Math.hypot(B.spec.vx||0,B.spec.vy||0);m=Math.max(m,((f.drag||0)+(f.drag2||0)*v)*v);}}}
     for(const id in S.surfaces){const mu=S.surfaces[id].mu||0;for(const b of S.order){const B=S.bodies[b];if(!B.spec.fixed)m=Math.max(m,mu*B.body.getMass()*S.g);}}for(const k in S.joints)m=Math.max(m,S.joints[k].T||0,Math.abs(S.joints[k].F||0));s.fmax=m;},
   step(s,dt){s.acc+=dt;let ev;while(s.acc>=1/240){s.S.step(1/240);s.acc-=1/240;}s.t=s.S.t;
-    if(s.follow){const p=s.S.bodies[s.follow].body.getPosition(),want=p.x-(SIM_W*.36-s.ox)/s.k;s.camX+=(want-s.camX)*Math.min(1,dt*6);}
+    if(s.follow){const Bf=s.S.bodies[s.follow].body,p=Bf.getPosition(),want=p.x-(SIM_W*.36-s.ox)/s.k;           // moves with the body (no lag), eases out any gap
+      s.camX+=Bf.getLinearVelocity().x*dt;s.camX+=(want-s.camX)*Math.min(1,dt*4);}
     for(const id of s.S.order){const B=s.S.bodies[id];if(B.spec.fixed)continue;
       const sf=this.surfaceOf(s,id),v=B.body.getLinearVelocity(),sp=Math.hypot(v.x,v.y);
       const was=s.rough[id];if(sf&&was!==sf.id){s.rough[id]=sf.id;
@@ -5306,21 +5373,31 @@ SIM_MODELS.system={
     const out=s.S.order.some(id=>{const p=s.S.bodies[id].body.getPosition();return p.x<s.bounds.x0||p.x>s.bounds.x1||p.y<s.bounds.y0||p.y>s.bounds.y1;});
     if(out||s.t>=s.dur)ev='end';return ev;},
   statics(s){return s.follow||(s.marks&&s.marks.length)?'':this.ground(s);},
-  ground(s){
-    const{S,X,Y,k}=s;let o='';
+  ground(s,lay){
+    const{S,X,Y,k}=s,u=s.u||1;let o='';
     const B0=S.order.map(id=>S.bodies[id]).find(B=>!B.spec.fixed),y0=B0?(B0.spec.y||0)-(B0.spec.h||.5)/2:0;
     (s.marks||[]).forEach((mk,i)=>{const x=X((B0?B0.spec.x||0:0)+mk.x),y=Y(y0);
+      const mt=mk.short||mk.label;let tx=x,ty=y+32,ta=x>SIM_W-70?'end':x<70?'start':'middle';
+      if(lay&&(x<lay.V.x||x>lay.V.x+lay.V.w))tx=null;                       // the mark is off camera: its line and name wait until it comes into view
+      else if(lay){const w=simTxtW(mt,11.5,u),h=15*u;lay.seg(x,y-58,x,y+16,3*u);
+        const V=lay.V,cl=([a,b])=>[Math.max(V.x+w/2,Math.min(V.x+V.w-w/2,a)),b];
+        const P=lay.place([[x,y+14*u+h/2+4*u],[x+w/2+6*u,y+14*u+h/2+4*u],[x-w/2-6*u,y+14*u+h/2+4*u],[x,y+34*u+h/2],[x+w/2+6*u,y-58-h/2],[x-w/2-6*u,y-58-h/2]].map(cl),w,h,true);
+        if(P){tx=P.x;ty=P.y+h*.32;ta='middle';}else tx=null;}
       o+=`<g class="sv-mark${s.passed&&s.passed[i]?' on':''}" data-id="mark${i+1}"><line x1="${x}" y1="${y+16}" x2="${x}" y2="${y-58}"/><circle cx="${x}" cy="${y}" r="3.5"/>
-        <text x="${x}" y="${y+32}" text-anchor="middle">${mmEsc(mk.short||mk.label)}</text></g>`;});
+        ${tx==null?'':`<text x="${tx}" y="${ty}" text-anchor="${ta}">${mmEsc(mt)}</text>`}</g>`;});
     for(const id in S.surfaces){const f=S.surfaces[id],[a,b]=[f.from,f.to],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1,nx=dy/L,ny=-dx/L;
       if(f.mu>0)o+=`<line x1="${X(a[0])}" y1="${Y(a[1])+3}" x2="${X(b[0])}" y2="${Y(b[1])+3}" class="sv-rough" data-id="rough_${id}"/>`;
       o+=`<line x1="${X(a[0])}" y1="${Y(a[1])}" x2="${X(b[0])}" y2="${Y(b[1])}" class="sv-floor${f.mu>0?' rough':''}" data-id="${id}"/>`;
       const n=Math.max(4,Math.round(L*k/16));for(let i=0;i<n;i++){const t=(i+.5)/n,px=X(a[0]+dx*t),py=Y(a[1]+dy*t);o+=`<line x1="${px}" y1="${py}" x2="${px+nx*7-dx/L*6}" y2="${py-ny*7+dy/L*6}" class="sv-hatch"/>`;}
       if(Math.abs(dy)>1e-3&&Math.abs(dx)>1e-3){const ang=Math.atan2(Math.abs(dy),Math.abs(dx))*180/Math.PI,lo=dy>0?a:b;
         o+=`<text x="${X(lo[0])+(dy*dx>0?34:-34)}" y="${Y(lo[1])-6}" class="sv-small" text-anchor="middle" data-id="angle">${Math.round(ang)}°</text>`;}
-      const many=Object.keys(S.surfaces).length>1,va=Math.max(Math.min(X(a[0]),X(b[0])),0),vb=Math.min(Math.max(X(a[0]),X(b[0])),SIM_W),mx=vb-va>120?(va+vb)/2:X((a[0]+b[0])/2);   // label sits on the part you can see
-      if(f.mu)o+=`<text x="${mx}" y="${Y((a[1]+b[1])/2)+20}" class="sv-small sv-roughlab" text-anchor="middle">rough · μ = ${f.mu}</text>`;
-      else if(many)o+=`<text x="${mx}" y="${Y((a[1]+b[1])/2)+20}" class="sv-small" text-anchor="middle">smooth</text>`;}
+      const many=Object.keys(S.surfaces).length>1,LV=lay?lay.V:{x:0,w:SIM_W},va=Math.max(Math.min(X(a[0]),X(b[0])),LV.x),vb=Math.min(Math.max(X(a[0]),X(b[0])),LV.x+LV.w),mx=vb-va>120?(va+vb)/2:X((a[0]+b[0])/2);   // label sits on the part you can see
+      const st=f.mu?`rough · μ = ${f.mu}`:many?'smooth':'';
+      if(st){let tx=mx,ty=Y((a[1]+b[1])/2)+20;
+        if(lay&&Math.abs(dy)<1e-3){const w=simTxtW(st,11.5,u),h=15*u,yy=Y(a[1]),c=[];   // on the floor's visible part, clear of every block, arrow and mark
+          for(const fr of [.8,.62,.92,.45,.28,.12])for(const dyy of [14*u,34*u])c.push([Math.max(va+w/2,Math.min(vb-w/2,va+(vb-va)*fr)),yy+dyy+h/2]);
+          const P=lay.place(c,w,h,true);if(P){tx=P.x;ty=P.y+h*.32;}else tx=null;}
+        if(tx!=null)o+=`<text x="${tx}" y="${ty}" class="sv-small${f.mu?' sv-roughlab':''}" text-anchor="middle">${st}</text>`;}}
     for(const id in S.joints){const J=S.joints[id];
       if(J.type==='pulley'){const cx=X(J.c.x),cy=Y(J.c.y),r=J.r*k;o+=`<line x1="${cx}" y1="${cy}" x2="${cx}" y2="${cy-r-26}" class="sv-string"/><rect x="${cx-24}" y="${cy-r-32}" width="48" height="6" class="sv-wall"/>
         <circle cx="${cx}" cy="${cy}" r="${Math.max(6,r)}" class="sv-pulley" data-id="pulley"/><circle cx="${cx}" cy="${cy}" r="2.5" class="sv-pin"/>`;}
@@ -5328,7 +5405,10 @@ SIM_MODELS.system={
     return o;
   },
   draw(s,V){
-    const{S,X,Y,k}=s,P=S.P;let o=s.follow||(s.marks&&s.marks.length)?this.ground(s):'';const F=72/s.fmax,lab=(id,sp)=>sysSub(sp.label||id);
+    const{S,X,Y,k}=s,P=S.P,u=s.u||1,hs=Math.sqrt(Math.max(.45,Math.min(1.6,u)));let o='';const F=72*hs/s.fmax,lab=(id,sp)=>sysSub(sp.label||id),VB=s.vb||{x:0,y:0,w:SIM_W,h:SIM_H},lay=simLay({x:VB.x+4*u,y:VB.y+4*u,w:VB.w-8*u,h:VB.h-8*u});
+    const withGround=s.follow||(s.marks&&s.marks.length);
+    for(const id in S.surfaces){const f=S.surfaces[id];lay.seg(X(f.from[0]),Y(f.from[1])+3*u,X(f.to[0]),Y(f.to[1])+3*u,5*u);}   // the floor and its hatching
+    const geo={};          // per body: centre, half sizes, its "up" on screen
     // strings and springs
     for(const id in S.joints){const J=S.joints[id];
       if(J.type==='pulley'){const j=J.joint,a=j.getAnchorA(),b=j.getAnchorB(),ga=J.ga,gb=J.gb;
@@ -5344,36 +5424,81 @@ SIM_MODELS.system={
         o+=`<g transform="translate(${x},${y}) rotate(${ang})"><rect x="${-L/2}" y="${-t/2}" width="${L}" height="${t}" rx="${t/2}" class="sv-rod" data-id="${id}"/></g>`;}
       else{const r=Math.max(4,(sp.r||.25)*k),a=b.getAngle();
         o+=`<circle cx="${x}" cy="${y}" r="${r}" class="sv-bob${sp.shape==='point'||sp.shape==='particle'?' pt':''}" data-id="${id}"/>${r>8?`<line x1="${x}" y1="${y}" x2="${x+Math.cos(a)*r}" y2="${y-Math.sin(a)*r}" class="sv-spoke"/>`:''}`;}
-      const tag=lab(id,sp);if(tag&&!(sp.shape==='point'&&!sp.label))o+=`<text x="${x}" y="${y+4}" class="sv-blab" text-anchor="middle">${mmEsc(tag.length>12?tag.slice(0,12):tag)}</text>`;}
-    // vectors, per body
-    const want=(kind,id)=>V.has(kind)||V.has(kind+'_'+id);
-    const vec=(x0,y0,fx,fy,cls,label,vid,body,isForce=true)=>{
-      if(isForce&&Math.hypot(fx,fy)*F<4)return '';                                   // no clutter for forces that are ~zero
-      let out=simArrow(x0,y0,fx*(isForce?F:1)*1,-fy*(isForce?F:1),cls,label,vid);
+      const isBox=sp.shape==='box'||sp.shape==='block',th=b.getAngle(),hw=isBox?(sp.w||.5)*k/2:Math.max(4,(sp.r||.25)*k),hh=isBox?(sp.h||.5)*k/2:hw,
+        upx=-Math.sin(th),upy=-Math.cos(th),ex=Math.abs(Math.cos(th))*hw+Math.abs(Math.sin(th))*hh,ey=Math.abs(Math.sin(th))*hw+Math.abs(Math.cos(th))*hh;
+      geo[id]={x,y,hw,hh,upx,upy,isBox,ex,ey};if(!['rod','plank','beam'].includes(sp.shape))lay.add(x-ex-2*u,y-ey-2*u,2*ex+4*u,2*ey+4*u);}
+    // vectors, per body — weight, normal, applied force and tension act along lines through the centre of mass; friction acts at the contact face
+    const want=(kind,id)=>V.has(kind)||V.has(kind+'_'+id),arrs=[];
+    const vec=(x0,y0,fx,fy,cls,label,vid,body,isForce=true,opt={})=>{
+      if(isForce&&Math.hypot(fx,fy)*F<4)return;                                     // no clutter for forces that are ~zero
+      arrs.push({x0,y0,dx:fx*(isForce?F:1),dy:-fy*(isForce?F:1),cls,label,vid,body,opt});
       if((s.comp||V.has('components'))&&isForce&&Math.hypot(fx,fy)*F>14){
         const surf=body?this.surfaceOf(s,body):null;let ux=1,uy=0;if(surf){const dx=surf.to[0]-surf.from[0],dy=surf.to[1]-surf.from[1],L=Math.hypot(dx,dy);ux=dx/L;uy=dy/L;}
         const par=fx*ux+fy*uy,per=-fx*uy+fy*ux,nx=-uy,ny=ux;
-        if(Math.abs(par)*F>6&&Math.abs(per)*F>6){out+=simArrow(x0,y0,par*ux*F,-par*uy*F,cls,`${label}${surf?'∥':'ₓ'}`,vid+'_par',{dash:1});
-          out+=simArrow(x0,y0,per*nx*F,-per*ny*F,cls,`${label}${surf?'⊥':'ᵧ'}`,vid+'_per',{dash:1});}}
-      return out;};
-    for(const id of S.order){const B=S.bodies[id],sp=B.spec;if(sp.fixed)continue;const b=B.body,p=b.getPosition(),x=X(p.x),y=Y(p.y),m=b.getMass(),L=sysSub(sp.label&&sp.label.length<=4?sp.label:id);
-      if(want('mg',id)&&!S.mutual)o+=vec(x,y,0,-m*S.g,'f-g','mg'+(S.order.length>1?`(${L})`:''),'mg_'+id,id);
-      if(want('N',id)&&Math.hypot(B.N.x,B.N.y)>1e-3)o+=vec(x,y,B.N.x,B.N.y,'f-t','N'+(S.order.length>1?`(${L})`:''),'N_'+id,id);
-      if((want('f',id)||Object.values(S.surfaces).some(q=>q.mu>0))&&Math.hypot(B.f.x,B.f.y)>1e-3){const sz=Math.max(sp.w||.5,sp.h||.5)*k/2;
-        o+=vec(x,y+sz*.85,B.f.x,B.f.y,'f-f','f'+(S.order.length>1?`(${L})`:''),'f_'+id,id);}
-      const FT=Math.min(2.6,s.dur*.4);if(s.flash&&s.flash.id===id&&s.t-s.flash.t<FT){const age=s.t-s.flash.t,op=Math.min(1,age/(FT*.1),(FT-age)/(FT*.2)),ty=y-Math.max(sp.h||.5,sp.w||.5)*k/2-34,
-          txt=s.flash.text||`friction starts: f = μmg = ${fmt(s.flash.f)} N`,w=Math.max(150,txt.length*7.2+24);
-        o+=`<g class="sv-flash" data-id="flash" style="opacity:${op.toFixed(2)}"><rect x="${x-w/2}" y="${ty-17}" width="${w}" height="24" rx="12"/><text x="${x}" y="${ty}" text-anchor="middle">${mmEsc(txt)}</text></g>`;}
+        if(Math.abs(par)*F>6&&Math.abs(per)*F>6){arrs.push({x0,y0,dx:par*ux*F,dy:-par*uy*F,cls,label:`${label}${surf?'∥':'ₓ'}`,vid:vid+'_par',body,opt:{dash:1}});
+          arrs.push({x0,y0,dx:per*nx*F,dy:-per*ny*F,cls,label:`${label}${surf?'⊥':'ᵧ'}`,vid:vid+'_per',body,opt:{dash:1}});}}};
+    const flashes=[];
+    for(const id of S.order){const B=S.bodies[id],sp=B.spec;if(sp.fixed)continue;const b=B.body,p=b.getPosition(),x=X(p.x),y=Y(p.y),m=b.getMass(),L=sysSub(sp.label&&sp.label.length<=4?sp.label:id),G=geo[id];
+      const many=S.order.length>1;
+      if(want('mg',id)&&!S.mutual)vec(x,y,0,-m*S.g,'f-g','mg'+(many?`(${L})`:''),'mg_'+id,id);
+      if(want('N',id)&&Math.hypot(B.N.x,B.N.y)>1e-3)vec(x,y,B.N.x,B.N.y,'f-t','N'+(many?`(${L})`:''),'N_'+id,id);
+      if((want('f',id)||Object.values(S.surfaces).some(q=>q.mu>0))&&Math.hypot(B.f.x,B.f.y)>1e-3){
+        const cx=x-G.upx*G.hh,cy=y-G.upy*G.hh;                                       // the contact point, on the face touching the surface
+        vec(cx,cy,B.f.x,B.f.y,'f-f','f'+(many?`(${L})`:''),'f_'+id,id);}
+      const FT=Math.min(2.6,s.dur*.4);if(s.flash&&s.flash.id===id&&s.t-s.flash.t<FT){const age=s.t-s.flash.t,op=Math.min(1,age/(FT*.1),(FT-age)/(FT*.2));
+        flashes.push({id,op,txt:s.flash.text||`friction starts: f = μmg = ${fmt(s.flash.f)} N`});}
       for(const jid in S.joints){const J=S.joints[jid];if(!want('T',jid)&&!V.has('T')&&!V.has('T_'+jid))continue;
         if(J.type==='spring'){const isA=J.spec.a===id,isB=J.spec.b===id;if(!isA&&!isB)continue;const a=J.A.getWorldPoint(J.la),c=J.B.getWorldPoint(J.lb),d=isA?P.Vec2.sub(c,a):P.Vec2.sub(a,c),n=d.length()||1;
-          o+=vec(x,y,d.x/n*J.F,d.y/n*J.F,'f-t','F_s','T_'+jid,id);continue;}
+          vec(x,y,d.x/n*J.F,d.y/n*J.F,'f-t','F_s','T_'+jid,id);continue;}
         if(!J.joint||!(J.T>1e-3))continue;const isA=J.spec.a===id,isB=J.spec.b===id;if(!isA&&!isB)continue;
         let to;if(J.type==='pulley')to=isA?J.ga:J.gb;else if(J.type==='pivot')continue;else{const a=J.joint.getAnchorA(),c=J.joint.getAnchorB();to=isA?c:a;}
-        const from=isA?J.joint.getAnchorA():J.joint.getAnchorB(),d=P.Vec2.sub(to,from),n=d.length()||1;o+=vec(x,y,d.x/n*J.T,d.y/n*J.T,'f-t','T','T_'+jid,id);}
-      for(const f of S.forces)if(f.on===id&&(V.has('F')||V.has(f.id)||f.drag||f.drag2)){const c=sysForceNow(S,f);o+=vec(x,y,c[0],c[1],'f-a',sysSub(f.label||f.id),f.id,id);}
-      if(want('v',id)){const v=b.getLinearVelocity(),sc=Math.min(28,110/Math.max(.5,Math.hypot(v.x,v.y)*1.3));o+=simArrow(x,y,v.x*sc,-v.y*sc,'f-v','v'+(S.order.length>1?`(${L})`:''),'v_'+id);}
-      if(want('a',id)&&Math.hypot(B.a.x,B.a.y)>.02){const sc=Math.min(14,90/Math.max(.5,Math.hypot(B.a.x,B.a.y)));o+=simArrow(x,y,B.a.x*sc,-B.a.y*sc,'f-a','a'+(S.order.length>1?`(${L})`:''),'a_'+id);}
+        const from=isA?J.joint.getAnchorA():J.joint.getAnchorB(),d=P.Vec2.sub(to,from),n=d.length()||1;vec(x,y,d.x/n*J.T,d.y/n*J.T,'f-t','T','T_'+jid,id);}
+      for(const f of S.forces)if(f.on===id&&(V.has('F')||V.has(f.id)||f.drag||f.drag2||f.t_off!=null)){const c=sysForceNow(S,f);if(Math.hypot(c[0],c[1])<1e-9)continue;vec(x,y,c[0],c[1],'f-a',sysSub(f.label||f.id),f.id,id);}
+      // motion arrows (not forces) ride just above the body, so they never sit on top of a force
+      const onSurf=!!this.surfaceOf(s,id),off=(G.hh+16*u),vx0=onSurf?x+G.upx*off:x,vy0=onSurf?y+G.upy*off:y;
+      if(want('v',id)){const v=b.getLinearVelocity(),sc=Math.min(28,110/Math.max(.5,Math.hypot(v.x,v.y)*1.3))*hs;if(Math.hypot(v.x,v.y)*sc>=3)vec(vx0-v.x*sc/2,vy0+v.y*sc/2,v.x*sc,v.y*sc,'f-v','v'+(many?`(${L})`:''),'v_'+id,id,false);
+        else arrs.push({x0:vx0,y0:vy0,dx:0,dy:0,cls:'f-v',label:'v'+(many?`(${L})`:''),vid:'v_'+id,body:id,opt:{}});}
+      if(want('a',id)&&Math.hypot(B.a.x,B.a.y)>.02){const sc=Math.min(14,90/Math.max(.5,Math.hypot(B.a.x,B.a.y)))*hs,o2=onSurf?off+20*u:0;
+        vec((onSurf?x+G.upx*o2:x)-B.a.x*sc/2,(onSurf?y+G.upy*o2:y)+B.a.y*sc/2,B.a.x*sc,B.a.y*sc,'f-a','a'+(many?`(${L})`:''),'a_'+id,id,false);}
     }
+    // 1) every arrow's shaft is taken space
+    for(const A of arrs)if(Math.hypot(A.dx,A.dy)>=3)lay.seg(A.x0,A.y0,A.x0+A.dx,A.y0+A.dy,3.5*u);
+    // 2) each arrow's name: ahead of the tip, else beside the tip, else beside the shaft
+    const FS=12.5;
+    for(const A of arrs){if(!A.label)continue;const Ln=Math.hypot(A.dx,A.dy);
+      if(Ln<3){const w0=simTxtW(A.label+' = 0',FS,u),P=lay.place([[A.x0,A.y0-2*u],[A.x0+w0*.6,A.y0-2*u],[A.x0-w0*.6,A.y0-2*u],[A.x0,A.y0-18*u]],w0,15*u);A.opt.lab0=P;continue;}
+      const ux=A.dx/Ln,uy=A.dy/Ln,px=-uy,py=ux,hx=A.x0+A.dx,hy=A.y0+A.dy,w=simTxtW(A.label,FS,u)+4*u,h=15*u,
+        ea=Math.abs(ux)*w/2+Math.abs(uy)*h/2+5*u,ep=Math.abs(px)*w/2+Math.abs(py)*h/2+5*u,c=[[hx+ux*ea,hy+uy*ea]];
+      for(const t of [.92,.6,.3])for(const sg of [1,-1])c.push([A.x0+A.dx*t+px*ep*sg,A.y0+A.dy*t+py*ep*sg]);
+      c.push([hx+ux*(ea+14*u),hy+uy*(ea+14*u)]);
+      const P=lay.place(c,w,h);A.opt.lab=[P.x,P.y+h*.3];}
+    // 3) a body's own name: in a free corner inside it, or just outside
+    for(const id of S.order){const B=S.bodies[id],sp=B.spec,G=geo[id];if(!G)continue;let tag=lab(id,sp);if(!tag||(sp.shape==='point'&&!sp.label))continue;
+      if(['rod','plank','beam'].includes(sp.shape)){o+=`<text x="${G.x}" y="${G.y-10*u}" class="sv-blab" text-anchor="middle">${mmEsc(tag)}</text>`;continue;}
+      const fitQ=t=>Math.min(13,(G.hw*.82/u)/(t.length*.62),G.hh*.62/u);
+      if(fitQ(tag)<9.5){const mk=String(sp.label||'').match(/\d+(?:\.\d+)?\s*kg/i);tag=mk?mk[0].replace(/\s+/,' '):sysSub(id);}   // too long for a corner of the block: just its mass (or name)
+      const mine=arrs.filter(A=>A.body===id&&Math.hypot(A.x0-G.x,A.y0-G.y)<1&&Math.hypot(A.dx,A.dy)>=3).map(A=>{const n=Math.hypot(A.dx,A.dy);return[A.dx/n,A.dy/n];});
+      const qs=[[-1,-1],[1,-1],[-1,1],[1,1]].filter(([qx,qy])=>!mine.some(([a,c])=>a*qx>.15&&c*qy>.15));
+      const fsIn=Math.min(13,(G.hw*.82/u)/(tag.length*.62),G.hh*.62/u);
+      if(G.isBox&&!sp.fixed&&qs.length&&fsIn>=8.5){const[qx,qy]=qs[0];lay.add(G.x+qx*G.hw/2-G.hw/2,G.y+qy*G.hh/2-G.hh/2,G.hw,G.hh);o+=`<text x="${G.x+qx*G.hw/2}" y="${G.y+qy*G.hh/2+fsIn*u*.35}" class="sv-blab" text-anchor="middle" style="font-size:${(fsIn*u).toFixed(2)}px">${mmEsc(tag)}</text>`;}
+      else if(G.isBox&&!sp.fixed&&!mine.length){const fs=Math.max(8.5,Math.min(13,fsIn*1.6));o+=`<text x="${G.x}" y="${G.y+fs*u*.35}" class="sv-blab" text-anchor="middle" style="font-size:${(fs*u).toFixed(2)}px">${mmEsc(tag)}</text>`;}
+      else{const w=simTxtW(tag,11,u)+4*u,h=14*u,P=lay.place([[G.x-G.ex-w/2-4*u,G.y-G.ey-h/2],[G.x+G.ex+w/2+4*u,G.y-G.ey-h/2],[G.x-G.ex-w/2-4*u,G.y],[G.x+G.ex+w/2+4*u,G.y],[G.x,G.y-G.ey-h/2-4*u]],w,h);
+        o+=`<text x="${P.x}" y="${P.y+h*.3}" class="sv-blab" text-anchor="middle">${mmEsc(tag)}</text>`;}
+      if(G.isBox&&!sp.fixed)o+=`<circle cx="${G.x}" cy="${G.y}" r="${(2.6*u).toFixed(2)}" class="sv-com" data-id="com_${id}"/>`;}
+    // 4) the event note: above the body, clear of the arrows and their names
+    for(const fl of flashes){const G=geo[fl.id],V0=lay.V;let lines=[fl.txt];
+      if(simTxtW(fl.txt,12.5,u)+22*u>V0.w*.94){const i=fl.txt.search(/[,:;]\s/);if(i>0)lines=[fl.txt.slice(0,i+1),fl.txt.slice(i+2)];}   // too wide for the picture: two lines
+      const w=Math.min(V0.w,Math.max(...lines.map(t=>simTxtW(t,12.5,u)))+22*u),h=(lines.length*17+8)*u,c=[];
+      for(let i=0;i<6;i++){const yy=G.y-G.ey-(18+i*20)*u-h/2;c.push([G.x,yy],[G.x-w*.35,yy],[G.x+w*.35,yy]);}
+      const g=[];for(let iy=0;iy<=8;iy++)for(let ix=0;ix<=8;ix++){const cx=V0.x+w/2+(V0.w-w)*ix/8,cy=V0.y+h/2+(V0.h-h)*iy/8;g.push([cx,cy,Math.hypot(cx-G.x,(cy-G.y)*1.3)]);}
+      g.sort((a,b)=>a[2]-b[2]);g.forEach(q=>c.push([q[0],q[1]]));                     // else: the clear spot nearest the body, anywhere in view
+      const V=lay.V,P=lay.place(c.map(([a,b])=>[Math.max(V.x+w/2,Math.min(V.x+V.w-w/2,a)),b]),w,h);
+      o+=`<g class="sv-flash" data-id="flash" style="opacity:${fl.op.toFixed(2)}"><rect x="${P.b.x}" y="${P.b.y}" width="${w}" height="${h}" rx="${Math.min(h/2,12*u)}"/><text x="${P.x}" y="${P.b.y+(lines.length>1?17:16)*u}" text-anchor="middle">${lines.map((t,i)=>`<tspan x="${P.x}" dy="${i?17*u:0}">${mmEsc(t)}</tspan>`).join('')}</text></g>`;}
+    // 5) arrows drawn on top of the bodies
+    for(const A of arrs){if(A.opt.lab0){const Pz=A.opt.lab0;o+=`<g class="sv ${A.cls}" data-id="${A.vid}"><text x="${Pz.x}" y="${Pz.y+4*u}" class="sv-lab sv-vzero" text-anchor="middle">${A.label} = 0</text></g>`;continue;}
+      o+=simArrow(A.x0,A.y0,A.dx,A.dy,A.cls,A.label,A.vid,{...A.opt,hs});}
+    // 6) the floor's own labels last, in whatever space is left; the floor itself is drawn underneath everything
+    if(withGround)o=this.ground(s,lay)+o;
     return o;
   },
   surfaceOf(s,id){const B=s.S.bodies[id];if(!B)return null;const p=B.body.getPosition();let best=null,bd=1e9;
@@ -5998,9 +6123,9 @@ SIM_MODELS.thermo={
 
 // ── what each simulation can plot over time ──
 const SIM_Q={
-  pendulum:s=>{const v=s.L*s.w,h=s.L*(1-Math.cos(s.th)),KE=.5*s.m*v*v,PE=s.m*s.g*h;
-    return{theta:s.th*180/Math.PI,omega:s.w,v,speed:Math.abs(v),a:Math.hypot(s.g*Math.sin(s.th),s.L*s.w*s.w),at:s.g*Math.sin(s.th),ac:s.L*s.w*s.w,x:s.L*Math.sin(s.th),h,
-      T:s.m*(s.g*Math.cos(s.th)+s.L*s.w*s.w),KE,PE,E:KE+PE,period:2*Math.PI*Math.sqrt(s.L/s.g)};},
+  pendulum:s=>{const ge=s.ge||s.g,te=s.te||0,ph=s.th-te,v=s.L*s.w,h=s.L*(1-Math.cos(ph)),KE=.5*s.m*v*v,PE=s.m*ge*h;
+    return{theta:ph*180/Math.PI,omega:s.w,v,speed:Math.abs(v),a:Math.hypot(ge*Math.sin(ph),s.L*s.w*s.w),at:ge*Math.sin(ph),ac:s.L*s.w*s.w,x:s.L*Math.sin(ph),h,
+      T:s.m*(ge*Math.cos(ph)+s.L*s.w*s.w),KE,PE,E:KE+PE,period:2*(s.pi||Math.PI)*Math.sqrt(s.L/ge),geff:ge,theta_eq:te*180/Math.PI};},
   spring:s=>({x:s.x,v:s.v,speed:Math.abs(s.v),a:-s.k*s.x/s.m,F:-s.k*s.x,KE:.5*s.m*s.v*s.v,PE:.5*s.k*s.x*s.x,E:.5*s.m*s.v*s.v+.5*s.k*s.x*s.x,t:s.t,period:2*Math.PI/s.om}),
   projectile:s=>{const x=s.vx*s.t,y=s.h0+s.vy0*s.t-s.g*s.t*s.t/2,vy=s.vy0-s.g*s.t;return{x,y,h:y,t:s.t,vx:s.vx,vy,v:Math.hypot(s.vx,vy)};},
   incline:s=>({s:s.s,v:s.a*s.t,a:s.a,t:s.t}),
@@ -6041,11 +6166,40 @@ class SimPlots{
   }
 }
 
+// Any live picture: labels that hit an arrow, a body or another label are moved to the nearest clear spot inside the view;
+// background labels (static) that find no room fade out for the moment instead of colliding.
+function simDeclutter(svg,u){
+  const V=svg.viewBox.baseVal,vx=V.x+2*u,vy=V.y+2*u,vw=V.width-4*u,vh=V.height-4*u;
+  const all=[...svg.querySelectorAll('[data-static] text,[data-dyn] text')];
+  for(const t of all)if(t._mv){t.removeAttribute('transform');t.style.opacity='';t._mv=0;}
+  const items=[];
+  for(const t of all){if(t.parentElement.closest('[transform]'))continue;let b;try{b=t.getBBox();}catch{continue;}if(!b.width)continue;
+    const arrow=!!t.closest('g.sv'),dyn=!!t.closest('[data-dyn]');items.push({t,b:{x:b.x-1.5*u,y:b.y-1*u,w:b.width+3*u,h:b.height+2*u},p:arrow?0:dyn?1:2,g:t.closest('g.sv')});}
+  if(items.length<2&&!items.some(i=>i.p===0))return;
+  const obs=[];
+  svg.querySelectorAll('[data-dyn] g.sv line:not(.sv-halo)').forEach(l=>{const x1=+l.getAttribute('x1'),y1=+l.getAttribute('y1'),x2=+l.getAttribute('x2'),y2=+l.getAttribute('y2'),n=Math.max(1,Math.ceil(Math.hypot(x2-x1,y2-y1)/(5*u))),r=2.5*u;
+    for(let i=0;i<=n;i++){const k=i/n;obs.push({x:x1+(x2-x1)*k-r,y:y1+(y2-y1)*k-r,w:2*r,h:2*r});}});
+  svg.querySelectorAll('[data-dyn] g.sv path,[data-dyn] .sv-bob,[data-dyn] .sv-mass,[data-dyn] .sv-pin').forEach(e=>{try{const b=e.getBBox();obs.push({x:b.x-u,y:b.y-u,w:b.width+2*u,h:b.height+2*u});}catch{}});
+  const ov=(a,b)=>{const ix=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),iy=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);return ix>0&&iy>0?ix*iy:0;};
+  const bad=b=>{let o=0;for(const r of obs)o+=ov(b,r);for(const r of placed)o+=ov(b,r)*3;
+    if(b.x<vx)o+=(vx-b.x)*b.h*3;if(b.x+b.w>vx+vw)o+=(b.x+b.w-vx-vw)*b.h*3;if(b.y<vy)o+=(vy-b.y)*b.w*3;if(b.y+b.h>vy+vh)o+=(b.y+b.h-vy-vh)*b.w*3;return o;};
+  const placed=[];items.sort((a,b)=>a.p-b.p);
+  const offs=[[0,0]];for(const d of [.7,1.3,2,3])for(let a=0;a<12;a++){const t=a*Math.PI/6;offs.push([Math.cos(t)*d,Math.sin(t)*d]);}
+  for(const it of items){const b=it.b,s=Math.max(b.h,10*u);let best=null,bs=Infinity;
+    for(const[dx0,dy0]of offs){const dx=dx0*s*1.6,dy=dy0*s,c={x:b.x+dx,y:b.y+dy,w:b.w,h:b.h},o=bad(c)+Math.hypot(dx,dy)*.02;if(o<bs){bs=o;best=[dx,dy,c];if(o-Math.hypot(dx,dy)*.02<1)break;}}
+    const clean=bs-Math.hypot(best[0],best[1])*.02<1;
+    if(!clean&&it.p===2){it.t.style.opacity='0';it.t._mv=1;continue;}               // a background label with no room: rest for now
+    if(best[0]||best[1]){it.t.setAttribute('transform',`translate(${best[0].toFixed(1)},${best[1].toFixed(1)})`);it.t._mv=1;}
+    placed.push(best[2]);}}
+// SVG units per screen pixel for this picture (changes with the stage width and the camera's zoom); text sizes follow it
+function simU(svg){const vb=svg.viewBox&&svg.viewBox.baseVal,cw=svg._cw||(svg._cw=svg.getBoundingClientRect().width);
+  if(!svg._ro&&window.ResizeObserver){svg._ro=new ResizeObserver(e=>{svg._cw=e[0].contentRect.width||svg._cw;simU(svg);});svg._ro.observe(svg);}
+  const u=vb&&vb.width&&cw>20?Math.max(.35,Math.min(3,vb.width/cw)):1;if(Math.abs((svg._u||0)-u)>.01){svg._u=u;svg.style.setProperty('--u',u.toFixed(3));}return u;}
 class SimView{
   constructor(svg,spec,onRead){
     this.svg=svg;this.spec=spec;this.onRead=onRead;this.vecs=new Set(spec.vectors||[]);this.rate=1;this.running=false;this.waiters=[];
     this.optics=spec.model==='lens'||spec.model==='mirror';
-    this.stat=svg.querySelector('[data-static]');this.dyn=svg.querySelector('[data-dyn]');
+    this.stat=svg.querySelector('[data-static]');this.dyn=svg.querySelector('[data-dyn]');svg.classList.add('sv-u');simU(svg);
     if(this.optics){const o=simOptics(spec.model,spec.params||{});this.stat.innerHTML=o.svg;this.oboxes=o.boxes;onRead&&onRead(o.read);return;}
     this.M=SIM_MODELS[spec.model];this.s=this.M.init(spec.model==='system'?(spec.system||{}):spec.model==='space'?(spec.space||{}):spec.model==='molecule'?(spec.molecule||{}):(spec.params||{}));
     this.stat.innerHTML=this.M.statics(this.s);
@@ -6054,7 +6208,7 @@ class SimView{
     this.render();
     const io=new IntersectionObserver(es=>{this.visible=es[0].isIntersecting;if(this.visible&&this.running)this.loop();},{threshold:.05});io.observe(svg);this.io=io;
   }
-  render(){if(this.optics)return;this.dyn.innerHTML=this.M.draw(this.s,this.vecs);this.onRead&&this.onRead(this.M.read(this.s));
+  render(){if(this.optics)return;if(this.s){this.s.u=simU(this.svg);const vb=this.svg.viewBox.baseVal;this.s.vb=vb&&vb.width?{x:vb.x,y:vb.y,w:vb.width,h:vb.height}:null;}this.dyn.innerHTML=this.M.draw(this.s,this.vecs);if(this.spec.model!=='system'){try{simDeclutter(this.svg,(this.s&&this.s.u)||1);}catch{}}this.onRead&&this.onRead(this.M.read(this.s));
     if(this.plots&&SIM_Q[this.spec.model]){try{this.plots.add(this.s.t??0,SIM_Q[this.spec.model](this.s));}catch{}}
     if(this.hl)this.svg.querySelectorAll(`[data-id="${CSS.escape(this.hl)}"]`).forEach(x=>x.classList.add('is-focus'));}
   box(id){if(this.optics)return this.oboxes[id];return this.M.box(this.s,id);}
