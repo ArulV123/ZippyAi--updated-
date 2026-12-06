@@ -2973,9 +2973,11 @@ function revealObserver(){
 }
 function enhanceStudy(bbl,study,animate){
   // 1) GitHub-style callouts:  > [!TIP] text
+  // a callout written without the "> " (a plain paragraph starting with [!EXAM]) becomes a quote first
+  bbl.querySelectorAll(':scope > p').forEach(p=>{if(/^\s*(?:<(?:strong|b|em)>)?\s*\[!\w+\]/i.test(p.innerHTML)){const bq=document.createElement('blockquote');p.replaceWith(bq);bq.appendChild(p);}});
   bbl.querySelectorAll('blockquote').forEach(bq=>{
     const first=bq.querySelector('p')||bq;
-    const m=(first.innerHTML||'').match(/^\s*\[!(\w+)\]\s*(?:<br\s*\/?>)?\s*/i);
+    const m=(first.innerHTML||'').match(/^\s*(?:<(?:strong|b|em)>)?\s*\[!(\w+)\]\s*(?:<\/(?:strong|b|em)>)?\s*:?\s*(?:<br\s*\/?>)?\s*/i);
     if(!m)return;
     const c=CALLOUTS[m[1].toUpperCase()]||CALLOUTS.NOTE;
     first.innerHTML=first.innerHTML.slice(m[0].length);
