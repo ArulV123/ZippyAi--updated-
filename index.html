@@ -1307,6 +1307,17 @@ body.studio-open{overflow:hidden}
 
 
 /* ═══ SIMULATIONS ═══ */
+.fl-foot{display:flex;gap:14px;flex-wrap:wrap;align-items:center}.fl-foot span{display:inline-flex;align-items:center;gap:6px}.fl-you{width:10px;height:10px;border-radius:50%;background:#9333ea;display:inline-block}
+.sc-calc{position:absolute;right:10px;top:42px;z-index:3;background:color-mix(in srgb,var(--surf2) 94%,transparent);border:1px solid var(--bdr2);border-left:3px solid var(--acc);
+  border-radius:10px;padding:7px 11px;display:grid;gap:4px;box-shadow:0 6px 18px rgba(0,0,0,.1);max-width:62%;pointer-events:none}
+.sc-calc[hidden]{display:none}.sc-calc.pop{animation:sccPop .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes sccPop{from{opacity:0;transform:translateY(-6px) scale(.97)}to{opacity:1;transform:none}}
+.scc-row{display:flex;align-items:baseline;gap:6px;font-size:.88rem;color:var(--txt);white-space:nowrap}
+.scc-row b{font-variant-numeric:tabular-nums;color:var(--acc);font-weight:750;min-width:3.2em}.scc-eq{color:var(--txt2)}.scc-u{font-size:.78rem;color:var(--txt2)}
+.sc-ex{border-top:1px solid var(--bdr);padding:12px 16px 4px}
+.sc-ex-h{font-size:.72rem;font-weight:750;letter-spacing:.06em;text-transform:uppercase;color:var(--txt2);margin-bottom:4px}
+.sc-ex-b{font-size:.9rem;line-height:1.65;color:var(--txt);overflow-x:auto}.sc-ex-b p{margin:.35em 0}
+.sc-ink.live{stroke-dashoffset:0!important;animation:none!important}
 .flc{border:1px solid var(--bdr);border-radius:16px;background:var(--surf);overflow:hidden;width:100%}
 .flc .mm-head{border-bottom:1px solid var(--bdr)}
 .fl-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--bdr)}
@@ -3624,7 +3635,8 @@ function openMindmapStudio(map){
 //  FLOWCHARTS — one chart, many formats (classic, left→right, swimlanes, steps, timeline, cycle),
 //  three themes, tap-to-edit, AI edits. Layout and editing run on this device: no quota.
 // ═══════════════════════════════════════════════════════════
-const FL_FORMATS=[['classic','Top-down'],['horizontal','Left → right'],['swimlane','Swimlanes'],['steps','Steps'],['timeline','Timeline'],['cycle','Cycle']];
+const FL_FORMATS=[['classic','Top-down'],['horizontal','Left → right'],['tree','Tree'],['swimlane','Swimlanes'],['steps','Steps'],['roadmap','Roadmap'],['timeline','Timeline'],['cycle','Cycle']];
+const FL_YOU='#9333ea';   // what the user made or changed is drawn in this colour, so it is clear it was not the AI
 const FL_SHAPES=[['start','Start / End'],['step','Step'],['decision','Decision'],['io','Input / Output'],['doc','Document'],['db','Data store'],['sub','Sub-process'],['note','Note']];
 const FL_THEMES={
   ink:{name:'Ink',bg:'#ffffff',line:'#334155',text:'#0f172a',sub:'#64748b',fill:{start:'#0f172a',end:'#0f172a',step:'#ffffff',decision:'#ffffff',io:'#ffffff',doc:'#ffffff',db:'#ffffff',sub:'#ffffff',note:'#fefce8'},
@@ -3663,7 +3675,8 @@ function flRecommend(F){
   if(F.lanes&&F.lanes.length>1)return'swimlane';
   const back=[...G.back].map(i=>F.edges[i]);
   if(!dec&&back.length===1&&G.idx.get(back[0].b)===0&&F.nodes.length>=3&&!F.nodes.some(n=>n.s==='start'||n.s==='end'))return'cycle';
-  if(!dec&&F.edges.length<=F.nodes.length)return F.nodes.length>7?'timeline':'steps';
+  if(!dec&&F.edges.length<=F.nodes.length)return F.nodes.length>7?'roadmap':'steps';
+  if(F.nodes.filter(n=>n.s==='decision').length>=2&&!G.back.size)return'tree';
   return'classic';
 }
 // layered layout for classic / horizontal / swimlane, with orthogonal arrows
@@ -3713,7 +3726,8 @@ function flLayered(F,fmt){
   return{B,E,lanes:SW?{names:F.lanes,...laneBox,LR,span:[LR?minX:minY,LR?maxX:maxY]}:null};
 }
 function flShape(b,T,sel){
-  const x=b.x-b.w/2,y=b.y-b.h/2,w=b.w,h=b.h,f=T.fill[b.s]||'#fff',st=sel?T.acc:(T.stroke[b.s]||T.line),sw=sel?3:1.7,a=`fill="${f}" stroke="${st}" stroke-width="${sw}"`;
+  const x=b.x-b.w/2,y=b.y-b.h/2,w=b.w,h=b.h,f=T.fill[b.s]||'#fff',st=sel?T.acc:b.u?FL_YOU:(T.stroke[b.s]||T.line),sw=sel?3:b.u?2.3:1.7,a=`fill="${f}" stroke="${st}" stroke-width="${sw}" filter="url(#flSh)"`;
+  if(b.tree&&!['start','end'].includes(b.s))return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="14" fill="${T.bg}" stroke="${st}" stroke-width="${sw}" filter="url(#flSh)"/><rect x="${x}" y="${y+8}" width="4.5" height="${h-16}" rx="2.2" fill="${b.u?FL_YOU:(T.stroke[b.s]||T.acc)}"/>`;
   switch(b.s){
     case'start':case'end':return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${h/2}" ${a}/>`;
     case'decision':return`<polygon points="${b.x},${y} ${x+w},${b.y} ${b.x},${y+h} ${x},${b.y}" ${a} stroke-linejoin="round"/>`;
@@ -3722,22 +3736,30 @@ function flShape(b,T,sel){
     case'db':return`<path d="M${x},${y+8} a${w/2},8 0 0,1 ${w},0 v${h-16} a${w/2},8 0 0,1 -${w},0 z" ${a}/><path d="M${x},${y+8} a${w/2},8 0 0,0 ${w},0" fill="none" stroke="${st}" stroke-width="${sw}"/>`;
     case'sub':return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="4" ${a}/><line x1="${x+9}" y1="${y}" x2="${x+9}" y2="${y+h}" stroke="${st}" stroke-width="${sw}"/><line x1="${x+w-9}" y1="${y}" x2="${x+w-9}" y2="${y+h}" stroke="${st}" stroke-width="${sw}"/>`;
     case'note':return`<path d="M${x},${y} h${w-12} l12,12 v${h-12} h-${w} z" ${a} stroke-dasharray="4 3"/>`;
-    default:return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="8" ${a}/>`;
+    default:return`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="10" ${a}/>`;
   }
 }
 function flText(b,T,dy=0){const c=T.tc[b.s]||T.text,n=b.lines.length,y0=b.y-(n-1)*8+4.5+dy+(b.s==='doc'?-4:b.s==='db'?4:0);
   return`<text text-anchor="middle" font-size="13" font-weight="600" fill="${c}" font-family="Inter,system-ui,sans-serif">${b.lines.map((l,i)=>`<tspan x="${b.x}" y="${y0+i*16}">${flEsc(l)}</tspan>`).join('')}</text>`;}
-const flArrowDef=(T,id)=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${T.line}"/></marker></defs>`;
+const flArrowDef=(T,id)=>`<defs><marker id="${id}" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${T.line}"/></marker>
+  <marker id="${id}u" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="${FL_YOU}"/></marker>
+  <filter id="flSh" x="-20%" y="-20%" width="140%" height="150%"><feDropShadow dx="0" dy="1.6" stdDeviation="2.2" flood-color="#0f172a" flood-opacity=".13"/></filter></defs>`;
+const flBadge=(x,y)=>`<g><circle cx="${x}" cy="${y}" r="9" fill="${FL_YOU}" stroke="#fff" stroke-width="2"/><path d="M${x-3.4},${y+3.4} l1,-3 l4.6,-4.6 l2,2 l-4.6,4.6 z" fill="#fff"/></g>`;
 // draw one chart in one format → {svg, box}
 function flRender(F,fmt,themeKey,sel,mk='flA'){
   const T=FL_THEMES[themeKey]||FL_THEMES.ink;let o=flArrowDef(T,mk),box;
-  const edgeSvg=(E,B)=>E.map(e=>{const d='M'+e.pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');const p0=e.pts[0],p1=e.pts[1]||p0;
+  const edgeSvg=(E,B)=>E.map(e=>{const d=e.curve||'M'+e.pts.map(p=>p[0].toFixed(1)+','+p[1].toFixed(1)).join(' L');const p0=e.pts[0],p1=e.pts[1]||p0;
     const lx=p0[0]+(p1[0]-p0[0])*.5,ly=p0[1]+(p1[1]-p0[1])*.5;const on=sel&&sel.e===e.i;
-    return`<g class="fl-e" data-e="${e.i}"><path d="${d}" fill="none" stroke="transparent" stroke-width="14"/><path d="${d}" fill="none" stroke="${on?T.acc:T.line}" stroke-width="${on?2.6:1.6}" ${e.back?'stroke-dasharray="6 4"':''} marker-end="url(#${mk})" stroke-linejoin="round"/>
-      ${e.l?`<g><rect x="${lx-e.l.length*3.6-6}" y="${ly-10}" width="${e.l.length*7.2+12}" height="19" rx="9.5" fill="${T.bg}" stroke="${on?T.acc:T.line}" stroke-width="1"/><text x="${lx}" y="${ly+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${T.text}" font-family="Inter,system-ui,sans-serif">${flEsc(e.l)}</text></g>`:''}</g>`;}).join('');
-  const nodeSvg=B=>[...B.values()].map(b=>`<g class="fl-n" data-n="${flEsc(b.id)}">${flShape(b,T,sel&&sel.n===b.id)}${flText(b,T)}</g>`).join('');
-  if(fmt==='classic'||fmt==='horizontal'||fmt==='swimlane'){
-    const L=flLayered(F,fmt==='swimlane'&&!(F.lanes&&F.lanes.length)?'classic':fmt);
+    const u=F.edges[e.i]&&F.edges[e.i].u,col=on?T.acc:u?FL_YOU:T.line;
+    return`<g class="fl-e" data-e="${e.i}"><path d="${d}" fill="none" stroke="transparent" stroke-width="14"/><path d="${d}" fill="none" stroke="${col}" stroke-width="${on?2.6:u?2.2:1.6}" ${e.back?'stroke-dasharray="6 4"':''} marker-end="url(#${mk}${u&&!on?'u':''})" stroke-linejoin="round" stroke-linecap="round"/>
+      ${e.l?`<g><rect x="${lx-e.l.length*3.6-6}" y="${ly-10}" width="${e.l.length*7.2+12}" height="19" rx="9.5" fill="${T.bg}" stroke="${col}" stroke-width="1"/><text x="${lx}" y="${ly+4}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${u?FL_YOU:T.text}" font-family="Inter,system-ui,sans-serif">${flEsc(e.l)}</text></g>`:''}</g>`;}).join('');
+  const nodeSvg=B=>[...B.values()].map(b=>`<g class="fl-n" data-n="${flEsc(b.id)}">${flShape(b,T,sel&&sel.n===b.id)}${flText(b,T)}${b.u?flBadge(b.x+b.w/2-(b.s==='decision'?b.w/4:4),b.y-b.h/2+(b.s==='decision'?b.h/4:4)):''}</g>`).join('');
+  const titleSvg=(x,y)=>`<text x="${x}" y="${y}" text-anchor="middle" font-size="17" font-weight="800" fill="${T.text}" font-family="Inter,system-ui,sans-serif">${flEsc(F.title||'')}</text>`;
+  if(fmt==='classic'||fmt==='horizontal'||fmt==='swimlane'||fmt==='tree'){
+    const L=flLayered(F,fmt==='tree'?'horizontal':fmt==='swimlane'&&!(F.lanes&&F.lanes.length)?'classic':fmt);
+    if(fmt==='tree'){L.B.forEach(b=>{if(b.s!=='decision'){b.tree=1;}});
+      L.E.forEach(e=>{const ed=F.edges[e.i],a=L.B.get(ed.a),b=L.B.get(ed.b);if(e.back)return;const x1=a.x+a.w/2,y1=a.y,x2=b.x-b.w/2,y2=b.y,mx=(x1+x2)/2;
+        e.curve=`M${x1},${y1} C${mx},${y1} ${mx},${y2} ${x2},${y2}`;e.pts=[[x1,y1],[mx,(y1+y2)/2]];});}
     const bs=[...L.B.values()];let x0=Math.min(...bs.map(b=>b.x-b.w/2)),x1=Math.max(...bs.map(b=>b.x+b.w/2)),y0=Math.min(...bs.map(b=>b.y-b.h/2)),y1=Math.max(...bs.map(b=>b.y+b.h/2));
     L.E.forEach(e=>e.pts.forEach(p=>{x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}));
     let lanes='';
@@ -3746,13 +3768,14 @@ function flRender(F,fmt,themeKey,sel,mk='flA'){
         names.forEach((nm,k)=>{lanes+=`<rect x="${x0-pad-110}" y="${lc[k]}" width="${x1-x0+2*pad+110}" height="${lw[k]}" fill="${k%2?T.bg:T.lane}" stroke="${T.line}" stroke-opacity=".25"/><text x="${x0-pad-100}" y="${lc[k]+lw[k]/2+5}" font-size="13" font-weight="750" fill="${T.sub}" font-family="Inter,system-ui,sans-serif">${flEsc(nm)}</text>`;});x0-=pad+110;x1+=pad;}
       else{const tot=lc[lc.length-1]+lw[lw.length-1];x0=Math.min(x0,0);x1=Math.max(x1,tot);
         names.forEach((nm,k)=>{lanes+=`<rect x="${lc[k]}" y="${y0-pad-34}" width="${lw[k]}" height="${y1-y0+2*pad+34}" fill="${k%2?T.bg:T.lane}" stroke="${T.line}" stroke-opacity=".25"/><text x="${lc[k]+lw[k]/2}" y="${y0-pad-12}" text-anchor="middle" font-size="13" font-weight="750" fill="${T.sub}" font-family="Inter,system-ui,sans-serif">${flEsc(nm)}</text>`;});y0-=pad+34;y1+=pad;}}
-    o+=lanes+edgeSvg(L.E,L.B)+nodeSvg(L.B);box={x:x0-24,y:y0-24,w:x1-x0+48,h:y1-y0+48};
+    if(fmt==='tree')L.B.forEach(b=>{if(b.tree)b.s2=b.s;});
+    o+=lanes+edgeSvg(L.E,L.B)+nodeSvg(L.B)+titleSvg((x0+x1)/2,y0-30);box={x:x0-24,y:y0-62,w:x1-x0+48,h:y1-y0+86};
   } else if(fmt==='steps'){
     const G=flGraph(F),W=460;let y=0,cards='',links='';const num=new Map(G.order.map((id,i)=>[id,i+1]));
     G.order.forEach((id,i)=>{const n=G.N.get(id),lines=flWrap(n.t,46),outs=G.out.get(id).map(j=>F.edges[j]),br=n.s==='decision'||outs.length>1||outs.some(e=>num.get(e.b)!==i+2);
-      const brTxt=br?outs.map(e=>`${e.l?e.l+' → ':'→ '}step ${num.get(e.b)}`).join('   ·   '):'',h=34+lines.length*18+(brTxt?22:0),f=T.fill[n.s],st=sel&&sel.n===id?T.acc:(T.stroke[n.s]||T.line);
+      const brTxt=br?outs.map(e=>`${e.l?e.l+' → ':'→ '}step ${num.get(e.b)}`).join('   ·   '):'',h=34+lines.length*18+(brTxt?22:0),f=T.fill[n.s],st=sel&&sel.n===id?T.acc:n.u?FL_YOU:(T.stroke[n.s]||T.line);
       const tag=(FL_SHAPES.find(s=>s[0]===(n.s==='end'?'start':n.s))||[,''])[1];
-      cards+=`<g class="fl-n" data-n="${flEsc(id)}"><rect x="0" y="${y}" width="${W}" height="${h}" rx="12" fill="${n.s==='start'||n.s==='end'?T.bg:f}" stroke="${st}" stroke-width="${sel&&sel.n===id?3:1.6}"/>
+      cards+=`<g class="fl-n" data-n="${flEsc(id)}"><rect x="0" y="${y}" width="${W}" height="${h}" rx="12" fill="${n.s==='start'||n.s==='end'?T.bg:f}" stroke="${st}" stroke-width="${sel&&sel.n===id?3:n.u?2.3:1.6}" filter="url(#flSh)"/>${n.u?flBadge(W-4,y+4):''}
         <circle cx="30" cy="${y+h/2}" r="15" fill="${T.stroke[n.s]||T.acc}"/><text x="30" y="${y+h/2+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Inter,system-ui,sans-serif">${i+1}</text>
         <text x="58" y="${y+19}" font-size="10.5" font-weight="700" fill="${T.sub}" letter-spacing=".06em" font-family="Inter,system-ui,sans-serif">${flEsc((n.lane?n.lane+' · ':'')+tag.toUpperCase())}</text>
         <text font-size="14" font-weight="600" fill="${T.text}" font-family="Inter,system-ui,sans-serif">${lines.map((l,k)=>`<tspan x="58" y="${y+38+k*18}">${flEsc(l)}</tspan>`).join('')}</text>
@@ -3762,15 +3785,30 @@ function flRender(F,fmt,themeKey,sel,mk='flA'){
     o+=links+cards;box={x:-20,y:-20,w:W+40,h:y+16};
   } else if(fmt==='timeline'){
     const G=flGraph(F),per=4,cw=176,ch=86,gx=14,gy=74;let s='';const num=new Map(G.order.map((id,i)=>[id,i+1]));
-    G.order.forEach((id,i)=>{const n=G.N.get(id),r=Math.floor(i/per),c=i%per,x=c*(cw+gx),y=r*(ch+gy),lines=flWrap(n.t,20).slice(0,3),st=sel&&sel.n===id?T.acc:(T.stroke[n.s]||T.line);
+    G.order.forEach((id,i)=>{const n=G.N.get(id),r=Math.floor(i/per),c=i%per,x=c*(cw+gx),y=r*(ch+gy),lines=flWrap(n.t,20).slice(0,3),st=sel&&sel.n===id?T.acc:n.u?FL_YOU:(T.stroke[n.s]||T.line);
       const f=n.s==='start'||n.s==='end'?T.fill.step:T.fill[n.s];
-      s+=`<g class="fl-n" data-n="${flEsc(id)}"><polygon points="${x},${y} ${x+cw-18},${y} ${x+cw},${y+ch/2} ${x+cw-18},${y+ch} ${x},${y+ch} ${x+(c?18:0)},${y+ch/2}" fill="${f}" stroke="${st}" stroke-width="${sel&&sel.n===id?3:1.6}" stroke-linejoin="round"/>
+      s+=`<g class="fl-n" data-n="${flEsc(id)}"><polygon points="${x},${y} ${x+cw-18},${y} ${x+cw},${y+ch/2} ${x+cw-18},${y+ch} ${x},${y+ch} ${x+(c?18:0)},${y+ch/2}" fill="${f}" stroke="${st}" stroke-width="${sel&&sel.n===id?3:n.u?2.3:1.6}" stroke-linejoin="round" filter="url(#flSh)"/>${n.u?flBadge(x+cw-26,y+6):''}
         <text x="${x+(c?26:12)}" y="${y+18}" font-size="11" font-weight="800" fill="${T.stroke[n.s]||T.acc}" font-family="Inter,system-ui,sans-serif">${String(i+1).padStart(2,'0')}${n.s==='decision'?' · ?':''}</text>
         <text font-size="12.5" font-weight="600" fill="${T.text}" font-family="Inter,system-ui,sans-serif">${lines.map((l,k)=>`<tspan x="${x+(c?26:12)}" y="${y+38+k*15}">${flEsc(l)}</tspan>`).join('')}</text></g>`;
       const outs=G.out.get(id).map(j=>F.edges[j]).filter(e=>num.get(e.b)!==i+2);
       if(outs.length)s+=`<text x="${x+(c?26:12)}" y="${y+ch+16}" font-size="11" font-weight="700" fill="${T.acc}" font-family="Inter,system-ui,sans-serif">${flEsc(outs.map(e=>`${e.l?e.l+' → ':'→ '}${num.get(e.b)}`).join(' · '))}</text>`;
       if(c===per-1&&i<G.order.length-1)s+=`<path d="M${x+cw/2},${y+ch} v${gy/2+6} H${cw/2} v${gy/2-14}" fill="none" stroke="${T.line}" stroke-width="1.6" stroke-dasharray="5 4" marker-end="url(#${mk})"/>`;});
     const rows=Math.ceil(G.order.length/per);o+=s;box={x:-20,y:-20,w:per*(cw+gx)+26,h:rows*(ch+gy)-gy+60};
+  } else if(fmt==='roadmap'){
+    // a winding road; each stop is a numbered marker with its card on alternating sides
+    const G=flGraph(F),n=G.order.length,gap=118,num=new Map(G.order.map((id,i)=>[id,i+1]));let road=`M0,-40`,cards='',marks='';
+    const P=G.order.map((id,i)=>[(i%2?1:-1)*46,i*gap]);road=`M0,-46 C0,-20 ${P[0][0]},${-gap/2+20} ${P[0][0]},0`;
+    for(let i=1;i<n;i++)road+=` C${P[i-1][0]},${P[i-1][1]+gap*.55} ${P[i][0]},${P[i][1]-gap*.55} ${P[i][0]},${P[i][1]}`;   // a smooth S between stops
+    road+=` C${P[n-1][0]},${P[n-1][1]+gap*.45} 0,${P[n-1][1]+30} 0,${P[n-1][1]+64}`;
+    G.order.forEach((id,i)=>{const nd=G.N.get(id),y=i*gap,x=(i%2?1:-1)*46,side=i%2?1:-1,lines=flWrap(nd.t,26).slice(0,3),cw=236,ch=30+lines.length*17,
+        cx=side>0?x+44:x-44-cw,cy=y-ch/2,st=sel&&sel.n===id?T.acc:nd.u?FL_YOU:(T.stroke[nd.s]||T.line),outs=G.out.get(id).map(j=>F.edges[j]).filter(e=>num.get(e.b)!==i+2);
+      marks+=`<circle cx="${x}" cy="${y}" r="17" fill="${nd.u?FL_YOU:T.stroke[nd.s]||T.acc}" stroke="#fff" stroke-width="3" filter="url(#flSh)"/><text x="${x}" y="${y+5}" text-anchor="middle" font-size="13" font-weight="800" fill="#fff" font-family="Inter,system-ui,sans-serif">${i+1}</text>
+        <line x1="${x+side*17}" y1="${y}" x2="${side>0?cx:cx+cw}" y2="${y}" stroke="${st}" stroke-width="1.4" stroke-dasharray="3 3"/>`;
+      cards+=`<g class="fl-n" data-n="${flEsc(id)}"><rect x="${cx}" y="${cy}" width="${cw}" height="${ch+(outs.length?16:0)}" rx="12" fill="${nd.s==='start'||nd.s==='end'?T.bg:T.fill[nd.s]}" stroke="${st}" stroke-width="${sel&&sel.n===id?3:nd.u?2.3:1.5}" filter="url(#flSh)"/>${nd.u?flBadge(cx+cw-4,cy+4):''}
+        <text font-size="13.5" font-weight="650" fill="${T.text}" font-family="Inter,system-ui,sans-serif">${lines.map((l,k)=>`<tspan x="${cx+14}" y="${cy+23+k*17}">${flEsc(l)}</tspan>`).join('')}</text>
+        ${outs.length?`<text x="${cx+14}" y="${cy+ch+8}" font-size="11.5" font-weight="700" fill="${T.acc}" font-family="Inter,system-ui,sans-serif">${flEsc(outs.map(e=>`${e.l?e.l+' → ':'→ '}${num.get(e.b)}`).join(' · '))}</text>`:''}</g>`;});
+    o+=`<path d="${road}" fill="none" stroke="${T.lane}" stroke-width="30" stroke-linecap="round"/><path d="${road}" fill="none" stroke="${T.line}" stroke-opacity=".35" stroke-width="2" stroke-dasharray="10 8"/>`+marks+cards+titleSvg(0,-70);
+    box={x:-340,y:-104,w:680,h:(n-1)*gap+210};
   } else {
     const G=flGraph(F),n=G.order.length,R=Math.max(170,n*44),B=new Map();
     G.order.forEach((id,i)=>{const a=-Math.PI/2+i/n*2*Math.PI,nd=G.N.get(id);B.set(id,{...nd,...flSize(nd),x:R*Math.cos(a),y:R*Math.sin(a),a});});
@@ -3791,7 +3829,7 @@ function flToText(F){
   return[`TITLE: ${F.title||'Flowchart'}`,F.lanes&&F.lanes.length?`LANES: ${F.lanes.join(' | ')}`:'','NODES:',
     ...F.nodes.map(n=>`${n.id} | ${n.s} | ${n.t}${n.lane?' | '+n.lane:''}`),'EDGES:',...F.edges.map(e=>`${e.a} > ${e.b}${e.l?' | '+e.l:''}`)].filter(Boolean).join('\n');
 }
-const flClean=F=>({id:F.id,title:F.title,format:F.format,theme:F.theme,...(F.lanes&&F.lanes.length?{lanes:F.lanes}:{}),nodes:F.nodes.map(n=>({id:n.id,s:n.s,t:n.t,...(n.lane?{lane:n.lane}:{})})),edges:F.edges.map(e=>({a:e.a,b:e.b,...(e.l?{l:e.l}:{})}))});
+const flClean=F=>({id:F.id,title:F.title,format:F.format,theme:F.theme,...(F.lanes&&F.lanes.length?{lanes:F.lanes}:{}),nodes:F.nodes.map(n=>({id:n.id,s:n.s,t:n.t,...(n.lane?{lane:n.lane}:{}),...(n.u?{u:1}:{})})),edges:F.edges.map(e=>({a:e.a,b:e.b,...(e.l?{l:e.l}:{}),...(e.u?{u:1}:{})}))});
 let flMk=0;
 function flCard(F,{full=false}={}){
   if(!F.format)F.format=flRecommend(F);if(!F.theme)F.theme='blue';
@@ -3811,7 +3849,7 @@ function flCard(F,{full=false}={}){
       <div class="fl-pop" data-pop hidden></div><div class="fl-hintbar" data-hint hidden></div></div>
     <form class="tt-ai fl-ai" data-ai><span class="tt-ai-ic">${ICO.sparkle}</span><input data-ask placeholder="Tell Zippy what to change, e.g. “add a step to check the password twice” or “make it 5 steps”" maxlength="400" aria-label="Change with AI"><button class="tt-ai-go" type="submit">Change</button></form>
     <div class="tt-ai-msg" data-msg></div>
-    <div class="mm-foot">Tap a box or arrow to edit it · switch formats and colours above · drag to move, + − to zoom</div>`;
+    <div class="mm-foot fl-foot"><span><i class="fl-you"></i>Your edits</span><span>Tap a box or arrow to edit · switch designs and colours above · drag to move, + − to zoom</span></div>`;
   const svg=el.querySelector('.fl-svg'),pop=el.querySelector('[data-pop]'),hint=el.querySelector('[data-hint]'),stage=el.querySelector('.fl-stage');
   const snap=()=>JSON.stringify({title:F.title,lanes:F.lanes,nodes:F.nodes,edges:F.edges});
   const commit=(fn)=>{undo.push(snap());if(undo.length>60)undo.shift();redo=[];fn();save();draw();};
@@ -3826,11 +3864,12 @@ function flCard(F,{full=false}={}){
     el.querySelectorAll('[data-f]').forEach(b=>b.classList.toggle('on',b.dataset.f===F.format));
     el.querySelectorAll('[data-th]').forEach(b=>b.classList.toggle('on',b.dataset.th===F.theme));
     el.querySelector('[data-title]').textContent=F.title||'Flowchart';
-    el.querySelector('[data-meta]').textContent=`${F.nodes.length} steps · ${(FL_FORMATS.find(f=>f[0]===F.format)||[,''])[1]}${F.format==='swimlane'&&!(F.lanes&&F.lanes.length)?' (add lanes to use)':''}`;
+    const mine=F.nodes.filter(n=>n.u).length+F.edges.filter(e=>e.u).length;
+    el.querySelector('[data-meta]').textContent=`${F.nodes.length} steps · ${(FL_FORMATS.find(f=>f[0]===F.format)||[,''])[1]}${F.format==='swimlane'&&!(F.lanes&&F.lanes.length)?' (add lanes to use)':''}${mine?` · ${mine} edit${mine>1?'s':''} by you`:''}`;
     el.querySelector('[data-undo]').disabled=!undo.length;el.querySelector('[data-redo]').disabled=!redo.length;
     if(first||refit)fit();
     svg.querySelectorAll('.fl-n').forEach(g=>g.addEventListener('click',ev=>{ev.stopPropagation();if(moved)return;const id=g.dataset.n;
-      if(connectFrom){const a=connectFrom;connectFrom=null;hint.hidden=true;if(a!==id&&!F.edges.some(e=>e.a===a&&e.b===id))commit(()=>F.edges.push({a,b:id}));return;}
+      if(connectFrom){const a=connectFrom;connectFrom=null;hint.hidden=true;if(a!==id&&!F.edges.some(e=>e.a===a&&e.b===id))commit(()=>F.edges.push({a,b:id,u:1}));return;}
       sel={n:id};draw();openNode(id,ev);}));
     svg.querySelectorAll('.fl-e').forEach(g=>g.addEventListener('click',ev=>{ev.stopPropagation();if(moved)return;sel={e:+g.dataset.e};draw();openEdge(+g.dataset.e,ev);}));
   }
@@ -3845,18 +3884,18 @@ function flCard(F,{full=false}={}){
       ${F.lanes&&F.lanes.length?`<label class="fl-lane">Lane <select data-lane>${F.lanes.map(l=>`<option ${n.lane===l?'selected':''}>${esc(l)}</option>`).join('')}</select></label>`:''}
       <div class="fl-acts"><button data-add>＋ Next step</button>${n.s==='decision'?'<button data-br>＋ Branch</button>':''}<button data-con>Connect to…</button><button data-del class="bad">Delete</button></div>`;
     place(ev);const ta=pop.querySelector('[data-t]');ta.focus();ta.select();
-    let typing=null;ta.oninput=()=>{if(!typing){undo.push(snap());redo=[];}clearTimeout(typing);typing=setTimeout(()=>typing=null,1200);n.t=ta.value.slice(0,90);save();draw();openKeep();};
+    let typing=null;ta.oninput=()=>{if(!typing){undo.push(snap());redo=[];}clearTimeout(typing);typing=setTimeout(()=>typing=null,1200);n.t=ta.value.slice(0,90);n.u=1;save();draw();openKeep();};
     const openKeep=()=>{pop.hidden=false;};
-    pop.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>commit(()=>{n.s=b.dataset.s==='start'&&F.edges.some(e=>e.a===n.id)===false&&F.edges.some(e=>e.b===n.id)?'end':b.dataset.s;openNode(id,ev);}));
-    pop.querySelector('[data-lane]')?.addEventListener('change',e=>commit(()=>{n.lane=e.target.value;}));
+    pop.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>commit(()=>{n.s=b.dataset.s==='start'&&F.edges.some(e=>e.a===n.id)===false&&F.edges.some(e=>e.b===n.id)?'end':b.dataset.s;n.u=1;openNode(id,ev);}));
+    pop.querySelector('[data-lane]')?.addEventListener('change',e=>commit(()=>{n.lane=e.target.value;n.u=1;}));
     pop.querySelector('[data-add]').onclick=()=>commit(()=>{const k=newId(),outs=F.edges.filter(e=>e.a===id);
-      F.nodes.splice(F.nodes.indexOf(n)+1,0,{id:k,s:'step',t:'New step',...(n.lane?{lane:n.lane}:{})});
-      if(n.s!=='decision'){outs.forEach(e=>e.a=k);}F.edges.push({a:id,b:k});sel={n:k};setTimeout(()=>{const g=svg.querySelector(`.fl-n[data-n="${k}"]`);if(g){const r=g.getBoundingClientRect();openNode(k,{clientX:r.left+r.width/2,clientY:r.bottom});}},30);});
+      F.nodes.splice(F.nodes.indexOf(n)+1,0,{id:k,s:'step',t:'New step',u:1,...(n.lane?{lane:n.lane}:{})});
+      if(n.s!=='decision'){outs.forEach(e=>e.a=k);}F.edges.push({a:id,b:k,u:1});sel={n:k};setTimeout(()=>{const g=svg.querySelector(`.fl-n[data-n="${k}"]`);if(g){const r=g.getBoundingClientRect();openNode(k,{clientX:r.left+r.width/2,clientY:r.bottom});}},30);});
     pop.querySelector('[data-br]')?.addEventListener('click',()=>commit(()=>{const k=newId(),used=F.edges.filter(e=>e.a===id).map(e=>(e.l||'').toLowerCase());
-      F.nodes.push({id:k,s:'step',t:'New step',...(n.lane?{lane:n.lane}:{})});F.edges.push({a:id,b:k,l:used.includes('yes')?(used.includes('no')?'Other':'No'):'Yes'});sel={n:k};}));
+      F.nodes.push({id:k,s:'step',t:'New step',u:1,...(n.lane?{lane:n.lane}:{})});F.edges.push({a:id,b:k,u:1,l:used.includes('yes')?(used.includes('no')?'Other':'No'):'Yes'});sel={n:k};}));
     pop.querySelector('[data-con]').onclick=()=>{connectFrom=id;pop.hidden=true;hint.hidden=false;hint.textContent='Now tap the box to connect to';};
     pop.querySelector('[data-del]').onclick=()=>commit(()=>{const ins=F.edges.filter(e=>e.b===id),outs=F.edges.filter(e=>e.a===id);
-      F.edges=F.edges.filter(e=>e.a!==id&&e.b!==id);if(ins.length===1&&outs.length===1&&ins[0].a!==outs[0].b)F.edges.push({a:ins[0].a,b:outs[0].b,...(ins[0].l?{l:ins[0].l}:{})});
+      F.edges=F.edges.filter(e=>e.a!==id&&e.b!==id);if(ins.length===1&&outs.length===1&&ins[0].a!==outs[0].b)F.edges.push({a:ins[0].a,b:outs[0].b,u:1,...(ins[0].l?{l:ins[0].l}:{})});
       F.nodes=F.nodes.filter(x=>x.id!==id);sel=null;pop.hidden=true;});
   }
   function openEdge(i,ev){
@@ -3864,8 +3903,8 @@ function flCard(F,{full=false}={}){
     pop.innerHTML=`<input data-l value="${esc(e.l||'')}" placeholder="Label, e.g. Yes" maxlength="24" aria-label="Arrow label">
       <div class="fl-acts"><button data-rev>Reverse</button><button data-del class="bad">Delete arrow</button></div>`;
     place(ev);const inp=pop.querySelector('[data-l]');inp.focus();
-    let typing=null;inp.oninput=()=>{if(!typing){undo.push(snap());redo=[];}clearTimeout(typing);typing=setTimeout(()=>typing=null,1200);e.l=inp.value.trim();if(!e.l)delete e.l;save();draw();pop.hidden=false;};
-    pop.querySelector('[data-rev]').onclick=()=>commit(()=>{[e.a,e.b]=[e.b,e.a];});
+    let typing=null;inp.oninput=()=>{if(!typing){undo.push(snap());redo=[];}clearTimeout(typing);typing=setTimeout(()=>typing=null,1200);e.l=inp.value.trim();if(!e.l)delete e.l;e.u=1;save();draw();pop.hidden=false;};
+    pop.querySelector('[data-rev]').onclick=()=>commit(()=>{[e.a,e.b]=[e.b,e.a];e.u=1;});
     pop.querySelector('[data-del]').onclick=()=>commit(()=>{F.edges.splice(i,1);sel=null;pop.hidden=true;});
   }
   el.querySelectorAll('[data-f]').forEach(b=>b.onclick=()=>{F.format=b.dataset.f;sel=null;pop.hidden=true;save();draw(true);});
@@ -3891,7 +3930,9 @@ function flCard(F,{full=false}={}){
     const f=ev.currentTarget,msg=el.querySelector('[data-msg]');f.classList.add('busy');f.querySelector('button').disabled=true;msg.className='tt-ai-msg';msg.textContent='Changing your flowchart…';
     try{const r=await fetch(`${BACKEND}/flowchart`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({prompt:q,current:flToText(F),language:getLang().name||'English'})});
       const j=await r.json();if(!r.ok||!j.nodes||!j.nodes.length)throw 0;Usage.bump&&Usage.bump('ai');
-      commit(()=>{F.title=j.title||F.title;F.nodes=j.nodes;F.edges=j.edges||[];F.lanes=j.lanes;if(j.format)F.format=j.format;if(j.theme)F.theme=j.theme;if(F.format==='swimlane'&&!(F.lanes&&F.lanes.length))F.format='classic';sel=null;});
+      commit(()=>{const was=new Map(F.nodes.map(n=>[n.id,n])),wasE=new Set(F.edges.filter(e=>e.u).map(e=>e.a+'>'+e.b));
+        j.nodes.forEach(n=>{const o=was.get(n.id);if(o&&o.u&&o.t===n.t)n.u=1;});(j.edges||[]).forEach(e=>{if(wasE.has(e.a+'>'+e.b))e.u=1;});
+        F.title=j.title||F.title;F.nodes=j.nodes;F.edges=j.edges||[];F.lanes=j.lanes;if(j.format)F.format=j.format;if(j.theme)F.theme=j.theme;if(F.format==='swimlane'&&!(F.lanes&&F.lanes.length))F.format='classic';sel=null;});
       draw(true);inp.value='';msg.textContent='Done. Tap Undo to go back.';setTimeout(()=>{if(msg.textContent.startsWith('Done'))msg.textContent='';},4000);}
     catch{msg.className='tt-ai-msg bad';msg.textContent=tt('tt_ai_fail');}
     finally{f.classList.remove('busy');f.querySelector('button').disabled=false;}};
@@ -4254,10 +4295,11 @@ class SceneCard{
         <div style="min-width:0;flex:1"><div class="qz-title">${esc(sc.title)}</div><div class="qz-meta">${esc(tt('sc_meta',{n:sc.steps.length}))}</div></div></div>
       ${fig?`<div class="sc-stage${fig.sim?' sim':''}"><svg class="sc-fig" viewBox="0 0 ${fig.W} ${fig.H}" role="img" aria-label="${esc(sc.title)}">${fig.svg}<g data-ink></g>
           <g class="sc-ptr" data-ptr style="opacity:0"><g class="ptr-in"><path class="p-shaft" d="M-78,-34 C-52,-34 -26,-15 -9,-3.4"/><path class="p-head" d="M0,0 L-13.3,1.4 L-9.1,-9.8 Z"/></g></g></svg>
-          ${fig.sim?'<div class="sim-read" data-read></div>':''}<div class="sc-cap" data-cap></div></div>${fig.sim&&(sc.sim.plots||[]).length?'<div class="sc-plots" data-plots></div>':''}`:''}
+          ${fig.sim?'<div class="sim-read" data-read></div><div class="sc-calc" data-calc hidden></div>':''}<div class="sc-cap" data-cap></div></div>${fig.sim&&(sc.sim.plots||[]).length?'<div class="sc-plots" data-plots></div>':''}`:''}
       <div class="sc-board">${sc.board.map((l,i)=>`<div class="sc-row" data-id="L${i+1}"><span class="sc-ln">${i+1}</span><div class="sc-tex">${scTex(l)}</div></div>`).join('')}</div>
       ${sc.answer?`<div class="sc-ans"><span>${esc(tt('sc_answer'))}</span>${richText(/\\|\^|_/.test(sc.answer)&&!/\$/.test(sc.answer)?'$'+sc.answer+'$':sc.answer)}</div>`:''}
       <ol class="sc-steps">${sc.steps.map((s,i)=>`<li data-i="${i}" tabindex="0"><span class="sc-sn">${i+1}</span><span>${richText(s.say)}</span></li>`).join('')}</ol>
+      ${sc.explain?`<div class="sc-ex"><div class="sc-ex-h">Explanation</div><div class="sc-ex-b" data-ex></div></div>`:''}
       ${sc.solution?`<details class="sc-sol"><summary>${esc(tt('sc_full_sol'))}</summary><div class="sc-sol-b"></div></details>`:''}
       <div class="sc-bar"><button class="sc-play" data-play><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><span>${esc(tt('sc_play'))}</span></button>
         <div class="sc-prog"><span data-prog></span></div><span class="sc-count" data-count>0 / ${sc.steps.length}</span></div>`;
@@ -4265,6 +4307,7 @@ class SceneCard{
     this.full=fig?{x:0,y:0,w:fig.W,h:fig.H}:null;this.view=this.full&&{...this.full};
     this.model=sc.sim?sc.sim.model:sc.graph?'graph':sc.geometry?'geometry':'board';
     if(fig&&fig.ctx)this.ga=new GraphAnim(this,fig.ctx);
+    const exb=el.querySelector('[data-ex]');if(exb){const put=()=>{exb.innerHTML=rdMd(sc.explain);};put();if(typeof katex==='undefined'){let n=0;const w=setInterval(()=>{if(typeof katex!=='undefined'||++n>40){clearInterval(w);put();}},250);}}
     const sol=el.querySelector('.sc-sol');if(sol)sol.addEventListener('toggle',()=>{if(sol.open)sol.querySelector('.sc-sol-b').innerHTML=rdMd(sc.solution);});
     if(sc.sim){const rd=el.querySelector('[data-read]'),make=()=>{this.simv=new SimView(this.svg,sc.sim,t=>{rd.textContent=t;});
         const ph=el.querySelector('[data-plots]');if(ph&&!this.simv.optics){this.simv.plots=new SimPlots(ph,sc.sim.plots);this.simv.render();}
@@ -4315,12 +4358,34 @@ class SceneCard{
     this.ptr.style.transition=instant?'none':'transform .6s cubic-bezier(.2,.8,.2,1),opacity .3s';
     this.ptr.style.transform=`translate(${x}px,${cy}px) scale(${fromLeft?k:-k},${k})`;
   }
+  ringGeo(b){const v=this.cur||this.view,sw=Math.max(1.6,v.w/230),pad=Math.max(8,v.w*.02),rx=Math.min(b.w/2+pad,v.w/2-6),ry=Math.min(b.h/2+pad,v.h/2-6);
+    return{sw,d:scPenPath(b.x+b.w/2,b.y+b.h/2,Math.max(12,rx),Math.max(12,ry))};}
   ring(id){
-    if(!this.ink)return;this.ink.innerHTML='';const b=this.boxOf(id);if(!b)return;
+    if(!this.ink)return;this.ink.innerHTML='';this.ringId=null;const b=this.boxOf(id);if(!b)return;
     const v=this.view,sw=Math.max(1.6,v.w/230),pad=Math.max(8,v.w*.02),rx=Math.min(b.w/2+pad,v.w/2-6),ry=Math.min(b.h/2+pad,v.h/2-6);
     const cx=Math.max(v.x+rx+4,Math.min(v.x+v.w-rx-4,b.x+b.w/2)),cy=Math.max(v.y+ry+4,Math.min(v.y+v.h-ry-4,b.y+b.h/2));
-    this.ink.innerHTML=`<path class="sc-ink" d="${scPenPath(cx,cy,Math.max(12,rx),Math.max(12,ry))}" pathLength="1" stroke-width="${sw}"/>`;
+    this.ink.innerHTML=`<path class="sc-ink" d="${scPenPath(cx,cy,Math.max(12,rx),Math.max(12,ry))}" pathLength="1" stroke-width="${sw}"/>`;this.ringId=id;
   }
+  // a worked formula beside the motion; its value comes live from the simulation, so it is always right
+  showCalc(list){const box=this.el.querySelector('[data-calc]');if(!box)return;
+    const L=(list||[]).filter(c=>c&&c.f).slice(0,3);this.calc=L.length?L:null;
+    if(!L.length){box.hidden=true;return;}
+    box.innerHTML=L.map((c,i)=>`<div class="scc-row"><span class="scc-f">${scTex(c.f)}</span>${c.q?`<span class="scc-eq">=</span><b data-cv="${i}">…</b>${c.u?`<span class="scc-u">${esc(c.u)}</span>`:''}`:''}</div>`).join('');
+    box.hidden=false;box.classList.remove('pop');void box.offsetWidth;box.classList.add('pop');this.calcTick();}
+  calcTick(){if(!this.calc||!this.simv)return;const Q=SIM_Q[this.simv.spec.model];if(!Q)return;let q;try{q=Q(this.simv.s);}catch{return;}
+    this.calc.forEach((c,i)=>{const el=this.el.querySelector(`[data-cv="${i}"]`);if(!el||!c.q)return;const v=q[c.q];
+      el.textContent=typeof v==='number'&&isFinite(v)?(Math.abs(v)<5e-4?'0':scNice(+v.toPrecision(Math.abs(v)>=100?4:3))):'—';});}
+  // while the simulation moves, the circle and the red pointer move with the part they mark
+  track(){cancelAnimationFrame(this.traf);let out=false;
+    const tick=()=>{if(!this.playing){this.traf=0;return;}const sv=this.simv;
+      if(this.calc)this.calcTick();
+      if(sv&&sv.running&&!sv.optics){
+        if(this.ptrId&&this.ptr&&this.ptr.style.opacity!=='0')this.placePtr(true);
+        const p=this.ringId&&this.ink&&this.ink.querySelector('.sc-ink');
+        if(p){const b=this.boxOf(this.ringId);if(b){const g=this.ringGeo(b);p.setAttribute('d',g.d);p.classList.add('live');
+          const v=this.cur;if(v&&this.full&&!this.following&&(b.x<v.x||b.y<v.y||b.x+b.w>v.x+v.w||b.y+b.h>v.y+v.h)){if(!out){out=true;this.setView(this.full,700);}}else out=false;}}}
+      this.traf=requestAnimationFrame(tick);};
+    this.traf=requestAnimationFrame(tick);}
   highlight(id){
     this.svg&&this.svg.querySelectorAll('.is-focus').forEach(x=>x.classList.remove('is-focus'));
     if(this.simv){this.simv.hl=id;if(!this.simv.optics)this.simv.render();}
@@ -4336,7 +4401,7 @@ class SceneCard{
       this.fraf=requestAnimationFrame(tick);};
     this.fraf=requestAnimationFrame(tick);
   }
-  zoomOut(){this.follow(null);if(this.ink)this.ink.innerHTML='';this.pointAt(null);this.highlight(null);if(this.full)this.setView(this.full,800);}
+  zoomOut(){this.follow(null);this.ringId=null;if(this.ink)this.ink.innerHTML='';this.pointAt(null);this.highlight(null);if(this.full)this.setView(this.full,800);}
   // focus a part: the scene is still → zoom in, circle, point. still moving → follow it and point.
   focusPart(id){
     if(!id){this.zoomOut();return;}
@@ -4396,7 +4461,7 @@ class SceneCard{
     else if(a.do==='play'||a.do==='slow'||(info.resume&&!sv.running)){this.atEv=null;sv.setVectors(a.vectors||this.sc.sim.vectors||['v']);sv.play(a.do==='slow'?(a.rate||.3):(a.rate||1));this.zoomOut();}
   }
   async play(from){
-    this.stop(true);this.playing=true;this.el.classList.add('playing');
+    this.stop(true);this.playing=true;this.el.classList.add('playing');this.track();
     const my=this.run=(this.run||0)+1;
     const btn=this.el.querySelector('[data-play]');btn.querySelector('span').textContent=tt('sc_stop');btn.querySelector('svg').innerHTML='<rect x="6" y="5" width="4" height="14"/><rect x="14" y="5" width="4" height="14"/>';
     if(this.ready){await this.ready;if(my!==this.run)return;}
@@ -4455,7 +4520,7 @@ class SceneCard{
             m.target=kind?(body&&this.svg.querySelector(`[data-id="${kind}_${body}"]`)?`${kind}_${body}`:(this.svg.querySelector(`[data-id^="${kind}_"],[data-id="${kind}"]`)?.dataset.id||null)):body;
             if(kind&&!this.simv.vecs.has(kind)&&!m.target){this.simv.vecs.add(kind);this.simv.render();m.target=this.svg.querySelector(`[data-id^="${kind}_"]`)?.dataset.id||null;}}}
         if(this.cap){this.cap.textContent=scPlain(seg.t);this.cap.classList.add('on');}
-        if(m.first){this.startStep(m.k,infos[m.k],my);
+        if(m.first){this.startStep(m.k,infos[m.k],my);this.showCalc(this.sc.steps[m.k].calc);
           if(this.ga){const st=this.sc.steps[m.k];this.ga.run(st,Math.min(9000,Math.max(1600,scPlain(st.say).length*62)),m.k===0);}}
         const inf=infos[m.k];
         if(inf.ev&&inf.gateAt!=null&&i<inf.gateAt){if(m.target&&!['bob','mass','ball','block'].includes(m.target))this.pointAt(m.target);return;}   // still approaching
@@ -5735,10 +5800,12 @@ SIM_MODELS.thermo={
 
 // ── what each simulation can plot over time ──
 const SIM_Q={
-  pendulum:s=>({theta:s.th*180/Math.PI,omega:s.w,v:s.L*s.w,a:Math.hypot(s.g*Math.sin(s.th),s.L*s.w*s.w),x:s.L*Math.sin(s.th)}),
-  spring:s=>({x:s.x,v:s.v,a:-s.k*s.x/s.m,F:-s.k*s.x}),
-  projectile:s=>{const x=s.vx*s.t,y=s.h0+s.vy0*s.t-s.g*s.t*s.t/2,vy=s.vy0-s.g*s.t;return{x,y,vx:s.vx,vy,v:Math.hypot(s.vx,vy)};},
-  incline:s=>({s:s.s,v:s.a*s.t,a:s.a}),
+  pendulum:s=>{const v=s.L*s.w,h=s.L*(1-Math.cos(s.th)),KE=.5*s.m*v*v,PE=s.m*s.g*h;
+    return{theta:s.th*180/Math.PI,omega:s.w,v,speed:Math.abs(v),a:Math.hypot(s.g*Math.sin(s.th),s.L*s.w*s.w),at:s.g*Math.sin(s.th),ac:s.L*s.w*s.w,x:s.L*Math.sin(s.th),h,
+      T:s.m*(s.g*Math.cos(s.th)+s.L*s.w*s.w),KE,PE,E:KE+PE,period:2*Math.PI*Math.sqrt(s.L/s.g)};},
+  spring:s=>({x:s.x,v:s.v,speed:Math.abs(s.v),a:-s.k*s.x/s.m,F:-s.k*s.x,KE:.5*s.m*s.v*s.v,PE:.5*s.k*s.x*s.x,E:.5*s.m*s.v*s.v+.5*s.k*s.x*s.x,t:s.t,period:2*Math.PI/s.om}),
+  projectile:s=>{const x=s.vx*s.t,y=s.h0+s.vy0*s.t-s.g*s.t*s.t/2,vy=s.vy0-s.g*s.t;return{x,y,h:y,t:s.t,vx:s.vx,vy,v:Math.hypot(s.vx,vy)};},
+  incline:s=>({s:s.s,v:s.a*s.t,a:s.a,t:s.t}),
   circular:s=>({angle:(s.ph*180/Math.PI)%360,v:s.v,ac:s.v*s.v/s.r}),
   system:s=>{const o={},S=s.S;for(const id of S.order){const b=S.bodies[id].body,p=b.getPosition(),v=b.getLinearVelocity(),B=S.bodies[id];
       Object.assign(o,{['x_'+id]:p.x,['y_'+id]:p.y,['vx_'+id]:v.x,['vy_'+id]:v.y,['v_'+id]:Math.hypot(v.x,v.y),['a_'+id]:Math.hypot(B.a.x,B.a.y),['w_'+id]:b.getAngularVelocity()});}
@@ -6006,6 +6073,11 @@ const MathSpeech=(()=>{
   return{conv,text,chem};
 })();
 
+// physics symbols the voice would misread: "mg" is mass × g (not milligram) unless it follows a number ("5 mg" stays milligrams)
+function saySym(t){
+  return String(t||'').replace(/\b(\d+(?:\.\d+)?\s*)?mg(h|L|l|r|sin|cos|tan)?(?![A-Za-z])/g,(m,num,suf)=>num&&!suf&&!/^\d$/.test(num)?m:`${num?num.trim()+' ':''}m g${suf?' '+suf:''}`)
+    .replace(/\bmv(²|\^2)/g,'m v squared').replace(/\bmω²r\b/g,'m omega squared r').replace(/\bmv\b/g,'m v');
+}
 const SpeechPlan=(()=>{
   const MOODS=[
     ['sad',  /\b(sad|sadly|cried|cry|crying|tears?|lonely|alone|died|dead|death|lost|sorry|miss(ed)?|grief|heartbroken|wept|sorrow|unhappy|gloomy|silent(ly)?|goodbye|farewell)\b/i, {r:.88,p:.94,v:.85}],
@@ -6084,6 +6156,7 @@ const Voice=(()=>{
     return{lang:l.voiceLang,gender:S.voiceGender||'male',rate:Math.round(r*100)/100,pitch:Math.round(p*100)/100};}
   const sleep=(ms,my)=>new Promise(r=>setTimeout(()=>r(my===token),ms));
   async function fetchChunk(text,o,timeout){
+    text=saySym(text);
     const key=JSON.stringify([text,o]);
     if(cache.has(key))return cache.get(key);
     const p=(async()=>{
