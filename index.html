@@ -1384,6 +1384,8 @@ body.studio-open{overflow:hidden}
 .sc-ex-b{font-size:.92rem;line-height:1.7;color:var(--txt);overflow-x:auto}.sc-ex-b p{margin:.5em 0}.sc-ex-b strong{color:var(--txt)}
 .sc-ex-b p:has(> strong:first-child){padding-left:10px;border-left:3px solid color-mix(in srgb,var(--acc) 35%,transparent)}
 .sc-ink.live{stroke-dashoffset:0!important;animation:none!important}
+.sc-ink.sc-mark{stroke:#e11d48;opacity:.9;stroke-dasharray:1;filter:drop-shadow(0 0 2px rgba(225,29,72,.35))}
+svg.sv-u .sv.is-focus{filter:drop-shadow(0 0 3px rgba(225,29,72,.45))}svg.sv-u .sv-mass.is-focus,svg.sv-u .sv-bob.is-focus{stroke:#e11d48;stroke-width:2.6}
 .flc{border:1px solid var(--bdr);border-radius:16px;background:var(--surf);overflow:hidden;width:100%}
 .flc .mm-head{border-bottom:1px solid var(--bdr)}
 .fl-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 12px;border-bottom:1px solid var(--bdr)}
@@ -1436,6 +1438,16 @@ body.studio-open{overflow:hidden}
 .ch-mu text,.ch-tag text{font-size:12px;font-weight:700;fill:var(--txt);paint-order:stroke;stroke:var(--surf2);stroke-width:3.5px}
 .ch-cap{font-size:12.5px;font-weight:700;fill:var(--txt2)}
 .ch-ring polyline{fill:none;stroke:var(--txt);stroke-width:2.6}
+.qm-cloud path{fill:none;stroke:#2563eb;stroke-linecap:round;opacity:.55}.qm-nuc circle{fill:#dc2626;stroke:#fff;stroke-width:1.5}.qm-nuc text,.qm-count,.qm-bohr text{font-size:11.5px;font-weight:650;fill:var(--txt2)}
+.qm-latest circle{fill:#f59e0b;stroke:#fff;stroke-width:1.2}.qm-latest .ring{fill:none;stroke:#f59e0b;stroke-width:1.6;opacity:.7}
+.qm-bohr circle{fill:none;stroke:#7c3aed;stroke-width:1.6;stroke-dasharray:6 5}.qm-bohr text{fill:#6d28d9}.qm-node{fill:none;stroke:var(--dim);stroke-width:1.3;stroke-dasharray:3 4}
+.qm-plot .ax{stroke:var(--txt2);stroke-width:1.2}.qm-plot .bar{fill:#93c5fd;opacity:.7}.qm-plot .curve{fill:none;stroke:#1d4ed8;stroke-width:2.2}.qm-plot .mp{stroke:#dc2626;stroke-width:1.4;stroke-dasharray:4 3}
+.qm-plot .mpt{font-size:11px;font-weight:700;fill:#b91c1c}.qm-plot .lab{font-size:10.5px;fill:var(--dim)}.qm-plot .nd{fill:var(--surf);stroke:var(--txt2)}.qm-plot .ndt{font-size:9.5px;fill:var(--dim)}
+.qm-wave .den{fill:#93c5fd;opacity:.45;stroke:#2563eb;stroke-width:1.6}.qm-wave .re{fill:none;stroke:#1d4ed8;stroke-width:1.6;opacity:.85}.qm-wave.p .den{fill:#fdba74;stroke:#ea580c}
+.qm-ax{stroke:var(--txt2);stroke-width:1.2}.qm-axl{font-size:11px;font-weight:650;fill:var(--txt2)}
+.qm-band rect{fill:rgba(37,99,235,.08);stroke:#2563eb;stroke-dasharray:4 3}.qm-band.p rect{fill:rgba(234,88,12,.08);stroke:#ea580c}.qm-band text{font-size:12px;font-weight:750;fill:#1d4ed8}.qm-band.p text{fill:#c2410c}
+.qm-prod rect{fill:var(--surf);stroke:#16a34a}.qm-prod text{font-size:12.5px;font-weight:750;fill:#15803d}
+.ch-grp circle{fill:transparent;stroke:none}.ch-grp.is-focus circle{fill:rgba(225,29,72,.13);stroke:rgba(225,29,72,.55);stroke-width:1.4}
 .ch-pi polyline{fill:none;stroke:#60a5fa;stroke-opacity:.32;stroke-linecap:round}
 .ch-orb ellipse,.ch-orb circle{stroke-width:1.2;fill-opacity:.55}.ch-orb.pos ellipse,.ch-orb.pos circle{fill:#60a5fa;stroke:#2563eb}.ch-orb.neg ellipse,.ch-orb.neg polyline{fill:#fdba74;stroke:#ea580c}
 .ch-orb.neg polyline{stroke-opacity:.6}
@@ -4308,6 +4320,12 @@ const scTex=t=>{t=String(t).trim();
   try{return katex.renderToString(t,{displayMode:true,throwOnError:true,trust:false});}catch{return `<span class="sc-tex-txt">${scTexPlain(t)}</span>`;}};
 // ── the director: what to slow down for, and what to point at, from the words being spoken ──
 const SC_CUES={
+  quantum:{ev:[[/\b(squeez\w*|narrow\w*|more precise\w*|pin(ned)? down|localis\w*|localiz\w*)\b/i,'narrow'],[/\b(spreads? out|wide|widen\w*|broad\w*)\b/i,'wide'],[/\b(after (many|thousands)|builds? up|fills? (in|up)|cloud (forms|appears))\b/i,'built']],
+    tg:[[/\b(nucleus|proton)\b/i,'nucleus'],[/\b(most probable|most likely|maximum probability|peak)\b/i,'rmp'],[/\b(radial|graph|histogram|probability (curve|distribution))\b/i,'plot'],
+      [/\b(bohr|orbit)\b/i,'bohr'],[/\b(node|nodal)\b/i,'node'],[/\b(each dot|one measurement|single measurement|measured|detect\w*|found at)\b/i,'latest'],
+      [/\b(cloud|electron density|probability density|orbital)\b/i,'cloud'],[/\b(position|Δx|delta x)\b/i,'dx'],[/\b(momentum|Δp|delta p)\b/i,'dp'],
+      [/\b(product|h ?bar|ħ|h\/4π|heisenberg|uncertainty principle)\b/i,'product'],[/\b(wave|ψ|psi|wavefunction|wave function)\b/i,'wave']],
+    move:/\b(more|keep|again|continue|builds?|grows?|appear)\b/i},
   pendulum:{ev:[[/\b(at|reaches?|reaching|near|to|on) (the )?(very )?(top|highest point|highest position|extreme( position)?|turning point|end of (its|the) swing)\b|\b(momentar\w*|comes? to (a )?(rest|stop)|instantaneously at rest|velocity (is|becomes) (exactly |also )?zero|speed (is|becomes) (exactly |also )?zero|zero (velocity|speed)|stops? for a moment|no (velocity|speed))\b/i,'extreme'],[/\b(at|reaches?|reaching|passes?( through)?|through|crosses) (the )?(bottom|lowest point|mean position|middle|equilibrium( position)?)\b|\b(fastest|maximum (speed|velocity))\b/i,'mean']],
     tg:[[/\b(electric (force|field)|q ?E|pseudo[- ]?force|field)\b/i,'qE'],[/\b(effective (gravity|g|weight)|g ?eff\w*|net (constant )?force|resultant of)\b/i,'geff'],[/\b(equilibrium (position|line)?|tilt\w*|angle)\b/i,'mean'],
       [/\b(mg ?sin|sin ?θ|sin ?theta|component|restoring|pulls? (it )?back|back towards)\b/i,'mgsin'],[/\b(mg ?cos|cos ?θ)\b/i,'mgcos'],[/\b(tension)\b/i,'T'],
@@ -4407,6 +4425,7 @@ class SceneCard{
         const ph=el.querySelector('[data-plots]');if(ph&&!this.simv.optics){this.simv.plots=new SimPlots(ph,sc.sim.plots);this.simv.render();}
         this.simv.play(1);if(sc.sim.model==='space'||sc.sim.model==='molecule')this.orbit();this.autoFit();};
       if(sc.sim.model==='system'&&!window.planck){rd.textContent=tt('sc_loading_phys');this.ready=loadScriptOnce(PLANCK_URL).then(make).catch(()=>{rd.textContent=tt('sc_phys_fail');});}
+      else if(sc.sim.model==='molecule'&&sc.sim.molecule&&sc.sim.molecule.mode==='organic'&&typeof SmilesDrawer==='undefined'){rd.textContent='Building the molecule…';this.ready=loadScriptOnce(SMILES_URL).then(make).catch(()=>{rd.textContent='Could not load the structure drawer — check the connection.';});}
       else make();}
     el.querySelector('[data-play]').onclick=()=>this.playing?this.stop():this.play(0);
     el.querySelectorAll('.sc-steps li').forEach(li=>{const go=()=>this.play(+li.dataset.i);li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter')go();};});
@@ -4467,7 +4486,7 @@ class SceneCard{
   // ── pointer ──
   pointAt(id){
     this.ptrId=id;if(!this.ptr)return;
-    if(!id){this.ptr.style.opacity=0;return;}
+    if(!id||(this.simv&&!this.simv.optics)){this.ptr.style.opacity=0;return;}
     this.ptr.style.opacity=1;this.placePtr(false);
   }
   placePtr(instant){
@@ -4480,11 +4499,21 @@ class SceneCard{
     this.ptr.style.transition=instant?'none':'transform .6s cubic-bezier(.2,.8,.2,1),opacity .3s';
     this.ptr.style.transform=`translate(${x}px,${cy}px) scale(${fromLeft?k:-k},${k})`;
   }
-  ringGeo(b){const v=this.cur||this.view,sw=Math.max(1.6,v.w/230),pad=Math.max(6,v.w*.016),wide=b.w>b.h*2.2,rx=Math.min(b.w/2+pad,v.w*(wide?.45:.15)),ry=Math.min(b.h/2+pad,v.h*.2);
+  ringGeo(b){const v=this.cur||this.view,sw=Math.max(1.4,v.w/300),pad=Math.max(3,v.w*.008);
+    if(this.simv&&!this.simv.optics)return{sw,d:scRoundRect(b.x-pad,b.y-pad,b.w+2*pad,b.h+2*pad,Math.min(8,v.w*.012,(b.h+2*pad)/2))};
+    const wide=b.w>b.h*2.2,rx=Math.min(b.w/2+pad*2,v.w*(wide?.45:.15)),ry=Math.min(b.h/2+pad*2,v.h*.2);
     return{sw,d:scPenPath(b.x+b.w/2,b.y+b.h/2,Math.max(12,rx),Math.max(12,ry))};}
+  markBox(id){        // exactly the part: for an arrow, its shaft and head; for a body, its outline
+    if(!this.svg||!id)return null;const els=[...this.svg.querySelectorAll(`[data-id="${CSS.escape(id)}"]`)].filter(e=>!e.closest('[data-ink]'));if(!els.length)return this.boxOf(id);
+    let b=null;const add=r=>{if(!r||r.width+r.height<1)return;b=b?{x:Math.min(b.x,r.x),y:Math.min(b.y,r.y),w:Math.max(b.x+b.w,r.x+r.width)-Math.min(b.x,r.x),h:Math.max(b.y+b.h,r.y+r.height)-Math.min(b.y,r.y)}:{x:r.x,y:r.y,w:r.width,h:r.height};};
+    for(const e of els){if(e.matches('g.sv')){e.querySelectorAll('line:not(.sv-halo),path').forEach(q=>{try{add(q.getBBox());}catch{}});if(!e.querySelector('line,path'))e.querySelectorAll('text').forEach(q=>{try{add(q.getBBox());}catch{}});}
+      else if(e.closest('[transform]')&&e.closest('[transform]')!==this.svg)return this.boxOf(id);else{try{add(e.getBBox());}catch{}}}
+    return b||this.boxOf(id);}
   ring(id){
-    if(!this.ink)return;this.ink.innerHTML='';this.ringId=null;const b=this.boxOf(id);if(!b)return;
-    const v=this.view,sw=Math.max(1.6,v.w/230),pad=Math.max(6,v.w*.016),wide=b.w>b.h*2.2,rx=Math.min(b.w/2+pad,v.w*(wide?.45:.15)),ry=Math.min(b.h/2+pad,v.h*.2);   // long arrows get a long rounded outline
+    if(!this.ink)return;this.ink.innerHTML='';this.ringId=null;const sim=this.simv&&!this.simv.optics,b=sim?this.markBox(id):this.boxOf(id);if(!b)return;
+    const v=this.cur||this.view;if(sim&&(b.w>v.w*.7||b.h>v.h*.7))return;                 // too big to mark: the glow on the part says it
+    if(sim){const g=this.ringGeo(b);this.ink.innerHTML=`<path class="sc-ink sc-mark" d="${g.d}" pathLength="1" stroke-width="${g.sw}"/>`;this.ringId=id;return;}
+    const sw=Math.max(1.6,v.w/230),pad=Math.max(6,v.w*.016),wide=b.w>b.h*2.2,rx=Math.min(b.w/2+pad,v.w*(wide?.45:.15)),ry=Math.min(b.h/2+pad,v.h*.2);   // long arrows get a long rounded outline
     const cx=Math.max(v.x+rx+4,Math.min(v.x+v.w-rx-4,b.x+b.w/2)),cy=Math.max(v.y+ry+4,Math.min(v.y+v.h-ry-4,b.y+b.h/2));
     this.ink.innerHTML=`<path class="sc-ink" d="${scPenPath(cx,cy,Math.max(12,rx),Math.max(12,ry))}" pathLength="1" stroke-width="${sw}"/>`;this.ringId=id;
   }
@@ -4507,7 +4536,7 @@ class SceneCard{
       if(sv&&!sv.optics&&(sv.running||this.ringId)){                // keep circle + pointer on the part, moving or just stopped
         if(this.ptrId&&this.ptr&&this.ptr.style.opacity!=='0'&&sv.running)this.placePtr(true);
         const p=this.ringId&&this.ink&&this.ink.querySelector('.sc-ink');
-        if(p){const b=this.boxOf(this.ringId);if(b){const g=this.ringGeo(b);p.setAttribute('d',g.d);p.classList.add('live');
+        if(p){const b=sv&&!sv.optics?this.markBox(this.ringId):this.boxOf(this.ringId);if(b){const g=this.ringGeo(b);p.setAttribute('d',g.d);p.classList.add('live');
           const v=this.cur;if(v&&this.full&&!this.following&&(b.x<v.x||b.y<v.y||b.x+b.w>v.x+v.w||b.y+b.h>v.y+v.h)){if(!out){out=true;this.setView(this.full,700);}}else out=false;}}}
       this.traf=requestAnimationFrame(tick);};
     this.traf=requestAnimationFrame(tick);}
@@ -4727,6 +4756,8 @@ function scEqParts(t){const out=[];let d=0,cur='';t=String(t);
   for(let i=0;i<t.length;i++){const c=t[i];if(c==='{')d++;else if(c==='}')d--;
     if(c==='='&&d===0&&t[i-1]!=='\\'&&t[i-1]!=='<'&&t[i-1]!=='>'&&t[i-1]!=='!'&&t[i+1]!=='='){out.push(cur);cur='';continue;}cur+=c;}
   out.push(cur);return out.map(x=>x.trim()).filter(Boolean);}
+function scRoundRect(x,y,w,h,r){r=Math.max(0,Math.min(r,w/2,h/2));
+  return `M${x+r},${y} H${x+w-r} A${r},${r} 0 0 1 ${x+w},${y+r} V${y+h-r} A${r},${r} 0 0 1 ${x+w-r},${y+h} H${x+r} A${r},${r} 0 0 1 ${x},${y+h-r} V${y+r} A${r},${r} 0 0 1 ${x+r},${y} Z`;}
 function scPenPath(cx,cy,rx,ry){
   if(rx>ry*2.2){const r=Math.min(ry,16),x0=cx-rx,x1=cx+rx,y0=cy-ry,y1=cy+ry;   // wide (a line of working): a rounded box hugging it
     return `M${cx},${y0} H${x1-r} Q${x1},${y0} ${x1},${y0+r} V${y1-r} Q${x1},${y1} ${x1-r},${y1} H${x0+r} Q${x0},${y1} ${x0},${y1-r} V${y0+r} Q${x0},${y0} ${x0+r},${y0} Z`;}
@@ -5333,12 +5364,12 @@ const sysSub=s=>String(s).replace(/_(\d)/g,(m,d)=>'₀₁₂₃₄₅₆₇₈�
 function sysPair(S,id,other){if(!S._pairs){
     // pairs in a fixed order: body–body (top first), then body–floor
     const bb=[],bs=[];for(const a of S.order)for(const b of S.order)if(a<b)bb.push(a+'|'+b);for(const a of S.order)for(const k in S.surfaces)bs.push(a+'|s:'+k);
-    S._pairs={list:[...bb,...bs],fr:[...bb,...bs.filter(k=>(S.surfaces[k.split('|s:')[1]]||{}).mu>0)]};}
+    S._pairs={list:bb,fr:bb};}
   const key=other.startsWith('s:')?id+'|'+other:[id,other].sort().join('|');
   if(!S._seen)S._seen=new Set();S._seen.add(key);
   const live=S._pairs.list.filter(k=>S._seen.has(k)),fr=S._pairs.fr.filter(k=>S._seen.has(k));
-  const sub=(i,n)=>n>1?'₀₁₂₃₄₅₆₇₈₉'[Math.min(9,i+1)]:'';
-  return{n:sub(live.indexOf(key),live.length),f:sub(fr.indexOf(key),fr.length)};}
+  return{i:live.indexOf(key),cnt:live.length,fi:fr.indexOf(key),fcnt:fr.length};}
+const sysDig=i=>'₀₁₂₃₄₅₆₇₈₉'[Math.min(9,i)];
 // a force as it is right now (R = −kv uses the current velocity, never a stale value)
 function sysForceNow(S,f){const B=S.bodies[f.on];if((f.t_on!=null&&S.t<f.t_on-1e-9)||(f.t_off!=null&&S.t>=f.t_off-1e-9))return[0,0];let fx=f.fx||0,fy=f.fy||0;
   if(B&&(f.drag||f.drag2)){const v=B.body.getLinearVelocity(),sp=Math.hypot(v.x,v.y),c=(f.drag||0)+(f.drag2||0)*sp;fx-=c*v.x;fy-=c*v.y;}return[fx,fy];}
@@ -5346,7 +5377,7 @@ function sysForceNow(S,f){const B=S.bodies[f.on];if((f.t_on!=null&&S.t<f.t_on-1e
 function sysAcc(S,id){const B=S.bodies[id];if(!B)return 0;const fs=S.forces.filter(f=>f.on===id);
   const linked=Object.values(S.joints).some(J=>J.spec&&(J.spec.a===id||J.spec.b===id));
   if(!fs.length||linked||S.mutual)return Math.hypot(B.a.x,B.a.y);
-  let fx=B.f.x,fy=B.f.y+B.N.y-B.body.getMass()*S.g;for(const f of fs){const c=sysForceNow(S,f);fx+=c[0];fy+=c[1];}
+  let fx=B.f.x+B.N.x,fy=B.f.y+B.N.y-B.body.getMass()*S.g;for(const f of fs){const c=sysForceNow(S,f);fx+=c[0];fy+=c[1];}   // every contact counts, side pushes too
   if(Math.abs(fy)<.05*B.body.getMass()*S.g)fy=0;return Math.hypot(fx,fy)/B.body.getMass();}
 SIM_MODELS.system={
   events:['end','start','rough','stop','mark'],vectors:['mg','N','f','T','F','v','a'],
@@ -5376,15 +5407,14 @@ SIM_MODELS.system={
     const k=Math.min(SIM_W/(x1-x0),(SIM_H-30)/(y1-y0)),ox=(SIM_W-(x1-x0)*k)/2-x0*k,oy=SIM_H-((SIM_H-30-(y1-y0)*k)/2)+y0*k;
     const s={S,k,ox,oy,camX:0,X:x=>ox+(x-s.camX)*k,Y:y=>oy-y*k,p,t:0,bounds:far?{x0:-1e9,x1:1e9,y0:y0-(y1-y0)*3,y1:y1+(y1-y0)*3}:{x0:x0-(x1-x0),x1:x1+(x1-x0),y0:y0-(y1-y0)*1.5,y1:y1+(y1-y0)},
       dur:p.duration||4,comp:!!p.components,fmax:1,acc:0,follow:far&&far.id,rough:{},rest:{},marks:(p.marks||[]).slice(0,4),passed:{}};
-    S.reset();this.scaleForces(s);return s;
+    S.reset();this.scaleForces(s);if(s.follow)s.camX=this.camWant(s)[0];return s;
   },
   scaleForces(s){let m=1e-6;const S=s.S;for(const id of S.order){const B=S.bodies[id];if(B.spec.fixed)continue;m=Math.max(m,B.body.getMass()*S.g,Math.hypot(B.N.x,B.N.y));}
     for(const f of S.forces){m=Math.max(m,Math.hypot(f.fx||0,f.fy||0));
       if(f.drag||f.drag2){const B=S.bodies[f.on];if(B){const v=Math.hypot(B.spec.vx||0,B.spec.vy||0);m=Math.max(m,((f.drag||0)+(f.drag2||0)*v)*v);}}}
     for(const id in S.surfaces){const mu=S.surfaces[id].mu||0;for(const b of S.order){const B=S.bodies[b];if(!B.spec.fixed)m=Math.max(m,mu*B.body.getMass()*S.g);}}for(const k in S.joints)m=Math.max(m,S.joints[k].T||0,Math.abs(S.joints[k].F||0));s.fmax=m;},
   step(s,dt){s.acc+=dt;let ev;while(s.acc>=1/240){s.S.step(1/240);s.acc-=1/240;}s.t=s.S.t;
-    if(s.follow){const Bf=s.S.bodies[s.follow].body,p=Bf.getPosition(),want=p.x-(SIM_W*.36-s.ox)/s.k;           // moves with the body (no lag), eases out any gap
-      s.camX+=Bf.getLinearVelocity().x*dt;s.camX+=(want-s.camX)*Math.min(1,dt*4);}
+    if(s.follow){const[want,vx]=this.camWant(s);s.camX+=vx*dt;s.camX+=(want-s.camX)*Math.min(1,dt*4);}
     for(const id of s.S.order){const B=s.S.bodies[id];if(B.spec.fixed)continue;
       const sf=this.surfaceOf(s,id),v=B.body.getLinearVelocity(),sp=Math.hypot(v.x,v.y);
       const was=s.rough[id];if(sf&&was!==sf.id){s.rough[id]=sf.id;
@@ -5431,6 +5461,16 @@ SIM_MODELS.system={
     const withGround=s.follow||(s.marks&&s.marks.length);
     for(const id in S.surfaces){const f=S.surfaces[id];lay.seg(X(f.from[0]),Y(f.from[1])+3*u,X(f.to[0]),Y(f.to[1])+3*u,5*u);}   // the floor and its hatching
     const geo={};          // per body: centre, half sizes, its "up" on screen
+    // pull-apart: while stopped on forces, touching bodies separate a little so each shows its own forces (drawing only — the physics is untouched)
+    const tgtEx=s.paused&&[...V].some(k=>/^(N|f)(_|$)/.test(k))&&S.order.some(id=>Object.keys(S.bodies[id].cs||{}).some(k=>!k.startsWith('s:')))?1:0;
+    s.ex=s.ex==null?tgtEx:s.ex+(tgtEx-s.ex)*.16;if(Math.abs(tgtEx-s.ex)<.004)s.ex=tgtEx;const ex=s.ex*(3-2*s.ex)*s.ex;   // eased
+    const lvl={},hidx={},OF={};
+    const lev=(id,d=0)=>{if(lvl[id]!=null)return lvl[id];if(d>8)return 0;lvl[id]=0;const B=S.bodies[id];let L=0;
+      for(const k in B.cs||{}){const C=B.cs[k];if(k.startsWith('s:')||!S.bodies[k])continue;const n=Math.hypot(C.N.x,C.N.y);if(n>1e-6&&C.N.y>.7*n)L=Math.max(L,1+lev(k,d+1));}return lvl[id]=L;};
+    const side=S.order.filter(id=>!S.bodies[id].spec.fixed).sort((a,b)=>S.bodies[a].body.getPosition().x-S.bodies[b].body.getPosition().x);
+    let run=0;side.forEach((id,i)=>{if(i){const pv=side[i-1],C=(S.bodies[id].cs||{})[pv];const n=C?Math.hypot(C.N.x,C.N.y):0;run=C&&n>1e-6&&Math.abs(C.N.x)>.7*n?run+1:0;}hidx[id]=run;});
+    for(const id of S.order){const L=lev(id);OF[id]={x:(hidx[id]||0)*30*u*ex,y:-L*34*u*ex};}
+    const ofs=id=>OF[id]||{x:0,y:0};
     // strings and springs
     for(const id in S.joints){const J=S.joints[id];
       if(J.type==='pulley'){const j=J.joint,a=j.getAnchorA(),b=j.getAnchorB(),ga=J.ga,gb=J.gb;
@@ -5439,7 +5479,7 @@ SIM_MODELS.system={
       else if(J.type==='spring'){const a=J.A.getWorldPoint(J.la),b=J.B.getWorldPoint(J.lb),ax=X(a.x),ay=Y(a.y),bx=X(b.x),by=Y(b.y),L=Math.hypot(bx-ax,by-ay)||1,ux=(bx-ax)/L,uy=(by-ay)/L,n=14;
         let d=`M${ax},${ay}`;for(let i=1;i<n;i++){const t=i/n,w=(i%2?1:-1)*9;d+=` L${ax+ux*L*t-uy*w},${ay+uy*L*t+ux*w}`;}d+=` L${bx},${by}`;o+=`<path d="${d}" class="sv-spring" data-id="${id}"/>`;}}
     // bodies
-    for(const id of S.order){const B=S.bodies[id],sp=B.spec,b=B.body,p=b.getPosition(),ang=-b.getAngle()*180/Math.PI,x=X(p.x),y=Y(p.y);
+    for(const id of S.order){const B=S.bodies[id],sp=B.spec,b=B.body,p=b.getPosition(),ang=-b.getAngle()*180/Math.PI,x=X(p.x)+ofs(id).x,y=Y(p.y)+ofs(id).y;
       if(sp.shape==='box'||sp.shape==='block'){const w=(sp.w||.5)*k,h=(sp.h||.5)*k;
         o+=`<g transform="translate(${x},${y}) rotate(${ang})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="3" class="sv-mass${sp.fixed?' fixed':''}" data-id="${id}"/></g>`;}
       else if(['rod','plank','beam'].includes(sp.shape)){const L=(sp.L||sp.w||1)*k,t=Math.max(5,(sp.h||(sp.L||1)*.035)*k);
@@ -5453,14 +5493,15 @@ SIM_MODELS.system={
     const want=(kind,id)=>V.has(kind)||V.has(kind+'_'+id),arrs=[];
     const vec=(x0,y0,fx,fy,cls,label,vid,body,isForce=true,opt={})=>{
       if(isForce&&Math.hypot(fx,fy)*F<4)return;                                     // no clutter for forces that are ~zero
-      arrs.push({x0,y0,dx:fx*(isForce?F:1),dy:-fy*(isForce?F:1),cls,label,vid,body,opt});
+      let sc=isForce?F:1;if(isForce){const mg=Math.hypot(fx,fy);sc=72*hs*Math.pow(Math.min(1,mg/s.fmax),.6)/mg;}
+      arrs.push({x0,y0,dx:fx*sc,dy:-fy*sc,cls,label,vid,body,opt});
       if((s.comp||V.has('components'))&&isForce&&Math.hypot(fx,fy)*F>14){
         const surf=body?this.surfaceOf(s,body):null;let ux=1,uy=0;if(surf){const dx=surf.to[0]-surf.from[0],dy=surf.to[1]-surf.from[1],L=Math.hypot(dx,dy);ux=dx/L;uy=dy/L;}
         const par=fx*ux+fy*uy,per=-fx*uy+fy*ux,nx=-uy,ny=ux;
         if(Math.abs(par)*F>6&&Math.abs(per)*F>6){arrs.push({x0,y0,dx:par*ux*F,dy:-par*uy*F,cls,label:`${label}${surf?'∥':'ₓ'}`,vid:vid+'_par',body,opt:{dash:1}});
           arrs.push({x0,y0,dx:per*nx*F,dy:-per*ny*F,cls,label:`${label}${surf?'⊥':'ᵧ'}`,vid:vid+'_per',body,opt:{dash:1}});}}};
     const flashes=[];
-    for(const id of S.order){const B=S.bodies[id],sp=B.spec;if(sp.fixed)continue;const b=B.body,p=b.getPosition(),x=X(p.x),y=Y(p.y),m=b.getMass(),L=sysSub(/^[A-Za-z][A-Za-z0-9_]?$/.test(id)?id:sp.label&&sp.label.length<=4?sp.label:id),G=geo[id];
+    for(const id of S.order){const B=S.bodies[id],sp=B.spec;if(sp.fixed)continue;const b=B.body,p=b.getPosition(),x=X(p.x)+ofs(id).x,y=Y(p.y)+ofs(id).y,m=b.getMass(),L=sysSub(/^[A-Za-z][A-Za-z0-9_]?$/.test(id)?id:sp.label&&sp.label.length<=4?sp.label:id),G=geo[id];
       const many=S.order.length>1;
       if(want('mg',id)&&!S.mutual)vec(x,y,0,-m*S.g,'f-g','mg'+(many?`(${L})`:''),'mg_'+id,id);
       const CS=Object.values(B.cs||{}).filter(C=>Math.hypot(C.N.x,C.N.y)>1e-3),bodyTouch=CS.some(C=>!C.with.startsWith('s:'))||S.order.some(o=>o!==id&&Object.keys(S.bodies[o].cs||{}).includes(id));
@@ -5471,7 +5512,19 @@ SIM_MODELS.system={
           const cx=x-G.upx*G.hh,cy=y-G.upy*G.hh;                                     // the contact point, on the face touching the surface
           vec(cx,cy,B.f.x,B.f.y,'f-f','f'+(many?`(${L})`:''),'f_'+id,id);}}
       else{const sup=CS.reduce((a,C)=>C.N.y>a.N.y?C:a,CS[0]);                          // the one holding it up
-        for(const C of CS){const pk=sysPair(S,id,C.with),Nl='N'+pk.n,fl='f'+pk.f,cpx=X(C.p.x),cpy=Y(C.p.y),Nm=Math.hypot(C.N.x,C.N.y);
+        const floorMany=S.order.filter(o=>Object.keys(S.bodies[o].cs||{}).some(k=>k.startsWith('s:'))).length>1;
+        const floorAny=S.order.some(o=>Object.keys(S.bodies[o].cs||{}).some(k=>k.startsWith('s:'))),floorFr=S.order.some(o=>Object.entries(S.bodies[o].cs||{}).some(([k,C])=>k.startsWith('s:')&&Math.hypot(C.f.x,C.f.y)>1e-3));
+        for(const C of CS){const inner=!C.with.startsWith('s:'),pk=sysPair(S,id,inner?C.with:Object.keys(B.cs).find(k=>!k.startsWith('s:'))||C.with);
+          // names: pairs between bodies N₁, N₂…; the floor's push is the next number (or N(A), N(B)… when it holds up several bodies)
+          const numN=pk.cnt>1||(floorAny&&!floorMany),numF=pk.fcnt>1||(floorFr&&!floorMany);
+          const Nl=inner?'N'+(numN?sysDig(pk.i+1):''):'N'+(floorMany?`(${L})`:pk.cnt?sysDig(pk.cnt+1):'');
+          const fl=inner?'f'+(numF?sysDig(pk.fi+1):''):'f'+(floorMany?`(${L})`:pk.fcnt&&floorFr?sysDig(pk.fcnt+1):'');
+          const Nm=Math.hypot(C.N.x,C.N.y);
+          let cpx=X(C.p.x)+ofs(id).x,cpy=Y(C.p.y)+ofs(id).y;
+          if(inner&&ex>.02){const n=Nm||1,ux=C.N.x/n,uy=-C.N.y/n;   // apart: on this body's own face
+            if(Math.abs(uy)>Math.abs(ux)){cpy=y+(uy<0?G.hh:-G.hh);}else{cpx=x+(ux>0?-G.hw:G.hw);}}
+          if(inner&&ex<.3&&!s.paused){ /* moving: the push between touching bodies is hidden (both halves of the pair); friction stays */
+            if(wantF&&Math.hypot(C.f.x,C.f.y)>1e-3){const fpx=C===sup?x-G.upx*G.hh:cpx,fpy=C===sup?y-G.upy*G.hh:cpy;vec(fpx,fpy,C.f.x,C.f.y,'f-f',fl,'f_'+id+(CS.length>1?'_'+C.with.replace(/\W/g,''):''),id);}continue;}
           if(want('N',id)){if(C===sup)vec(x,y,C.N.x,C.N.y,'f-t',Nl,'N_'+id+(CS.length>1?'_'+C.with.replace(/\W/g,''):''),id);   // support: through the centre of mass
             else{const Ob=S.bodies[C.with],sh=Ob&&geo[C.with]?-Math.sign((Ob.body.getLinearVelocity().x-b.getLinearVelocity().x)||1)*geo[C.with].hw*.55:0;   // anywhere on the contact patch: drawn toward its back, off the other body's weight line
               vec(cpx+sh,cpy,C.N.x,C.N.y,'f-t',Nl,'N_'+id+'_'+C.with.replace(/\W/g,''),id);}}   // the push of the body above: from the contact face, into this body
@@ -5484,8 +5537,17 @@ SIM_MODELS.system={
           vec(x,y,d.x/n*J.F,d.y/n*J.F,'f-t','F_s','T_'+jid,id);continue;}
         if(!J.joint||!(J.T>1e-3))continue;const isA=J.spec.a===id,isB=J.spec.b===id;if(!isA&&!isB)continue;
         let to;if(J.type==='pulley')to=isA?J.ga:J.gb;else if(J.type==='pivot')continue;else{const a=J.joint.getAnchorA(),c=J.joint.getAnchorB();to=isA?c:a;}
-        const from=isA?J.joint.getAnchorA():J.joint.getAnchorB(),d=P.Vec2.sub(to,from),n=d.length()||1;vec(x,y,d.x/n*J.T,d.y/n*J.T,'f-t','T','T_'+jid,id);}
-      for(const f of S.forces)if(f.on===id&&(V.has('F')||V.has(f.id)||f.drag||f.drag2||f.t_off!=null)){const c=sysForceNow(S,f);if(Math.hypot(c[0],c[1])<1e-9)continue;vec(x,y,c[0],c[1],'f-a',sysSub(f.label||f.id),f.id,id);}
+        const from=isA?J.joint.getAnchorA():J.joint.getAnchorB(),d=P.Vec2.sub(to,from),n=d.length()||1,nStr=Object.values(S.joints).filter(q=>q.joint&&q.type!=='pivot').length,
+          tl='T'+(nStr>1?'₀₁₂₃₄₅₆₇₈₉'[Math.min(9,Object.keys(S.joints).filter(k=>S.joints[k].joint&&S.joints[k].type!=='pivot').indexOf(jid)+1)]:''),
+          onFace=G.isBox&&Math.hypot(X(from.x)-x+ofs(id).x,Y(from.y)-y+ofs(id).y)>G.hh*.6;                  // tied to a face: the pull starts where the string is tied
+        if(onFace)vec(X(from.x)+ofs(id).x,Y(from.y)+ofs(id).y,d.x/n*J.T,d.y/n*J.T,'f-t',tl,'T_'+jid,id);else vec(x,y,d.x/n*J.T,d.y/n*J.T,'f-t',tl,'T_'+jid,id);}
+      for(const f of S.forces)if(f.on===id&&(V.has('F')||V.has(f.id)||f.drag||f.drag2||f.t_off!=null)){const c=sysForceNow(S,f);if(Math.hypot(c[0],c[1])<1e-9)continue;
+        const cm=Math.hypot(c[0],c[1]),ux=c[0]/cm,uy=-c[1]/cm,L0=cm*F;
+        // a push toward a body it touches is drawn where it acts: on the back face, pushing in (same line through the centre of mass)
+        const blocked=G.isBox&&!f.drag&&!f.drag2&&Object.entries(B.cs||{}).some(([k,C])=>{if(k.startsWith('s:')||!S.bodies[k])return false;const nn=Math.hypot(C.N.x,C.N.y)||1;   // a neighbour touching on the side the force points to
+          return Math.abs(C.N.x*ux-C.N.y*uy)>.7*nn&&((X(S.bodies[k].body.getPosition().x)-X(p.x))*ux+(Y(S.bodies[k].body.getPosition().y)-Y(p.y))*uy)>0;});
+        if(blocked){const e=Math.abs(ux)*G.hw+Math.abs(uy)*G.hh;vec(x-ux*(e+L0),y-uy*(e+L0),c[0],c[1],'f-a',sysSub(f.label||f.id),f.id,id);}
+        else vec(x,y,c[0],c[1],'f-a',sysSub(f.label||f.id),f.id,id);}
       // motion arrows (not forces) ride just above the body, so they never sit on top of a force
       const onSurf=!!this.surfaceOf(s,id)||Object.keys(B.cs||{}).length>0,off=(G.hh+16*u);let vx0=onSurf?x+G.upx*off:x,vy0=onSurf?y+G.upy*off:y;
       if(onSurf){const cov=S.order.filter(o=>o!==id&&geo[o]&&(S.bodies[o].cs||{})[id]&&S.bodies[o].cs[id].N.y>0).map(o=>[geo[o].x-geo[o].ex-8*u,geo[o].x+geo[o].ex+8*u]);   // something resting on it: use a free part of its top
@@ -5559,7 +5621,12 @@ SIM_MODELS.system={
     dyn.forEach(id=>{const B=S.bodies[id],f=Math.hypot(B.f.x,B.f.y);if(f>1e-3)T.push(`f = ${fmt(f)} N`);});
     S.forces.filter(f=>f.drag||f.drag2).forEach(f=>T.push(`${sysSub(f.id)} = ${fmt(Math.hypot(...sysForceNow(S,f)))} N`));
     return `t = ${fmt(s.t)} s · `+parts.concat(T).join(' · ');},
-  reset(s){s.S.reset();s.t=0;s.acc=0;s.camX=0;s.rough={};s.rest={};s.flash=null;s.passed={};},
+  reset(s){s.S.reset();s.t=0;s.acc=0;s.camX=s.follow?this.camWant(s)[0]:0;s.rough={};s.rest={};s.flash=null;s.passed={};},
+  camWant(s){const Bf=s.S.bodies[s.follow].body,dyn=s.S.order.map(i=>s.S.bodies[i]).filter(B=>!B.spec.fixed),
+      grp=dyn.length>1&&(Object.values(s.S.joints).some(J=>J.joint&&J.type!=='pivot')||dyn.some(B=>Object.keys(B.cs||{}).some(k=>!k.startsWith('s:'))||s.S.order.some(o=>o!==B.id&&Object.keys(s.S.bodies[o].cs||{}).includes(B.id)))||dyn.length<=6);
+    if(grp){const xs=dyn.map(B=>B.body.getPosition().x),mid=(Math.min(...xs)+Math.max(...xs))/2;     // a chain, row or stack: the whole group stays in shot
+      return[mid-(SIM_W*.5-s.ox)/s.k,dyn.reduce((a,B)=>a+B.body.getLinearVelocity().x,0)/dyn.length];}
+    return[Bf.getPosition().x-(SIM_W*.36-s.ox)/s.k,Bf.getLinearVelocity().x];},     // one body: the camera moves with it (no lag)
   period(s){return s.dur;},
   show(s){return s.dur<6?Math.max(4.5,s.dur*2.5):null;},   // quick motions play slower so they can be followed
 };
@@ -5844,6 +5911,75 @@ const CH_ORB={
   'dx2-y2':{lobes:[[[1,0,0],1],[[-1,0,0],1],[[0,1,0],-1],[[0,-1,0],-1]],nodes:['x=y','x=-y'],l:2},
   dz2:{lobes:[[[0,0,1],1],[[0,0,-1],1]],torus:1,nodes:['cones'],l:2},
   sp:{hyb:2},sp2:{hyb:3},sp3:{hyb:4},sp3d:{hyb:5},sp3d2:{hyb:6}};
+
+// ── any organic compound from its SMILES: SmilesDrawer lays out the skeleton (2D); hydrogens, aromatic rings and functional
+//    groups are worked out here, and the molecule is drawn in the same ball-and-stick style as the VSEPR models ──
+const SMILES_URL='https://cdn.jsdelivr.net/npm/smiles-drawer@2.4.2/dist/smiles-drawer.min.js';
+const CH_NBOND={C:4,N:3,O:2,S:2,P:3,B:3,F:1,Cl:1,Br:1,I:1,Si:4,Se:2};
+const CH_RAD={H:.2,C:.3,N:.29,O:.28,F:.26,Cl:.36,Br:.38,I:.42,S:.36,P:.34,B:.3,Si:.36,Se:.38};
+function chOrganic(smiles,name){
+  if(typeof SmilesDrawer==='undefined')return null;let G=null;
+  try{SmilesDrawer.parse(smiles,tree=>{const sv=new SmilesDrawer.SvgDrawer({compactDrawing:false}),d=sv.preprocessor;d.initDraw(tree,'light',true,[]);d.processGraph();G=d;},()=>{});}catch(e){return null;}
+  if(!G||!G.graph||!G.graph.vertices.length)return null;
+  const Vx=G.graph.vertices,E=G.graph.edges,n=Vx.length;
+  let bl=0;E.forEach(e=>{const a=Vx[e.sourceId].position,b=Vx[e.targetId].position;bl+=Math.hypot(a.x-b.x,a.y-b.y);});bl=E.length?bl/E.length:30;
+  const sc=1.4/(bl||30);let cx=0,cy=0;Vx.forEach(v=>{cx+=v.position.x;cy+=v.position.y;});cx/=n;cy/=n;
+  const atoms=Vx.map(v=>{const el=(v.value.element||'C').replace(/^([a-z])/,c=>c.toUpperCase()),br=v.value.bracket;
+    return{el,p:[(v.position.x-cx)*sc,0,-(v.position.y-cy)*sc],q:br&&br.charge?br.charge:0,hb:br?(br.hcount||0):null,nb:[],ord:0,heavy:true};});
+  const bonds=E.map(e=>{const o=e.bondType==='='?2:e.bondType==='#'?3:e.isPartOfAromaticRing?1.5:1;return{a:e.sourceId,b:e.targetId,o,ar:!!e.isPartOfAromaticRing};});
+  bonds.forEach((b,i)=>{atoms[b.a].nb.push(b.b);atoms[b.b].nb.push(b.a);atoms[b.a].ord+=b.o;atoms[b.b].ord+=b.o;});
+  // rings: aromatic when 6 atoms with 3 alternating double bonds (or flagged aromatic), or a 5-ring with 2 double bonds and a lone-pair atom
+  const bondOf=(a,b)=>bonds.find(q=>(q.a===a&&q.b===b)||(q.a===b&&q.b===a));
+  const rings=(G.rings||[]).map(r=>{const M=r.members.slice();let ord=[M[0]];const left=new Set(M.slice(1));
+      while(left.size){const last=ord[ord.length-1],nx=[...left].find(x=>bondOf(last,x));if(nx==null)break;ord.push(nx);left.delete(nx);}
+      if(left.size)ord=M;const ed=ord.map((a,i)=>bondOf(a,ord[(i+1)%ord.length])).filter(Boolean),dbl=ed.filter(q=>q.o===2).length,arF=ed.length&&ed.every(q=>q.ar);
+      const het=ord.some(i=>/^(N|O|S)$/.test(atoms[i].el)&&!ed.some(q=>q.o===2&&(q.a===i||q.b===i)));
+      const ar=arF||(ord.length===6&&dbl===3)||(ord.length===5&&dbl===2&&het);
+      const c=[0,1,2].map(k=>ord.reduce((s,i)=>s+atoms[i].p[k],0)/ord.length),rr=ord.reduce((s,i)=>s+Math.hypot(atoms[i].p[0]-c[0],atoms[i].p[2]-c[2]),0)/ord.length;
+      return{atoms:ord,ar,c,r:rr,edges:ed};});
+  rings.forEach(R=>{if(R.ar)R.edges.forEach(q=>{q.ar=true;});});
+  // Kekulé pattern for aromatic rings (used by the 'kekule' layer)
+  const hasD=new Set();bonds.forEach(q=>{if(q.o===2){hasD.add(q.a);hasD.add(q.b);}});
+  rings.filter(R=>R.ar).forEach(R=>R.edges.forEach(q=>{if(q.o===1.5&&!hasD.has(q.a)&&!hasD.has(q.b)){q.k=2;hasD.add(q.a);hasD.add(q.b);}else if(q.o===1.5)q.k=1;else q.k=q.o;}));
+  // hydrogens from each atom's normal valence
+  const H=[],hb=[];
+  atoms.forEach((A,i)=>{const val=CH_NBOND[A.el];let nh=A.hb!=null?A.hb:val!=null?Math.max(0,Math.round(val-A.ord+(A.q>0&&A.el==='N'?1:A.q<0&&(A.el==='O'||A.el==='S')?-1:0))):0;
+    nh=Math.max(0,nh-A.nb.filter(j=>atoms[j].el==='H').length);              // hydrogens the layout already drew (stereocentres)
+    A.nh=nh+A.nb.filter(j=>atoms[j].el==='H').length;if(!nh)return;
+    const u=A.nb.map(j=>{const d=[atoms[j].p[0]-A.p[0],atoms[j].p[2]-A.p[2]],L=Math.hypot(d[0],d[1])||1;return[d[0]/L,d[1]/L];});
+    const sum=u.reduce((s,q)=>[s[0]+q[0],s[1]+q[1]],[0,0]),sl=Math.hypot(sum[0],sum[1]),back=sl>1e-6?[-sum[0]/sl,-sum[1]/sl]:[1,0];
+    const sp3=A.ord<=A.nb.length+1e-6,dirs=[];          // [in-plane x, in-plane z, depth]
+    if(!A.nb.length){if(nh===4)dirs.push([.94,-.33,0],[-.47,-.33,.82],[-.47,-.33,-.82],[0,1,0]);else for(let k=0;k<nh;k++){const a=k*2*Math.PI/nh;dirs.push([Math.cos(a),Math.sin(a),0]);}}
+    else if(A.nb.length===1){const ax=[-u[0][0],-u[0][1]],pp=[-ax[1],ax[0]];
+      if(sp3&&nh===3)for(const a of[0,2.094,4.189]){const c=Math.cos(a),sn=Math.sin(a);dirs.push([ax[0]*.33+pp[0]*c*.94,ax[1]*.33+pp[1]*c*.94,sn*.94]);}
+      else if(sp3&&nh===2)for(const sg of[1,-1])dirs.push([ax[0]*.33+pp[0]*.47,ax[1]*.33+pp[1]*.47,sg*.82]);
+      else if(nh===2)for(const sg of[1,-1])dirs.push([ax[0]*.5+pp[0]*sg*.866,ax[1]*.5+pp[1]*sg*.866,0]);
+      else dirs.push(sp3&&A.el!=='C'?[ax[0]*.5+pp[0]*.866,ax[1]*.5+pp[1]*.866,0]:[ax[0],ax[1],0]);}
+    else if(nh===2&&sp3)for(const sg of[1,-1])dirs.push([back[0]*.58,back[1]*.58,sg*.82]);
+    else if(nh>=1){dirs.push(sp3&&A.nb.length>=3?[back[0]*.55,back[1]*.55,.83]:[back[0],back[1],0]);for(let k=1;k<nh;k++)dirs.push([back[0]*.4,back[1]*.4,(k%2?-1:1)*.9]);}
+    dirs.slice(0,nh).forEach(d=>{const L=Math.hypot(...d)||1,len=1.02;H.push({el:'H',p:[A.p[0]+d[0]/L*len,A.p[1]+d[2]/L*len,A.p[2]+d[1]/L*len],on:i});hb.push([i,atoms.length+H.length-1]);});});
+  const all=atoms.concat(H);
+  // functional groups (for the voice to point at)
+  const groups={},add=(k,ids)=>{let key=k,j=2;while(groups[key])key=k+j++;groups[key]=ids;};
+  const Hof=i=>H.map((h,j)=>h.on===i?atoms.length+j:-1).filter(x=>x>=0),heavyNb=i=>atoms[i].nb;
+  atoms.forEach((A,i)=>{
+    const dO=heavyNb(i).filter(j=>atoms[j].el==='O'&&bondOf(i,j).o===2),sO=heavyNb(i).filter(j=>atoms[j].el==='O'&&bondOf(i,j).o===1);
+    if(A.el==='C'&&A.nh===3&&A.nb.length===1)add('methyl',[i,...Hof(i)]);
+    if(A.el==='C'&&dO.length){if(sO.length&&atoms[sO[0]].nh)add('carboxyl',[i,dO[0],sO[0],...Hof(sO[0])]);
+      else if(sO.length)add('ester',[i,dO[0],sO[0]]);else if(A.nh)add('aldehyde',[i,dO[0],...Hof(i)]);
+      else if(heavyNb(i).some(j=>atoms[j].el==='N'))add('amide',[i,dO[0],...heavyNb(i).filter(j=>atoms[j].el==='N')]);else add('carbonyl',[i,dO[0]]);}
+    if(A.el==='O'&&A.nh===1&&A.nb.length===1&&!heavyNb(A.nb[0]).some(j=>j!==i&&atoms[j].el==='O'&&bondOf(A.nb[0],j).o===2))add('hydroxyl',[i,...Hof(i)]);
+    if(A.el==='O'&&A.nh===0&&A.nb.length===2&&A.nb.every(j=>atoms[j].el==='C')&&!A.nb.some(j=>heavyNb(j).some(q=>atoms[q].el==='O'&&bondOf(j,q).o===2)))add('ether',[i]);
+    if(A.el==='N'&&A.nb.filter(j=>atoms[j].el==='O').length===2)add('nitro',[i,...A.nb.filter(j=>atoms[j].el==='O')]);
+    else if(A.el==='N'&&A.nh>=1&&!rings.some(R=>R.atoms.includes(i))&&!heavyNb(A.nb[0]||0).some(j=>atoms[j].el==='O'))add('amino',[i,...Hof(i)]);
+    if(/^(F|Cl|Br|I)$/.test(A.el))add('halogen',[i]);
+    if(A.el==='C'&&A.nb.some(j=>atoms[j].el==='N'&&bondOf(i,j).o===3))add('nitrile',[i,A.nb.find(j=>atoms[j].el==='N')]);});
+  bonds.forEach(q=>{if(!q.ar&&q.o===2&&atoms[q.a].el==='C'&&atoms[q.b].el==='C')add('alkene',[q.a,q.b]);if(q.o===3&&atoms[q.a].el==='C'&&atoms[q.b].el==='C')add('alkyne',[q.a,q.b]);});
+  // formula (Hill order)
+  const cnt={};all.forEach(a=>cnt[a.el]=(cnt[a.el]||0)+1);const keys=Object.keys(cnt).sort((a,b)=>cnt.C?(a==='C'?-1:b==='C'?1:a==='H'?-1:b==='H'?1:a.localeCompare(b)):a.localeCompare(b));
+  const formula=keys.map(k=>k+(cnt[k]>1?cnt[k]:'')).join('');
+  let ext=0;all.forEach(a=>{ext=Math.max(ext,Math.hypot(a.p[0],a.p[2])+(CH_RAD[a.el]||.3));});
+  return{name:name||'',smiles,atoms:all,heavy:atoms.length,bonds:bonds.concat(hb.map(([a,b])=>({a,b,o:1,h:1}))),rings,groups,formula,ext};}
 const chOrbKey=o=>{const k=String(o||'').toLowerCase().replace(/[\s_{}^]/g,'').replace(/[²]/g,'2').replace(/[³]/g,'3').replace('x2y2','x2-y2').replace(/^d?z2$/,'dz2');
   return CH_ORB[k]?k:CH_ORB[k.replace(/^\d/,'')]?k.replace(/^\d/,''):'pz';};
 SIM_MODELS.molecule={
@@ -5852,6 +5988,10 @@ SIM_MODELS.molecule={
     const s={p,t:0,yaw:-.55,pitch:.38,sq:1,mode:p.mode||'vsepr'};
     if(s.mode==='orbital'){s.orb=chOrbKey(p.orbital);s.R=1.7;s.pitch=.42;return s;}
     if(s.mode==='benzene'){s.R=2.6;s.pitch=.62;s.yaw=-.3;return s;}
+    if(s.mode==='organic'){const L=(p.mols||[]).slice(0,3).map(m=>chOrganic(m.smiles,m.name)).filter(Boolean);
+      if(L.length){s.org=L;const n=L.length,ext=Math.max(...L.map(m=>m.ext));s.off=n===1?[0]:n===2?[-160,160]:[-212,0,212];
+        s.R=Math.max(1.5,ext*(n===1?1.0:n===2?2.1:3.0));s.pitch=.16;s.yaw=-.25;return s;}
+      s.mode='vsepr';p={...p,mols:['CH4']};}
     const list=(p.mols&&p.mols.length?p.mols:[p.formula||'H2O']).slice(0,3);
     s.mols=list.map(chMol);
     s.mode=s.mols.length>1?'compare':'vsepr';
@@ -5861,7 +6001,7 @@ SIM_MODELS.molecule={
     return s;
   },
   step(s,dt){
-    const t0=s.t;s.t+=dt;s.yaw+=dt*(s.mode==='benzene'?.12:.32);
+    const t0=s.t;s.t+=dt;if(s.mode==='organic'){s.yaw=-.25+.32*Math.sin(s.t*.42);return;}s.yaw+=dt*(s.mode==='benzene'?.12:.32);
     if(s.anim){const f=x=>{const u=Math.max(0,Math.min(1,(x-.9)/2.4));return u*u*(3-2*u);};s.sq=f(s.t);if(f(t0)<1&&s.sq>=1)return'squeezed';}
     if(s.mode==='benzene'&&Math.floor(t0/1.8)!==Math.floor(s.t/1.8))return'flip';
   },
@@ -5872,6 +6012,7 @@ SIM_MODELS.molecule={
     const P=this.cam(s),k=170/s.R;
     if(s.mode==='orbital')return this.drawOrb(s,V,P,k);
     if(s.mode==='benzene')return this.drawBenz(s,V,P,k);
+    if(s.mode==='organic'){s._bx={};return s.org.map((m,i)=>this.drawOrg(s,V,this.cam(s,s.off[i]),k,m,i)).join('');}
     return s.mols.map((m,i)=>this.drawMol(s,V,this.cam(s,s.off[i]),k,m,i)).join('');
   },
   atom(P,k,x,el,id,r,lab){const q=P(x),R=r*k;
@@ -5919,6 +6060,23 @@ SIM_MODELS.molecule={
       (s.mols.length>1?`<text x="${base[0].toFixed(1)}" y="${(base[1]+k*1.55).toFixed(1)}" text-anchor="middle" class="ch-cap">${title}</text>`:'')+'</g>';
   },
   benz(s){const C=[],H=[];for(let i=0;i<6;i++){const a=i*Math.PI/3+Math.PI/6;C.push([1.39*Math.cos(a),1.39*Math.sin(a),0]);H.push([2.48*Math.cos(a),2.48*Math.sin(a),0]);}return{C,H};},
+  drawOrg(s,V,P,k,m,mi){
+    const items=[],big=m.heavy>22,showH=!big||V.has('hydrogens'),pre=s.org.length>1?`m${mi}_`:'',B={};
+    const grow=(id,x,y,r)=>{const b=B[id]||(B[id]={x0:1e9,y0:1e9,x1:-1e9,y1:-1e9});b.x0=Math.min(b.x0,x-r);b.y0=Math.min(b.y0,y-r);b.x1=Math.max(b.x1,x+r);b.y1=Math.max(b.y1,y+r);};
+    m.atoms.forEach((a,i)=>{if(a.el==='H'&&!showH&&m.atoms[a.on].el==='C')return;const r=CH_RAD[a.el]||.32,lab=a.el+(a.q?(Math.abs(a.q)>1?Math.abs(a.q):'')+(a.q>0?'+':'−'):'');
+      const it=this.atom(P,k,a.p,a.el,pre+'a'+i,r,lab);items.push(it);const q=P(a.p);grow(pre+'mol',q[0],q[1],r*k);});
+    m.bonds.forEach((b,i)=>{const A=m.atoms[b.a],C=m.atoms[b.b];if(b.h&&!showH&&m.atoms[b.a].el==='C')return;
+      const o=b.ar?(V.has('kekule')?(b.k||1):1.5):b.o;items.push(this.bond(P,k,A.p,C.p,(CH_RAD[A.el]||.3),(CH_RAD[C.el]||.3),o,pre+'b'+i,b.ar&&!V.has('kekule')?'ch-hyb':''));});
+    let top='';
+    m.rings.forEach((R,i)=>{const id=pre+'ring'+(i+1);R.atoms.forEach(j=>{const q=P(m.atoms[j].p);grow(id,q[0],q[1],.3*k);});
+      if(R.ar&&!V.has('kekule')){const pts=Array.from({length:41},(_,q)=>{const a=q/40*2*Math.PI;return P([R.c[0]+R.r*.6*Math.cos(a),0,R.c[2]+R.r*.6*Math.sin(a)]);});
+        top+=`<g data-id="${id}" class="ch-ring"><polyline points="${pts.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' ')}"/></g>`;}
+      else top+=`<g data-id="${id}" class="ch-grp">${R.atoms.map(j=>{const q=P(m.atoms[j].p);return`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${(.3*k).toFixed(1)}"/>`;}).join('')}</g>`;});
+    for(const g in m.groups){const id=pre+g;let c='';for(const j of m.groups[g]){const a=m.atoms[j];if(!a||(a.el==='H'&&!showH))continue;const q=P(a.p),r=(CH_RAD[a.el]||.3)*k;grow(id,q[0],q[1],r);c+=`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="${(r*1.25).toFixed(1)}"/>`;}
+      top+=`<g data-id="${id}" class="ch-grp">${c}</g>`;}
+    const bm=B[pre+'mol'];if(bm){const nm=m.name?`${m.name} · `:'';top+=`<text x="${((bm.x0+bm.x1)/2).toFixed(1)}" y="${(bm.y1+22).toFixed(1)}" text-anchor="middle" class="ch-cap" data-id="${pre}name">${mmEsc(nm)}${chSub(m.formula)}</text>`;}
+    Object.assign(s._bx,B);
+    return items.sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join('')+top;},
   drawBenz(s,V,P,k){
     const{C,H}=this.benz(s),items=[];let top='';
     const ph=Math.floor(s.t/1.8)%2;
@@ -5957,8 +6115,18 @@ SIM_MODELS.molecule={
     const q=P(c);items.push([-9,`<circle cx="${q[0]}" cy="${q[1]}" r="3.5" class="sv-pin" data-id="nuc"/>`]);
     return items.sort((a,b)=>b[0]-a[0]).map(x=>x[1]).join('')+top;
   },
-  box(s,id){return simBox(220,120,200,160);},
+  box(s,id){if(s.mode==='organic'&&s._bx){const b=s._bx[id]||s._bx[id+'_'];if(b)return simBox(b.x0,b.y0,b.x1-b.x0,b.y1-b.y0);const any=Object.keys(s._bx).find(k=>k.endsWith('mol'));if(any){const q=s._bx[any];return simBox(q.x0,q.y0,q.x1-q.x0,q.y1-q.y0);}}
+    return simBox(220,120,200,160);},
   cue(s,id,w){                           // a spoken cue → which layer to show and what to point at
+    if(s.mode==='organic'){let mi=0;s.org.forEach((m,j)=>{if(m.name&&new RegExp('\\b'+m.name.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'\\b','i').test(w))mi=j;});
+      const pre=s.org.length>1?`m${mi}_`:'',G=s.org[mi].groups;
+      const W={methyl:/\bmethyl\b|\bCH3\b|\bCH₃\b/i,hydroxyl:/\bhydroxyl|\bOH group|alcohol|phenolic/i,carboxyl:/carboxyl|COOH|carboxylic/i,aldehyde:/aldehyde|formyl|CHO\b/i,
+        carbonyl:/carbonyl|C=O|ketone/i,ester:/\bester/i,ether:/\bether/i,nitro:/\bnitro/i,amino:/\bamino|amine|NH2|NH₂/i,amide:/\bamide/i,halogen:/halogen|chlor|brom|iod|fluor/i,
+        nitrile:/nitrile|cyano/i,alkene:/double bond|alkene/i,alkyne:/triple bond|alkyne/i};
+      for(const g in W)if(W[g].test(w)){const k=Object.keys(G).find(x=>x.replace(/\d+$/,'')===g);if(k)return{target:pre+k};}
+      if(/\b(ring|benzene|aromatic|phenyl|delocali)/i.test(w)&&s.org[mi].rings.length){if(/delocali|aromatic|circle|π|pi electrons/i.test(w))return{layer:'ring',target:pre+'ring1'};return{target:pre+'ring1'};}
+      if(/kekul|alternat\w* (single|double)|resonance structure/i.test(w))return{layer:'kekule',target:pre+'ring1'};
+      return s.org.length>1&&mi?{target:pre+'mol'}:null;}
     const L={lp:'lp',ang:'angle',mu:'dipole',hyb:'hybrid',ring:'ring',porb:'porb',pi:'pi',e:'current',len:'length',kek:'kekule',nodes:'nodes',bd:'bonddip'};
     if(s.mode==='vsepr'||s.mode==='compare'){
       let i=-1;(s.mols||[]).forEach((m,j)=>{const names=[m.key,m.formula,m.name].filter(Boolean).map(x=>x.replace(/[+-]/g,'\\$&'));
@@ -5970,6 +6138,8 @@ SIM_MODELS.molecule={
     return{layer:L[id],target:{nodes:'nodes',lobes:'lobes',nuc:'nuc'}[id]||null};
   },
   read(s){
+    if(s.mode==='organic')return s.org.map(m=>{const ar=m.rings.filter(R=>R.ar).length,gs=[...new Set(Object.keys(m.groups).map(g=>g.replace(/\d+$/,'')))];
+      return `${m.name?m.name+' · ':''}${chSub(m.formula)}${ar?` · ${ar} aromatic ring${ar>1?'s':''} (6 π electrons each)`:m.rings.length?` · ${m.rings.length} ring${m.rings.length>1?'s':''}`:''}${gs.length?' · '+gs.join(', '):''}`;}).join('  |  ');
     if(s.mode==='orbital'){const O=CH_ORB[s.orb],nm=s.orb.replace('dx2-y2','d(x²−y²)').replace('dz2','d(z²)').replace(/^([spd])([xyz]+)$/,'$1($2)');
       if(O.hyb)return `${nm} hybrid orbitals · ${O.hyb} of them · ${{2:'180°',3:'120°',4:'109.5°',5:'90° and 120°',6:'90°'}[O.hyb]} apart`;
       return `${nm} orbital · l = ${O.l} · ${O.l} angular node${O.l===1?'':'s'}${O.torus?' (two cones at 54.7°)':O.nodes.length?' ('+O.nodes.map(x=>x.length===2?x+' plane':x).join(', ')+')':''} · blue/orange = opposite signs of ψ`;}
@@ -6168,7 +6338,82 @@ SIM_MODELS.thermo={
 };
 
 // ── what each simulation can plot over time ──
+
+// ── where is the electron? (hydrogen-like orbitals as clouds of measured positions) and Heisenberg's uncertainty (a wave packet) ──
+const QM_R={   // radial wavefunctions R(n,l)(r), r in units of a₀ (unnormalised is fine: P(r) is normalised numerically)
+  '1s':r=>Math.exp(-r),'2s':r=>(2-r)*Math.exp(-r/2),'2p':r=>r*Math.exp(-r/2),'3s':r=>(27-18*r+2*r*r)*Math.exp(-r/3),
+  '3p':r=>(6*r-r*r)*Math.exp(-r/3),'3d':r=>r*r*Math.exp(-r/3)};
+const QM_ANG={s:c=>1,p:c=>c*c,d:c=>(3*c*c-1)*(3*c*c-1)/4};
+const QM_INFO={'1s':{n:1,rmp:1,nodes:[]},'2s':{n:2,rmp:5.24,nodes:[2]},'2p':{n:2,rmp:4,nodes:[]},'3s':{n:3,rmp:13.07,nodes:[1.9,7.1]},'3p':{n:3,rmp:12,nodes:[6]},'3d':{n:3,rmp:9,nodes:[]}};
+function qmRand(seed){let x=seed>>>0||1;return()=>{x^=x<<13;x>>>=0;x^=x>>>17;x^=x<<5;x>>>=0;return x/4294967296;};}
+SIM_MODELS.quantum={
+  events:['built','narrow','wide'],vectors:['bohr','plot','latest','nodes'],
+  init(p){const mode=p.mode==='packet'||p.mode==='uncertainty'?'packet':'cloud';const s={p,mode,t:0};
+    if(mode==='packet'){s.smin=+p.smin||.35;s.smax=+p.smax||1.6;s.k0=4;s.w=2*Math.PI/9;s.sig=s.smax;s.dir=-1;return s;}
+    const o=QM_R[String(p.orbital||'1s').toLowerCase()]?String(p.orbital||'1s').toLowerCase():'1s';s.orb=o;s.info=QM_INFO[o];
+    const R=QM_R[o],rmax={1:7,2:16,3:28}[s.info.n],nb=700,P=[];let tot=0;
+    for(let i=0;i<nb;i++){const r=(i+.5)/nb*rmax,v=r*r*R(r)*R(r);P.push(v);tot+=v;}
+    const cdf=[];let acc=0;for(const v of P){acc+=v/tot;cdf.push(acc);}
+    s.rmax=rmax;s.Pr=P.map(v=>v/tot*nb/rmax);s.r97=(cdf.findIndex(c=>c>.97)+.5)/nb*rmax;
+    const ang=QM_ANG[o[1]],rnd=qmRand(1234567),pts=[];
+    while(pts.length<2600){const u=rnd();let lo=0,hi=nb-1;while(lo<hi){const m=(lo+hi)>>1;if(cdf[m]<u)lo=m+1;else hi=m;}
+      const r=(lo+rnd())/nb*rmax,c=2*rnd()-1;if(rnd()>ang(c))continue;const ph=2*Math.PI*rnd(),sn=Math.sqrt(1-c*c);
+      pts.push([r*sn*Math.cos(ph),r*c,r]);}   // [screen-x, screen-up, r]
+    s.pts=pts;s.N=0;s.scale=150/s.r97;s.cx=215;s.cy=200;return s;},
+  shown(t){t=Math.max(0,+t||0);return t<3.2?Math.floor(t*3.2):Math.min(2600,10+Math.floor(Math.pow(t-3.2,2)*150));},
+  step(s,dt){const t0=s.t;s.t+=dt;
+    if(s.mode==='packet'){const a=.5+.5*Math.cos(s.w*s.t),sig=Math.exp(Math.log(s.smin)+(Math.log(s.smax)-Math.log(s.smin))*a),was=s.sig;s.sig=sig;
+      const d=Math.sign(sig-was);if(d&&s.dir&&d!==s.dir){const ev=d>0?'narrow':'wide';s.dir=d;return ev;}if(d)s.dir=d;return;}
+    const n0=this.shown(t0);s.N=this.shown(s.t);if(n0<2600&&s.N>=2600)return'built';},
+  statics(s){return'';},
+  draw(s,V){return s.mode==='packet'?this.drawPacket(s,V):this.drawCloud(s,V);},
+  drawCloud(s,V){const{cx,cy,scale:k}=s,N=s.N,u=s.u||1;let d='';
+    for(let i=0;i<N;i++){const q=s.pts[i];d+=`M${(cx+q[0]*k).toFixed(1)},${(cy-q[1]*k).toFixed(1)}h0`;}
+    let o=`<g data-id="cloud" class="qm-cloud"><path d="${d}" style="stroke-width:${N>400?1.9:2.6}px"/></g>`;
+    if(V.has('nodes')||s.info.nodes.length&&V.has('plot'))s.info.nodes.forEach((r,i)=>{if(s.orb[1]==='s')o+=`<circle cx="${cx}" cy="${cy}" r="${(r*k).toFixed(1)}" class="qm-node" data-id="node${i?i+1:''}"/>`;});
+    if(s.orb[1]==='p')o+=`<line x1="${cx-150}" y1="${cy}" x2="${cx+150}" y2="${cy}" class="qm-node" data-id="node"/>`;
+    if(V.has('bohr')){const rb=s.info.n*s.info.n;o+=`<g data-id="bohr" class="qm-bohr"><circle cx="${cx}" cy="${cy}" r="${(rb*k).toFixed(1)}"/><text x="${cx}" y="${(cy-rb*k-6).toFixed(1)}" text-anchor="middle">Bohr orbit r = ${rb===1?'':rb}a₀</text></g>`;}
+    o+=`<g data-id="nucleus" class="qm-nuc"><circle cx="${cx}" cy="${cy}" r="5"/><text x="${cx+8}" y="${cy+16}">nucleus</text></g>`;
+    if(N&&N<2600){const q=s.pts[N-1];o+=`<g data-id="latest" class="qm-latest"><circle cx="${(cx+q[0]*k).toFixed(1)}" cy="${(cy-q[1]*k).toFixed(1)}" r="5.5"/><circle cx="${(cx+q[0]*k).toFixed(1)}" cy="${(cy-q[1]*k).toFixed(1)}" r="11" class="ring"/></g>`;}
+    o+=`<text x="${cx}" y="${cy+178}" text-anchor="middle" class="qm-count" data-id="count">${N} position${N===1?'':'s'} measured — each dot is one measurement</text>`;
+    // radial probability: the theory curve, and the histogram of the measured distances growing under it
+    const X0=430,X1=620,Y0=300,Y1=95,rx=r=>X0+(X1-X0)*r/s.rmax,pm=Math.max(...s.Pr),py=v=>Y0-(Y0-Y1)*v/pm*.92;
+    o+=`<g data-id="plot" class="qm-plot"><line x1="${X0}" y1="${Y0}" x2="${X1}" y2="${Y0}" class="ax"/><line x1="${X0}" y1="${Y0}" x2="${X0}" y2="${Y1-6}" class="ax"/>`;
+    if(N>20){const nb=28,h=new Array(nb).fill(0);for(let i=0;i<N;i++){const b=Math.floor(s.pts[i][2]/s.rmax*nb);if(b<nb)h[b]++;}
+      const w=s.rmax/nb;h.forEach((c,i)=>{const v=c/N/w;if(!v)return;o+=`<rect x="${rx(i*w).toFixed(1)}" y="${py(v).toFixed(1)}" width="${((X1-X0)/nb-1).toFixed(1)}" height="${(Y0-py(v)).toFixed(1)}" class="bar"/>`;});}
+    o+=`<polyline points="${s.Pr.filter((_,i)=>i%6===0).map((v,i)=>`${rx((i*6+.5)/s.Pr.length*s.rmax).toFixed(1)},${py(v).toFixed(1)}`).join(' ')}" class="curve"/>`;
+    const rm=s.info.rmp;o+=`<g data-id="rmp"><line x1="${rx(rm).toFixed(1)}" y1="${Y0}" x2="${rx(rm).toFixed(1)}" y2="${Y1}" class="mp"/><text x="${(rx(rm)+4).toFixed(1)}" y="${Y1+26}" class="mpt">most probable: ${fmt(rm,rm%1?2:0).replace(/\.00$/,'')} a₀</text></g>`;
+    s.info.nodes.forEach((r,i)=>{o+=`<circle cx="${rx(r).toFixed(1)}" cy="${Y0}" r="3.5" class="nd"/><text x="${rx(r).toFixed(1)}" y="${Y0+14}" text-anchor="middle" class="ndt">node</text>`;});
+    o+=`<text x="${(X0+X1)/2}" y="${Y0+30}" text-anchor="middle" class="lab">distance from nucleus r (a₀)</text><text x="${X0}" y="${Y1-16}" class="lab">probability at distance r: P(r) = 4πr²|ψ|²</text></g>`;
+    return o;},
+  drawPacket(s,V){const sig=s.sig,sp=1/(2*sig),X0=60,X1=600,xr=5,px=x=>X0+(X1-X0)*(x+xr)/(2*xr),T=s.t,o0=[];
+    // position space
+    const Yb=185,H=120,env=x=>Math.exp(-x*x/(2*sig*sig)),pk=1;let o='<g data-id="wave" class="qm-wave">';
+    let re='',den='';for(let i=0;i<=240;i++){const x=-xr+2*xr*i/240,e=Math.exp(-x*x/(4*sig*sig));re+=`${i?'L':'M'}${px(x).toFixed(1)},${(Yb-H*.5-e*Math.cos(s.k0*x-6*T)*H*.42).toFixed(1)}`;den+=`${i?'L':'M'}${px(x).toFixed(1)},${(Yb-env(x)*H).toFixed(1)}`;}
+    o+=`<path d="${den}L${px(xr)},${Yb}L${px(-xr)},${Yb}Z" class="den"/><path d="${re}" class="re"/></g>`;
+    o+=`<line x1="${X0}" y1="${Yb}" x2="${X1}" y2="${Yb}" class="qm-ax"/><text x="${X1}" y="${Yb+16}" text-anchor="end" class="qm-axl">position x</text><text x="${X0}" y="${Yb-H-12}" class="qm-axl">where the electron may be found: |ψ(x)|²</text>`;
+    o+=`<g data-id="dx" class="qm-band x"><rect x="${px(-sig).toFixed(1)}" y="${Yb-H-4}" width="${(px(sig)-px(-sig)).toFixed(1)}" height="${H+4}"/><text x="${px(0)}" y="${Yb+16}" text-anchor="middle">Δx = ${fmt(sig)}</text></g>`;
+    // momentum space
+    const Yb2=380,H2=110,pr=6,pp=p=>X0+(X1-X0)*(p-s.k0+pr)/(2*pr);let d2='';
+    for(let i=0;i<=200;i++){const p=s.k0-pr+2*pr*i/200,v=Math.exp(-(p-s.k0)*(p-s.k0)/(2*sp*sp));d2+=`${i?'L':'M'}${pp(p).toFixed(1)},${(Yb2-v*H2).toFixed(1)}`;}
+    o+=`<g data-id="pdist" class="qm-wave p"><path d="${d2}L${pp(s.k0+pr)},${Yb2}L${pp(s.k0-pr)},${Yb2}Z" class="den"/></g>`;
+    o+=`<line x1="${X0}" y1="${Yb2}" x2="${X1}" y2="${Yb2}" class="qm-ax"/><text x="${X1}" y="${Yb2+16}" text-anchor="end" class="qm-axl">momentum p</text><text x="${X0}" y="${Yb2-H2-12}" class="qm-axl">what its momentum may be: |φ(p)|²</text>`;
+    o+=`<g data-id="dp" class="qm-band p"><rect x="${Math.max(X0,pp(s.k0-sp)).toFixed(1)}" y="${Yb2-H2-4}" width="${(Math.min(X1,pp(s.k0+sp))-Math.max(X0,pp(s.k0-sp))).toFixed(1)}" height="${H2+4}"/><text x="${pp(s.k0)}" y="${Yb2+16}" text-anchor="middle">Δp = ${fmt(sp)}</text></g>`;
+    o+=`<g data-id="product" class="qm-prod"><rect x="${X1-150}" y="${Yb-H-38}" width="150" height="30" rx="8"/><text x="${X1-75}" y="${Yb-H-18}" text-anchor="middle">Δx·Δp = ${fmt(sig*sp)} ħ = ħ/2</text></g>`;
+    return o;},
+  box(s,id){if(s.mode==='packet'){const b={wave:[50,30,560,180],dx:[50,30,560,180],pdist:[50,240,560,160],dp:[50,240,560,160],product:[50,10,560,190]}[id];return b?simBox(...b):simBox(60,40,540,350);}
+    const k=s.scale,c=[s.cx,s.cy];if(id==='nucleus')return simBox(c[0]-25,c[1]-25,50,50);if(id==='cloud')return simBox(c[0]-160,c[1]-160,320,320);
+    if(id==='latest'&&s.N){const q=s.pts[s.N-1];return simBox(c[0]+q[0]*k-20,c[1]-q[1]*k-20,40,40);}
+    if(id==='plot'||id==='rmp')return simBox(410,80,220,240);if(id==='bohr'){const r=s.info.n*s.info.n*k;return simBox(c[0]-r-10,c[1]-r-10,2*r+20,2*r+20);}
+    return simBox(40,30,560,360);},
+  read(s){if(s.mode==='packet')return `Δx = ${fmt(s.sig)} · Δp = ${fmt(1/(2*s.sig))} (units of ħ) · Δx·Δp = ħ/2 — squeeze one and the other spreads`;
+    return `${s.orb} orbital · ${s.N} positions measured · most probable distance ${fmt(s.info.rmp,2).replace(/\.00$/,'')} a₀ (a₀ = 52.9 pm)${s.info.nodes.length?` · ${s.info.nodes.length} radial node${s.info.nodes.length>1?'s':''}`:''} · no fixed path, only probabilities`;},
+  reset(s){const n=this.init(s.p);Object.assign(s,n);},
+  period(s){return s.mode==='packet'?9:8;},
+  show(s){return s.mode==='packet'?9:8;}
+};
 const SIM_Q={
+  quantum:s=>s.mode==='packet'?{dx:s.sig,dp:1/(2*s.sig),product:.5,t:s.t}:{N:s.N,rmp:s.info.rmp,t:s.t},
   pendulum:s=>{const ge=s.ge||s.g,te=s.te||0,ph=s.th-te,v=s.L*s.w,h=s.L*(1-Math.cos(ph)),KE=.5*s.m*v*v,PE=s.m*ge*h;
     return{theta:ph*180/Math.PI,omega:s.w,v,speed:Math.abs(v),a:Math.hypot(ge*Math.sin(ph),s.L*s.w*s.w),at:ge*Math.sin(ph),ac:s.L*s.w*s.w,x:s.L*Math.sin(ph),h,
       T:s.m*(ge*Math.cos(ph)+s.L*s.w*s.w),KE,PE,E:KE+PE,period:2*(s.pi||Math.PI)*Math.sqrt(s.L/ge),geff:ge,theta_eq:te*180/Math.PI};},
@@ -6219,7 +6464,9 @@ function simDeclutter(svg,u){
   const all=[...svg.querySelectorAll('[data-static] text,[data-dyn] text')];
   for(const t of all)if(t._mv){t.removeAttribute('transform');t.style.opacity='';t._mv=0;}
   const items=[];
+  const fixed=[];
   for(const t of all){if(t.parentElement.closest('[transform]'))continue;let b;try{b=t.getBBox();}catch{continue;}if(!b.width)continue;
+    if(t.closest('.ch-at')){fixed.push({x:b.x,y:b.y,w:b.width,h:b.height});continue;}      // an atom's symbol never leaves its atom
     const arrow=!!t.closest('g.sv'),dyn=!!t.closest('[data-dyn]');items.push({t,b:{x:b.x-1.5*u,y:b.y-1*u,w:b.width+3*u,h:b.height+2*u},p:arrow?0:dyn?1:2,g:t.closest('g.sv')});}
   if(items.length<2&&!items.some(i=>i.p===0))return;
   const obs=[];
@@ -6229,7 +6476,7 @@ function simDeclutter(svg,u){
   const ov=(a,b)=>{const ix=Math.min(a.x+a.w,b.x+b.w)-Math.max(a.x,b.x),iy=Math.min(a.y+a.h,b.y+b.h)-Math.max(a.y,b.y);return ix>0&&iy>0?ix*iy:0;};
   const bad=b=>{let o=0;for(const r of obs)o+=ov(b,r);for(const r of placed)o+=ov(b,r)*3;
     if(b.x<vx)o+=(vx-b.x)*b.h*3;if(b.x+b.w>vx+vw)o+=(b.x+b.w-vx-vw)*b.h*3;if(b.y<vy)o+=(vy-b.y)*b.w*3;if(b.y+b.h>vy+vh)o+=(b.y+b.h-vy-vh)*b.w*3;return o;};
-  const placed=[];items.sort((a,b)=>a.p-b.p);
+  const placed=[...fixed];items.sort((a,b)=>a.p-b.p);
   const offs=[[0,0]];for(const d of [.7,1.3,2,3])for(let a=0;a<12;a++){const t=a*Math.PI/6;offs.push([Math.cos(t)*d,Math.sin(t)*d]);}
   for(const it of items){const b=it.b,s=Math.max(b.h,10*u);let best=null,bs=Infinity;
     for(const[dx0,dy0]of offs){const dx=dx0*s*1.6,dy=dy0*s,c={x:b.x+dx,y:b.y+dy,w:b.w,h:b.h},o=bad(c)+Math.hypot(dx,dy)*.02;if(o<bs){bs=o;best=[dx,dy,c];if(o-Math.hypot(dx,dy)*.02<1)break;}}
@@ -6258,9 +6505,10 @@ class SimView{
     if(this.plots&&SIM_Q[this.spec.model]){try{this.plots.add(this.s.t??0,SIM_Q[this.spec.model](this.s));}catch{}}
     if(this.hl)this.svg.querySelectorAll(`[data-id="${CSS.escape(this.hl)}"]`).forEach(x=>x.classList.add('is-focus'));}
   box(id){if(this.optics)return this.oboxes[id];return this.M.box(this.s,id);}
-  play(rate=1){if(this.optics)return;this._loopOn=true;this.rate=rate;this.target=rate;if(!this.running){this.running=true;this.loop();}}
-  pause(){this.running=false;this._loopOn=false;if(this.s&&this.s.S&&this.s.S.probe){try{this.s.S.probe();this.render();}catch{}}}   // stopped: show the exact values at this instant
-  setVectors(v){if(v)this.vecs=new Set(v);this.render();}
+  play(rate=1){if(this.optics)return;if(this.s)this.s.paused=false;this._loopOn=true;this.rate=rate;this.target=rate;if(!this.running){this.running=true;this.loop();}}
+  pause(){this.running=false;this._loopOn=false;if(this.s)this.s.paused=true;if(this.s&&this.s.S&&this.s.S.probe){try{this.s.S.probe();this.render();}catch{}}this.settle();}
+  settle(){cancelAnimationFrame(this._sraf);const go=()=>{if(this.running||!this.s||this.s.ex==null)return;const was=this.s.ex;this.render();if(Math.abs(this.s.ex-was)>.002)this._sraf=requestAnimationFrame(go);};this._sraf=requestAnimationFrame(go);}   // eases the pull-apart in or out while stopped   // stopped: show the exact values at this instant
+  setVectors(v){if(v)this.vecs=new Set(v);this.render();if(!this.running)this.settle();}
   reset(){if(this.optics)return;this.M.reset(this.s);this.render();}
   until(ev,cb){this.waiters.push({ev,cb});}
   snap(ev){if(this.optics)return;for(let i=0;i<60000;i++){if(this.M.step(this.s,.002)===ev)break;}this.render();}
