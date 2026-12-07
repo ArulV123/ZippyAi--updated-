@@ -1472,7 +1472,7 @@ svg.sv-u .sv.is-focus{filter:drop-shadow(0 0 3px rgba(225,29,72,.45))}svg.sv-u .
 .cv-sg{font-size:14px;font-weight:800;fill:var(--txt2);text-anchor:middle}.cv-zz{fill:none;stroke-width:2.4;stroke-linejoin:round}.cv-dot{fill:var(--txt)}.cv-bulb{fill:var(--surf2);stroke:var(--txt);stroke-width:2}.cv-glow{fill:#fde047}
 .cv-m{font-size:13px;font-weight:800;fill:var(--txt)}.cv-mgN{fill:#dc2626;stroke:var(--txt);stroke-width:1.2}.cv-mgS{fill:#2563eb;stroke:var(--txt);stroke-width:1.2}.cv-mt{font-size:14px;font-weight:900;fill:#fff;text-anchor:middle}
 .cv-q{stroke:#fff;stroke-width:1.5}.cv-q.p{fill:#dc2626}.cv-q.n{fill:#2563eb}.cv-qs{font-weight:900;fill:#fff}.cv-pt{stroke:#fff;stroke-width:1}.cv-pt.e{fill:#2563eb}.cv-pt.p{fill:#dc2626}.cv-pt.nn{fill:#94a3b8}.cv-ps{font-weight:900;fill:#fff}
-.cv-shell{fill:none;stroke:var(--bdr3);stroke-width:1.2;stroke-dasharray:4 4}.cv-lt{stroke:var(--txt2);stroke-width:1.6}.cv-at{stroke:#fff;stroke-width:1.2}.cv-liq{opacity:.75}.cv-bk{fill:none;stroke:var(--txt);stroke-width:2.4;stroke-linejoin:round}
+.cv-shell{fill:none;stroke:var(--bdr3);stroke-width:1.2;stroke-dasharray:4 4}.cv-lt{stroke:var(--txt2);stroke-width:1.6}.cv-at{stroke:#fff;stroke-width:1.2}.cv-liq{opacity:.75}.cv-meniscus{stroke:color-mix(in srgb,var(--txt) 45%,transparent);stroke-width:1.4}.cv-grad{stroke:var(--txt2);stroke-width:1.2}.cv-tap{fill:var(--surf2);stroke:var(--txt);stroke-width:1.8}.cv-drip{stroke-width:3;stroke-dasharray:3 9;animation:cvdrip .6s linear infinite}@keyframes cvdrip{to{stroke-dashoffset:-12}}.cv-ray{fill:none;stroke-width:2.6;stroke-linejoin:round;stroke-linecap:round}.cv-ray.white{stroke:var(--txt2);stroke-width:4}.cv-raywh{fill:var(--txt2)}.cv-glass .cv-sh{fill:#bae6fd!important;fill-opacity:.5!important;stroke:#0284c7!important;stroke-width:2!important}.cv-bk{fill:none;stroke:var(--txt);stroke-width:2.4;stroke-linejoin:round}
 .cv-box{fill:none;stroke:var(--txt2);stroke-width:2}.cv-wv{fill:none;stroke-width:2.4}.cv-fl{fill:none;stroke:#f59e0b;stroke-width:1.4;opacity:.8}.cv-fa{fill:#f59e0b}.cv-ax{stroke:var(--txt2);stroke-width:1.4}.cv-axl{font-size:11px;font-weight:700;fill:var(--txt2)}.cv-gd{fill:#dc2626}
 .cv.is-focus .cv-sh,.cv.is-focus .cv-ln,.cv.is-focus .cv-zz{stroke-width:3.6}
 .at-h{font-size:13px;font-weight:800;fill:var(--txt)}.at-n{font-size:12px;font-weight:650;fill:var(--txt2)}.at-fail{font-size:12px;font-weight:750;fill:#b91c1c}
@@ -1596,7 +1596,7 @@ svg.sv-u .sv.is-focus{filter:drop-shadow(0 0 3px rgba(225,29,72,.45))}svg.sv-u .
 .sv-pin{fill:var(--txt)}
 .sv-bob{fill:#475569;stroke:var(--surf);stroke-width:2}
 [data-theme="dark"] .sv-bob{fill:#cbd5e1}
-.sv-mass{fill:var(--surf2);stroke:var(--txt);stroke-width:2}.sv-mlab{font-size:15px;font-style:italic;font-weight:700;fill:var(--txt)}
+.sv-mass{fill:var(--surf2);stroke:var(--txt);stroke-width:2}.sv-poly{fill:color-mix(in srgb,var(--txt2) 14%,var(--surf2));stroke-linejoin:round}.sv-angarc{fill:none;stroke:#f59e0b;stroke-width:2}.sv-anglab{font-size:13px;font-weight:750;fill:#b45309}.sv-mlab{font-size:15px;font-style:italic;font-weight:700;fill:var(--txt)}
 .sv-spring{fill:none;stroke:var(--txt2);stroke-width:2;stroke-linejoin:round}
 .sv-incline{fill:var(--surf2);stroke:var(--txt2);stroke-width:1.6}.sv-anglearc{fill:none;stroke:#d97706;stroke-width:1.8}
 .sv-trace{fill:none;stroke:var(--acc);stroke-width:2.4;stroke-linecap:round}
@@ -1607,6 +1607,12 @@ svg.sv-u .sv.is-focus{filter:drop-shadow(0 0 3px rgba(225,29,72,.45))}svg.sv-u .
 .f-g line{stroke:#dc2626}.f-g path{fill:#dc2626;stroke:#dc2626}.f-g .sv-lab{fill:#dc2626}
 .f-t line{stroke:#059669}.f-t path{fill:#059669;stroke:#059669}.f-t .sv-lab{fill:#059669}
 .f-a line{stroke:#7c3aed}.f-a path{fill:#7c3aed;stroke:#7c3aed}.f-a .sv-lab{fill:#7c3aed}
+.f-x line{stroke:#0f172a}.f-x path{fill:#0f172a;stroke:#0f172a}.f-x .sv-lab{fill:#0f172a}[data-theme=dark] .f-x line{stroke:#e2e8f0}[data-theme=dark] .f-x path{fill:#e2e8f0;stroke:#e2e8f0}[data-theme=dark] .f-x .sv-lab{fill:#e2e8f0}
+.f-p line{stroke:#db2777;stroke-dasharray:6 4}.f-p path{fill:#db2777;stroke:#db2777}.f-p .sv-lab{fill:#db2777}
+.wd-wedge{fill:color-mix(in srgb,#94a3b8 30%,var(--surf2));stroke:var(--txt);stroke-width:2;stroke-linejoin:round}.wd-slope{stroke:var(--txt);stroke-width:2.6}.wd-slope.rough{stroke-dasharray:3 3;stroke:#b45309}
+.wd-ang path{fill:none;stroke:#f59e0b;stroke-width:2}.wd-ang text{font-size:12.5px;font-weight:750;fill:#b45309}.wd-lab{font-size:20px;font-style:italic;font-weight:800;fill:var(--txt2)}
+.wd-blab{font-size:14px;font-style:italic;font-weight:800;fill:var(--txt);pointer-events:none}.wd-start line{stroke:var(--dim);stroke-dasharray:4 4}.wd-start text{font-size:11px;fill:var(--dim)}
+.wd-status rect{fill:var(--surf2);stroke:#16a34a}.wd-status text{font-size:12px;font-weight:800;fill:#15803d}.wd-status.down rect,.wd-status.up rect{stroke:#dc2626}.wd-status.down text,.wd-status.up text{fill:#b91c1c}
 .f-f line{stroke:#ea580c}.f-f path{fill:#ea580c;stroke:#ea580c}.f-f .sv-lab{fill:#c2410c}
 .sv line.sv-halo{stroke:var(--bg)!important;stroke-width:6.5!important;stroke-dasharray:none!important;opacity:.9}.f-f line:not(.sv-halo){stroke-width:3.2}
 .sv-lab{font-size:12.5px;font-weight:700;font-style:italic;paint-order:stroke;stroke:var(--bg);stroke-width:4px}
@@ -4837,10 +4843,13 @@ class SceneCard{
   shotOf(id){let b=this.boxOf(id);                 // the arrow and its body (and anything stacked on it) stay in shot
     if(this.model==='system'&&this.simv&&this.simv.s){try{const mb=this.simv.box(id);if(mb&&mb.w<SIM_W*.9)b=b?{x:Math.min(b.x,mb.x),y:Math.min(b.y,mb.y),w:Math.max(b.x+b.w,mb.x+mb.w)-Math.min(b.x,mb.x),h:Math.max(b.y+b.h,mb.y+mb.h)-Math.min(b.y,mb.y)}:mb;}catch{}}
     return b;}
+  // whole-body parts of the wedge (the push, the acceleration, the status) are framed with the whole wedge, not cropped around themselves
+  wideShot(id,b){if(!b||this.model!=='wedge'||!/^(status|F|a|ma|wedge|floor|start)$/.test(id))return b;
+    const w=this.boxOf('wedge'),k=this.boxOf('block');let u=b;for(const r of [w,k])if(r)u={x:Math.min(u.x,r.x),y:Math.min(u.y,r.y),w:Math.max(u.x+u.w,r.x+r.w)-Math.min(u.x,r.x),h:Math.max(u.y+u.h,r.y+r.h)-Math.min(u.y,r.y)};return u;}
   follow(id,zoom=.6){
     cancelAnimationFrame(this.fraf);this.following=id;
     if(!id)return;
-    const tick=()=>{if(this.following!==id)return;const b=this.shotOf(id);
+    const tick=()=>{if(this.following!==id)return;const b=this.wideShot(id,this.shotOf(id));
       if(b&&this.cur){const t=this.frame(b,zoom,this.model==='system'?1.2:1.7),c=this.cur,k=.08;
         this.applyView({x:c.x+(t.x-c.x)*k,y:c.y+(t.y-c.y)*k,w:c.w+(t.w-c.w)*k,h:c.h+(t.h-c.h)*k});this.view={...this.cur};}
       this.fraf=requestAnimationFrame(tick);};
@@ -4871,7 +4880,8 @@ class SceneCard{
     if(moving){if(this.ink)this.ink.innerHTML='';this.follow(id,.62);this.pointAt(id);return;}
     this.follow(null);
     const b=this.shotOf(id);if(!b){this.pointAt(null);return;}
-    const anchor=this.simv&&!this.simv.optics?this.boxOf({pendulum:'bob',spring:'mass',projectile:'ball',incline:'block',circular:'obj'}[this.model]):null;
+    let anchor=this.simv&&!this.simv.optics?this.boxOf({pendulum:'bob',spring:'mass',projectile:'ball',incline:'block',circular:'obj',wedge:'block'}[this.model]):null;
+    if(anchor)anchor=this.wideShot(id,anchor);
     const U=anchor?{x:Math.min(b.x,anchor.x),y:Math.min(b.y,anchor.y),w:Math.max(b.x+b.w,anchor.x+anchor.w)-Math.min(b.x,anchor.x),h:Math.max(b.y+b.h,anchor.y+anchor.h)-Math.min(b.y,anchor.y)}:b;
     this.setView(this.frame(U,this.model==='system'?.6:.4,this.model==='system'?1.2:1.7),750);
     this.pointAt(id);
@@ -4919,6 +4929,7 @@ class SceneCard{
     const sv=this.simv,a=info.act||{};
     if(!sv||sv.optics)return;
     sv.waiters=[];
+    if(a.F!=null&&sv.M.setF){sv.M.setF(sv.s,+a.F);sv.render();}            // "what if F were smaller / bigger?": the same set-up, run again
     if(this.model==='canvas'||this.model==='scene3d'){if(a.set)sv.M.apply(sv.s,a.set);if(!sv.running&&a.do!=='pause')sv.play(a.rate||1);sv.render();}   // custom animation: this step's changes glide in
     if(a.vectors)sv.setVectors(a.vectors);
     if(a.do==='reset'){sv.reset();sv.play(a.rate||1);}
@@ -5570,6 +5581,9 @@ function sysBuild(P,spec){
     let fx,area,I;const m=b.m||1;
     if(shape==='box'||shape==='block'){const w=b.w||.5,h=b.h||.5;fx=P.Box(w/2,h/2);area=w*h;I=m*(w*w+h*h)/12;}
     else if(shape==='rod'||shape==='plank'||shape==='beam'){const L=b.L||b.w||1,t=b.h||Math.max(.02,L*.035);fx=P.Box(L/2,t/2);area=L*t;I=m*L*L/12;}
+    else if(shape==='polygon'&&(b.pts||[]).length>=3){const Q=b.pts;fx=P.Polygon(Q.map(q=>V(q[0],q[1])));let A=0,J=0;   // any outline: wedge, ramp, step, trapezium…
+      for(let i=0;i<Q.length;i++){const[x1,y1]=Q[i],[x2,y2]=Q[(i+1)%Q.length],c=x1*y2-x2*y1;A+=c;J+=c*(x1*x1+x1*x2+x2*x2+y1*y1+y1*y2+y2*y2);}
+      area=Math.abs(A/2)||1e-3;I=m*Math.abs(J)/(6*Math.abs(A)||1);}
     else{const r=b.r||.25;fx=P.Circle(r);area=Math.PI*r*r;I=(SYS_I[b.inertia||shape]??(shape==='point'||shape==='particle'?0:.5))*m*r*r;}
     const f=body.createFixture(fx,{density:m/area,friction:b.mu??0,restitution:b.e??0});f.setUserData({body:id,mu:b.mu??0});
     if(!fixed){body.setMassData({mass:m,center:V(0,0),I:Math.max(I,1e-6)});
@@ -5677,7 +5691,7 @@ SIM_MODELS.system={
   init(p){
     const S=sysBuild(planck,p);
     // fit the bodies and where they actually go (a dry run), not the whole floor; a body that travels far is followed by the camera
-    const ext=id=>{const sp=S.bodies[id].spec;return sp.shape==='rod'||sp.shape==='plank'||sp.shape==='beam'?(sp.L||sp.w||1)/2:sp.r||Math.max(sp.w||.5,sp.h||.5)/2;};
+    const ext=id=>{const sp=S.bodies[id].spec;if(sp.shape==='polygon'&&sp.pts)return Math.max(...sp.pts.map(q=>Math.hypot(q[0],q[1])));return sp.shape==='rod'||sp.shape==='plank'||sp.shape==='beam'?(sp.L||sp.w||1)/2:sp.r||Math.max(sp.w||.5,sp.h||.5)/2;};
     const pts=[],add=(x,y)=>pts.push([x,y]);
     for(const id of S.order){const b=S.bodies[id].body.getPosition(),e=ext(id);add(b.x-e,b.y-e);add(b.x+e,b.y+e);}
     for(const k in S.joints){const J=S.joints[k];if(J.c){add(J.c.x-J.r,J.c.y-J.r);add(J.c.x+J.r,J.c.y+J.r+.15);}if(J.at)add(J.at.x,J.at.y);}
@@ -5759,8 +5773,8 @@ SIM_MODELS.system={
     s.ex=s.ex==null?tgtEx:s.ex+(tgtEx-s.ex)*.16;if(Math.abs(tgtEx-s.ex)<.004)s.ex=tgtEx;const ex=s.ex*(3-2*s.ex)*s.ex;   // eased
     const lvl={},hidx={},OF={};
     const lev=(id,d=0)=>{if(lvl[id]!=null)return lvl[id];if(d>8)return 0;lvl[id]=0;const B=S.bodies[id];let L=0;
-      for(const k in B.cs||{}){const C=B.cs[k];if(k.startsWith('s:')||!S.bodies[k])continue;const n=Math.hypot(C.N.x,C.N.y);if(n>1e-6&&C.N.y>.7*n)L=Math.max(L,1+lev(k,d+1));}return lvl[id]=L;};
-    const side=S.order.filter(id=>!S.bodies[id].spec.fixed).sort((a,b)=>S.bodies[a].body.getPosition().x-S.bodies[b].body.getPosition().x);
+      for(const k in B.cs||{}){const C=B.cs[k];if(k.startsWith('s:')||!S.bodies[k]||S.bodies[k].spec.shape==='polygon')continue;const n=Math.hypot(C.N.x,C.N.y);if(n>1e-6&&C.N.y>.7*n)L=Math.max(L,1+lev(k,d+1));}return lvl[id]=L;};
+    const side=S.order.filter(id=>!S.bodies[id].spec.fixed&&S.bodies[id].spec.shape!=='polygon').sort((a,b)=>S.bodies[a].body.getPosition().x-S.bodies[b].body.getPosition().x);
     let run=0;side.forEach((id,i)=>{if(i){const pv=side[i-1],C=(S.bodies[id].cs||{})[pv];const n=C?Math.hypot(C.N.x,C.N.y):0;run=C&&n>1e-6&&Math.abs(C.N.x)>.7*n?run+1:0;}hidx[id]=run;});
     for(const id of S.order){const L=lev(id);OF[id]={x:(hidx[id]||0)*30*u*ex,y:-L*34*u*ex};}
     const ofs=id=>OF[id]||{x:0,y:0};
@@ -5775,11 +5789,23 @@ SIM_MODELS.system={
     for(const id of S.order){const B=S.bodies[id],sp=B.spec,b=B.body,p=b.getPosition(),ang=-b.getAngle()*180/Math.PI,x=X(p.x)+ofs(id).x,y=Y(p.y)+ofs(id).y;
       if(sp.shape==='box'||sp.shape==='block'){const w=(sp.w||.5)*k,h=(sp.h||.5)*k;
         o+=`<g transform="translate(${x},${y}) rotate(${ang})"><rect x="${-w/2}" y="${-h/2}" width="${w}" height="${h}" rx="3" class="sv-mass${sp.fixed?' fixed':''}" data-id="${id}"/></g>`;}
+      else if(sp.shape==='polygon'&&sp.pts){const Q=sp.pts.map(q=>[q[0]*k,-q[1]*k]);
+        o+=`<g transform="translate(${x},${y}) rotate(${ang})"><path d="M${Q.map(q=>q[0].toFixed(1)+','+q[1].toFixed(1)).join(' L')} Z" class="sv-mass sv-poly${sp.fixed?' fixed':''}" data-id="${id}"/></g>`;
+        // the slope angle at each sharp corner on its base, as in a textbook figure
+        const W=sp.pts.map(q=>{const c=Math.cos(b.getAngle()),sn=Math.sin(b.getAngle());return[p.x+q[0]*c-q[1]*sn,p.y+q[0]*sn+q[1]*c];}),yb=Math.min(...W.map(q=>q[1]));
+        W.forEach((q,i)=>{if(Math.abs(q[1]-yb)>1e-3)return;const pr=W[(i+W.length-1)%W.length],nx=W[(i+1)%W.length];
+          const e=[pr,nx].map(r=>Math.atan2(r[1]-q[1],r[0]-q[0])),d=Math.abs(((e[0]-e[1]+3*Math.PI)%(2*Math.PI))-Math.PI),deg=d*180/Math.PI;
+          if(deg<4||deg>84)return;const R=Math.min(30,.3*k*Math.hypot(nx[0]-q[0],nx[1]-q[1])),X0=X(q[0])+ofs(id).x,Y0=Y(q[1])+ofs(id).y,a1=-e[0],a2=-e[1],
+            sw=((a2-a1+3*Math.PI)%(2*Math.PI))-Math.PI>0?1:0,mid=a1+(((a2-a1+3*Math.PI)%(2*Math.PI))-Math.PI)/2;
+          o+=`<g data-id="${S._angTaken?'angle_'+id+i:(S._angTaken=1,'angle')}"><path d="M${X0+Math.cos(a1)*R},${Y0+Math.sin(a1)*R} A${R},${R} 0 0 ${sw} ${X0+Math.cos(a2)*R},${Y0+Math.sin(a2)*R}" class="sv-angarc"/>
+            <text x="${X0+Math.cos(mid)*(R+16)}" y="${Y0+Math.sin(mid)*(R+16)+4}" text-anchor="middle" class="sv-anglab">${Math.round(deg)}°</text></g>`;});
+        S._angTaken=0;}
       else if(['rod','plank','beam'].includes(sp.shape)){const L=(sp.L||sp.w||1)*k,t=Math.max(5,(sp.h||(sp.L||1)*.035)*k);
         o+=`<g transform="translate(${x},${y}) rotate(${ang})"><rect x="${-L/2}" y="${-t/2}" width="${L}" height="${t}" rx="${t/2}" class="sv-rod" data-id="${id}"/></g>`;}
       else{const r=Math.max(4,(sp.r||.25)*k),a=b.getAngle();
         o+=`<circle cx="${x}" cy="${y}" r="${r}" class="sv-bob${sp.shape==='point'||sp.shape==='particle'?' pt':''}" data-id="${id}"/>${r>8?`<line x1="${x}" y1="${y}" x2="${x+Math.cos(a)*r}" y2="${y-Math.sin(a)*r}" class="sv-spoke"/>`:''}`;}
-      const isBox=sp.shape==='box'||sp.shape==='block',th=b.getAngle(),hw=isBox?(sp.w||.5)*k/2:Math.max(4,(sp.r||.25)*k),hh=isBox?(sp.h||.5)*k/2:hw,
+      const isPoly=sp.shape==='polygon'&&sp.pts,isBox=sp.shape==='box'||sp.shape==='block',th=b.getAngle(),
+        hw=isPoly?Math.max(...sp.pts.map(q=>Math.abs(q[0])))*k:isBox?(sp.w||.5)*k/2:Math.max(4,(sp.r||.25)*k),hh=isPoly?Math.max(...sp.pts.map(q=>Math.abs(q[1])))*k:isBox?(sp.h||.5)*k/2:hw,
         upx=-Math.sin(th),upy=-Math.cos(th),ex=Math.abs(Math.cos(th))*hw+Math.abs(Math.sin(th))*hh,ey=Math.abs(Math.sin(th))*hw+Math.abs(Math.cos(th))*hh;
       geo[id]={x,y,hw,hh,upx,upy,isBox,ex,ey};if(!['rod','plank','beam'].includes(sp.shape)){lay.add(x-ex-2*u,y-ey-2*u,2*ex+4*u,2*ey+4*u);geo[id].rect=lay.R[lay.R.length-1];}}
     // vectors, per body — weight, normal, applied force and tension act along lines through the centre of mass; friction acts at the contact face
@@ -5866,6 +5892,8 @@ SIM_MODELS.system={
     // 3) a body's own name: in a free corner inside it, or just outside
     for(const id of S.order){const B=S.bodies[id],sp=B.spec,G=geo[id];if(!G)continue;let tag=lab(id,sp);if(!tag||(sp.shape==='point'&&!sp.label))continue;
       if(['rod','plank','beam'].includes(sp.shape)){o+=`<text x="${G.x}" y="${G.y-10*u}" class="sv-blab" text-anchor="middle">${mmEsc(tag)}</text>`;continue;}
+      if(sp.shape==='polygon'){const fs=Math.max(11,Math.min(20,G.hh*.55/u,G.hw*1.1/u/Math.max(1,tag.length*.62)));   // a wedge carries its name inside, as in a figure
+        o+=`<text x="${G.x}" y="${G.y+fs*u*.35}" class="sv-mlab" text-anchor="middle" style="font-size:${(fs*u).toFixed(1)}px">${mmEsc(tag)}</text>`;continue;}
       const fitQ=t=>Math.min(13,(G.hw*.82/u)/(t.length*.62),G.hh*.62/u);
       const full=tag;if(fitQ(tag)<9.5){const mk=String(sp.label||'').match(/\d+(?:\.\d+)?\s*kg/i);const one=/^[A-Za-z]\w?$/.test(id),idm=mk?id+' '+mk[0].replace(/\s+/g,''):id;tag=one&&mk&&fitQ(idm)>=9.5?idm:one?id:mk?mk[0].replace(/\s+/,' '):sysSub(id);}   // too long for a corner: its letter (and mass), else just the mass
       const mine=arrs.filter(A=>A.body===id&&Math.hypot(A.x0-G.x,A.y0-G.y)<1&&Math.hypot(A.dx,A.dy)>=3).map(A=>{const n=Math.hypot(A.dx,A.dy);return[A.dx/n,A.dy/n];});
@@ -7221,14 +7249,92 @@ const SIM_Q={
 const CV_COL={blue:'#2563eb',red:'#dc2626',green:'#16a34a',orange:'#f97316',purple:'#7c3aed',gray:'#64748b',grey:'#64748b',yellow:'#eab308',
   black:'var(--txt)',pink:'#db2777',teal:'#0d9488',brown:'#92400e',cyan:'#0891b2',gold:'#ca8a04',silver:'#94a3b8',white:'#ffffff'};
 const cvCol=(c,d)=>CV_COL[c]||(/^#[0-9a-f]{6}$/i.test(c||'')?c:d);
-const CV_NUM=['x','y','x2','y2','w','h','r','rx','ry','size','angle','q','amp','wl','speed','opacity','level','glow','at','n','lines','spin','Z','N','temp','len'];
+const CV_NUM=['x','y','x2','y2','w','h','r','rx','ry','size','angle','q','amp','wl','speed','opacity','level','glow','at','n','lines','spin','Z','N','temp','len','a1','a2','width','ri'];
 const cvF=x=>(+x).toFixed(1);
 const CV_WORDS={battery:()=>['battery','cell','emf','source'],resistor:()=>['resistor','resistance'],bulb:()=>['bulb','lamp'],switch:()=>['switch','key'],
   capacitor:()=>['capacitor','plates'],coil:()=>['coil','solenoid','inductor','turns'],magnet:()=>['magnet','north pole','south pole','bar magnet'],
   field:()=>['field lines','field'],nucleus:()=>['nucleus','nuclei'],atom:o=>['atom',o.text&&String(o.text)],lattice:()=>['unit cell','lattice','cube'],
   beaker:()=>['beaker','solution','liquid'],particles:()=>['particles','molecules','gas'],wave:()=>['wave'],photon:()=>['photon','light'],
   spring:()=>['spring'],graph:()=>['graph','curve'],electron:()=>['electrons','electron'],proton:()=>['protons','proton'],neutron:()=>['neutrons','neutron'],
-  charge:o=>(+o.q||1)>0?['positive charge','proton','cation']:['negative charge','electron','anion'],arrow:()=>[],wire:()=>['wire']};
+  charge:o=>(+o.q||1)>0?['positive charge','proton','cation']:['negative charge','electron','anion'],arrow:()=>[],wire:()=>['wire'],polygon:o=>[o.label&&String(o.label),'shape'].filter(Boolean),arc:()=>['angle','theta','θ'],flask:o=>['flask','conical flask','round bottom flask',o.label&&String(o.label)].filter(Boolean),testtube:()=>['test tube','tube'],burette:()=>['burette','titrant'],ray:o=>o.white?['white light','light','ray','spectrum','beam']:['ray','light','beam','laser'],path:o=>[o.label&&String(o.label)].filter(Boolean)};
+// ── apparatus drawn properly (flasks, test tubes, burettes) and light rays that really refract ──
+let cvClipN=0;
+function cvLiquid(F,shape,x,y0,top,lv,col){        // liquid filling a vessel outline up to a level (clipped to the inside)
+  const id='cvc'+(++cvClipN),ly=y0-(y0-top)*Math.max(0,Math.min(1,lv));
+  return `<clipPath id="${id}"><path d="${shape}"/></clipPath><rect x="${F(x-400)}" y="${F(ly)}" width="800" height="${F(Math.max(0,y0-ly+2))}" clip-path="url(#${id})" style="fill:${col}" class="cv-liq"/>`+
+    (lv>0.01?`<line x1="${F(x-400)}" y1="${F(ly)}" x2="${F(x+400)}" y2="${F(ly)}" clip-path="url(#${id})" class="cv-meniscus"/>`:'');}
+function cvFlask(o,F){   // x = centre, y = base; w = body width, h = full height
+  const x=+o.x||0,y=+o.y||0,w=o.w||110,h=o.h||150,k=String(o.kind||'conical'),r=Math.min(8,w*.06);let body;
+  if(k==='round'){const R=w/2,nw=w*.24,cy=y-R,ny=cy-R*Math.sqrt(1-(nw/2/R)**2),top=y-h;
+    body=`M${F(x-nw/2-3)},${F(top)} L${F(x-nw/2)},${F(top+4)} L${F(x-nw/2)},${F(ny)} A${F(R)},${F(R)} 0 1 0 ${F(x+nw/2)},${F(ny)} L${F(x+nw/2)},${F(top+4)} L${F(x+nw/2+3)},${F(top)}`;}
+  else if(k==='volumetric'){const R=w/2,nw=Math.max(10,w*.16),top=y-h,bh=R*1.5,sh=y-bh;
+    body=`M${F(x-nw/2)},${F(top)} L${F(x-nw/2)},${F(sh)} C${F(x-nw/2)},${F(sh+bh*.25)} ${F(x-R)},${F(sh+bh*.2)} ${F(x-R)},${F(y-bh*.38)} L${F(x-R)},${F(y-r)} Q${F(x-R)},${F(y)} ${F(x-R+r)},${F(y)} L${F(x+R-r)},${F(y)} Q${F(x+R)},${F(y)} ${F(x+R)},${F(y-r)} L${F(x+R)},${F(y-bh*.38)} C${F(x+R)},${F(sh+bh*.2)} ${F(x+nw/2)},${F(sh+bh*.25)} ${F(x+nw/2)},${F(sh)} L${F(x+nw/2)},${F(top)}`;}
+  else{const nw=w*.3,nh=h*.32,top=y-h,sh=top+nh;                              // conical (Erlenmeyer)
+    body=`M${F(x-nw/2-3)},${F(top)} L${F(x-nw/2)},${F(top+4)} L${F(x-nw/2)},${F(sh)} L${F(x-w/2+r*.4)},${F(y-r)} Q${F(x-w/2)},${F(y)} ${F(x-w/2+r)},${F(y)} L${F(x+w/2-r)},${F(y)} Q${F(x+w/2)},${F(y)} ${F(x+w/2-r*.4)},${F(y-r)} L${F(x+nw/2)},${F(sh)} L${F(x+nw/2)},${F(top+4)} L${F(x+nw/2+3)},${F(top)}`;}
+  const inner=body.replace(/^M[^L]*L/,'M')+' Z';
+  let g=cvLiquid(F,inner,x,y,y-h,(o.level??.35)*(k==='volumetric'?.55:k==='round'?.62:.7),cvCol(o.fill,'#93c5fd'))+`<path d="${body}" class="cv-bk"/>`;
+  if(k==='volumetric'){const ly=y-h*.72;g+=`<line x1="${F(x-w*.13)}" y1="${F(ly)}" x2="${F(x+w*.13)}" y2="${F(ly)}" class="cv-grad"/>`;}
+  return g;}
+function cvTube(o,F){     // test tube: x = centre, y = top
+  const x=+o.x||0,y=+o.y||0,w=o.w||26,h=o.h||130,R=w/2,b=y+h;
+  const body=`M${F(x-R-3)},${F(y)} L${F(x-R)},${F(y+3)} L${F(x-R)},${F(b-R)} A${F(R)},${F(R)} 0 0 0 ${F(x+R)},${F(b-R)} L${F(x+R)},${F(y+3)} L${F(x+R+3)},${F(y)}`;
+  return cvLiquid(F,body.replace(/^M[^L]*L/,'M')+' Z',x,b,y,o.level??.4,cvCol(o.fill,'#93c5fd'))+`<path d="${body}" class="cv-bk"/>`;}
+function cvBurette(o,F){  // burette: x = centre, y = top; level falls as liquid runs out
+  const x=+o.x||0,y=+o.y||0,w=o.w||16,h=o.h||220,R=w/2,b=y+h;let g='';
+  const body=`M${F(x-R)},${F(y)} L${F(x-R)},${F(b)} L${F(x+R)},${F(b)} L${F(x+R)},${F(y)}`;
+  g+=cvLiquid(F,body+' Z',x,b,y+6,o.level??.8,cvCol(o.fill,'#93c5fd'))+`<path d="${body}" class="cv-bk"/>`;
+  for(let i=0;i<=10;i++){const yy=y+8+(h-14)*i/10;g+=`<line x1="${F(x-R)}" y1="${F(yy)}" x2="${F(x-R+(i%5?5:9))}" y2="${F(yy)}" class="cv-grad"/>`;}
+  const open=!!o.on;g+=`<rect x="${F(x-R*.6)}" y="${F(b)}" width="${F(R*1.2)}" height="12" class="cv-bk"/><rect x="${F(x-R*2)}" y="${F(b+3)}" width="${F(R*4)}" height="6" rx="3" class="cv-tap" transform="rotate(${open?90:0} ${F(x)} ${F(b+6)})"/>
+    <path d="M${F(x-R*.4)},${F(b+12)} L${F(x-1.5)},${F(b+30)} L${F(x+1.5)},${F(b+30)} L${F(x+R*.4)},${F(b+12)}" class="cv-bk"/>`;
+  if(open)g+=`<line x1="${F(x)}" y1="${F(b+32)}" x2="${F(x)}" y2="${F(b+70)}" class="cv-drip" style="stroke:${cvCol(o.fill,'#93c5fd')}"/>`;
+  return g;}
+// a light ray, traced exactly: straight in each medium, Snell's law at every face of a glass shape (any object with 'ri'),
+// total internal reflection when it must; white light splits into colours (n rises toward violet: Cauchy n = A + B/λ²)
+function cvRayTrace(s,o){
+  const glass=s.order.map(id=>s.O[id]).filter(g=>g!==o&&+g.ri>1&&(g.opacity??1)>.05).map(g=>({g,P:cvOutline(g)})).filter(q=>q.P&&q.P.length>=3);
+  const a=(o.angle||0)*Math.PI/180,start=[+o.x||0,+o.y||0],dir0=[Math.cos(a),Math.sin(a)];
+  const inside=(P,p)=>{let c=false;for(let i=0,j=P.length-1;i<P.length;j=i++){const[xi,yi]=P[i],[xj,yj]=P[j];if((yi>p[1])!==(yj>p[1])&&p[0]<(xj-xi)*(p[1]-yi)/(yj-yi)+xi)c=!c;}return c;};
+  const nOf=(q,wl)=>{const n0=+q.g.ri,disp=q.g.disp??3.5;return n0+disp*4200*(1/(wl*wl)-1/(589*589))*(n0-1)/0.5;};   // dispersion scaled to the glass (×3.5 so the fan is visible; disp:1 = real glass)
+  const walls=s.order.map(id=>s.O[id]).filter(g=>g!==o&&(g.type==='line'||g.type==='wire')&&(g.opacity??1)>.05&&(g.mirror||g.stop||/screen|wall|mirror/i.test(g.id+' '+(g.label||''))))
+    .map(g=>({A:[+g.x||0,+g.y||0],B:[g.x2??g.x,g.y2??g.y],mirror:!!g.mirror||/mirror/i.test(g.id+' '+(g.label||''))}));
+  const trace=wl=>{let p=start.slice(),d=dir0.slice(),cur=glass.find(q=>inside(q.P,p))||null;const pts=[p.slice()];
+    for(let bounce=0;bounce<14;bounce++){let best=null;
+      for(const w of walls){const ex=w.B[0]-w.A[0],ey=w.B[1]-w.A[1],den=d[0]*ey-d[1]*ex;if(Math.abs(den)<1e-9)continue;            // mirrors reflect, screens stop it
+        const t=((w.A[0]-p[0])*ey-(w.A[1]-p[1])*ex)/den,u=((w.A[0]-p[0])*d[1]-(w.A[1]-p[1])*d[0])/den;if(t>1e-4&&u>=0&&u<=1&&(!best||t<best.t)){const L=Math.hypot(ex,ey);best={t,w,nx:-ey/L,ny:ex/L};}}
+      for(const q of glass){const P=q.P;for(let i=0;i<P.length;i++){const A=P[i],B=P[(i+1)%P.length],ex=B[0]-A[0],ey=B[1]-A[1],den=d[0]*ey-d[1]*ex;if(Math.abs(den)<1e-9)continue;
+        const t=((A[0]-p[0])*ey-(A[1]-p[1])*ex)/den,u=((A[0]-p[0])*d[1]-(A[1]-p[1])*d[0])/den;if(t>1e-4&&u>=-1e-9&&u<=1+1e-9&&(!best||t<best.t)){const L=Math.hypot(ex,ey);best={t,q,nx:-ey/L,ny:ex/L};}}}
+      if(!best){pts.push([p[0]+d[0]*900,p[1]+d[1]*900]);break;}
+      p=[p[0]+d[0]*best.t,p[1]+d[1]*best.t];pts.push(p.slice());
+      let nx=best.nx,ny=best.ny;if(nx*d[0]+ny*d[1]>0){nx=-nx;ny=-ny;}                              // normal against the ray
+      if(best.w){if(!best.w.mirror)break;const ci=-(nx*d[0]+ny*d[1]);d=[d[0]+2*ci*nx,d[1]+2*ci*ny];p=[p[0]+d[0]*1e-3,p[1]+d[1]*1e-3];continue;}
+      const n1=cur?nOf(cur,wl):1,next=cur===best.q?null:best.q,n2=next?nOf(next,wl):1,eta=n1/n2,ci=-(nx*d[0]+ny*d[1]),k=1-eta*eta*(1-ci*ci);
+      if(k<0){d=[d[0]+2*ci*nx,d[1]+2*ci*ny];}                                                       // total internal reflection: stays inside
+      else{const f=eta*ci-Math.sqrt(k);d=[eta*d[0]+f*nx,eta*d[1]+f*ny];cur=next;}
+      p=[p[0]+d[0]*1e-3,p[1]+d[1]*1e-3];}
+    return pts;};
+  return o.white?[410,450,490,530,570,610,660].map(wl=>({wl,pts:trace(wl)})):[{wl:o.wl||0,pts:trace(o.wl||589)}];}
+function cvOutline(g){const x=+g.x||0,y=+g.y||0;
+  if(g.type==='polygon'){const P=(g.pts||[]);if(!g.angle)return P;const cx=P.reduce((a,p)=>a+p[0],0)/P.length,cy=P.reduce((a,p)=>a+p[1],0)/P.length,a=g.angle*Math.PI/180,c=Math.cos(a),s=Math.sin(a);
+    return P.map(([px,py])=>[cx+(px-cx)*c-(py-cy)*s,cy+(px-cx)*s+(py-cy)*c]);}
+  if(g.type==='rect'){const w=g.w||40,h=g.h||30;return[[x,y],[x+w,y],[x+w,y+h],[x,y+h]];}
+  if(g.type==='circle'||g.type==='ellipse'){const rx=g.rx||g.r||12,ry=g.ry||g.r||12;return Array.from({length:72},(_,i)=>[x+rx*Math.cos(i/72*2*Math.PI),y+ry*Math.sin(i/72*2*Math.PI)]);}
+  return null;}
+function cvRay(s,o,F){
+  const L=(o._len??1e9),rays=cvRayTrace(s,o);let g='';
+  const clip=pts=>{const out=[pts[0]];let left=L;for(let i=1;i<pts.length&&left>0;i++){const a=out[out.length-1],b=pts[i],d=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    if(d<=left){out.push(b);left-=d;}else{out.push([a[0]+(b[0]-a[0])*left/d,a[1]+(b[1]-a[1])*left/d]);left=0;}}return out;};
+  const col=wl=>o.white?wlColor(wl):cvCol(o.color,wl?wlColor(wl):'#dc2626');
+  if(o.white){const P0=rays[0].pts;g+=`<line x1="${F(P0[0][0])}" y1="${F(P0[0][1])}" x2="${F(clip(P0)[Math.min(1,clip(P0).length-1)][0])}" y2="${F(clip(P0)[Math.min(1,clip(P0).length-1)][1])}" class="cv-ray white"/>`;}
+  rays.forEach(({wl,pts},i)=>{const P=clip(o.white?pts.slice(1):pts);if(o.white&&L<Math.hypot(pts[1][0]-pts[0][0],pts[1][1]-pts[0][1]))return;
+    const Q=o.white?clip(pts).slice(1):P;if(Q.length<2)return;
+    g+=`<polyline points="${Q.map(p=>F(p[0])+','+F(p[1])).join(' ')}" class="cv-ray" style="stroke:${col(wl)}"/>`;
+    const k=Q.length-1,a=Q[k-1],b=Q[k],dl=Math.hypot(b[0]-a[0],b[1]-a[1]);
+    if(dl>30&&(!o.white||i===0||i===rays.length-1)){const ux=(b[0]-a[0])/dl,uy=(b[1]-a[1])/dl,mx=a[0]+(b[0]-a[0])*.5,my=a[1]+(b[1]-a[1])*.5;
+      g+=`<path d="M${F(mx+ux*6)},${F(my+uy*6)} l${F(-ux*10-uy*5)},${F(-uy*10+ux*5)} l${F(uy*10)},${F(-ux*10)}Z" style="fill:${col(wl)}"/>`;}});
+  if(o.white){const P0=rays[0].pts,a=P0[0],b=P0[1],m=[(a[0]+b[0])/2,(a[1]+b[1])/2];if(Math.hypot(b[0]-a[0],b[1]-a[1])>40)g+=`<path d="M${F(m[0]+6)},${F(m[1])} l-10,-5 l0,10Z" class="cv-raywh" transform="rotate(${F((o.angle||0))} ${F(m[0])} ${F(m[1])})"/>`;}
+  if(o.label){const a=rays[0].pts[0],b=rays[0].pts[1],ang=Math.atan2(b[1]-a[1],b[0]-a[0]),m=[a[0]+(b[0]-a[0])*.4,a[1]+(b[1]-a[1])*.4];
+    g+=`<text x="${F(m[0]+Math.sin(ang)*14)}" y="${F(m[1]-Math.cos(ang)*14)}" text-anchor="middle" class="cv-lab">${esc(String(o.label))}</text>`;}
+  return g;}
 SIM_MODELS.canvas={
   events:['settled'],vectors:[],
   init(p){const s={p,t:0,O:{},order:[],tw:[],rnd:qmRand(13579),fc:null};
@@ -7242,6 +7348,7 @@ SIM_MODELS.canvas={
       for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));o._path={P,L,tot:L[L.length-1]||1};o._d=0;}},
   // a step changes things: numbers glide (1.2 s), everything else switches at once
   apply(s,set,dur=1.2){(set||[]).forEach(ch=>{const o=s.O[ch.id];if(!o)return;
+    if(o.type==='ray'&&ch.opacity>0&&(o.opacity??1)<.05)o._len=0;                     // a ray switched on grows out from its source
     for(const k in ch){if(k==='id')continue;const v=ch[k];
       if(CV_NUM.includes(k)&&typeof v==='number'&&typeof o[k]==='number'){s.tw=s.tw.filter(w=>!(w.o===o&&w.k===k));s.tw.push({o,k,a:o[k],b:v,t0:s.t,d:dur});}
       else if(k==='move'){o.move={...(o.move||{}),...v};this.prep(s,o);}
@@ -7250,6 +7357,7 @@ SIM_MODELS.canvas={
     if(s.tw.length){s.tw.forEach(w=>{const u=chEase((s.t-w.t0)/w.d);w.o[w.k]=w.a+(w.b-w.a)*u;});const n0=s.tw.length;s.tw=s.tw.filter(w=>s.t-w.t0<w.d);if(n0&&!s.tw.length)ev='settled';}
     for(const id of s.order){const o=s.O[id];
       if(o._path){o._d+=dt*(o.move.speed??60);}
+      if(o.type==='ray'){o._len=(o._len??0)+dt*(o.speed||420);}
       if(o.type==='particles'&&o._P){const sp=(o.speed??60)*(o.temp!=null?Math.sqrt(Math.max(.05,o.temp)/300):1),W=o.w||100,H=o.h||100;
         o._P.forEach(q=>{q.x+=q.vx*sp*dt;q.y+=q.vy*sp*dt;const half=o.split&&!o.open,x0=o.x+(half&&q.k?W/2:0)+4,x1=o.x+(half&&!q.k?W/2:W)-4;
           if(q.x<x0){q.x=x0;q.vx=Math.abs(q.vx);}if(q.x>x1){q.x=x1;q.vx=-Math.abs(q.vx);}if(q.y<o.y+4){q.y=o.y+4;q.vy=Math.abs(q.vy);}if(q.y>o.y+H-4){q.y=o.y+H-4;q.vy=-Math.abs(q.vy);}
@@ -7276,7 +7384,7 @@ SIM_MODELS.canvas={
         out+=`<polyline points="${pts.filter((_,i)=>i%2===0).map(p=>cvF(p[0])+','+cvF(p[1])).join(' ')}" class="cv-fl"/>${hd}`;}});
     o._key=key;o._svg=out;return out;},
   draw(s,V){let out='';for(const id of s.order){const o=s.O[id];if((o.opacity??1)<.02)continue;
-      const body=this.one(s,o);if(body)out+=`<g data-id="${esc(o.id)}" class="cv cv-${o.type}" style="opacity:${Math.max(0,Math.min(1,o.opacity)).toFixed(2)}">${body}</g>`;}
+      const body=this.one(s,o);if(body)out+=`<g data-id="${esc(o.id)}" class="cv cv-${o.type}${+o.ri>1?' cv-glass':''}" style="opacity:${Math.max(0,Math.min(1,o.opacity)).toFixed(2)}">${body}</g>`;}
     return out;},
   one(s,o){const c=cvCol(o.color,'var(--txt)'),x=+o.x||0,y=+o.y||0,x2=o.x2??x,y2=o.y2??y,F=cvF,T=t=>esc(String(t??''));
     const lab=(lx,ly,txt,anc='middle')=>txt?`<text x="${F(lx)}" y="${F(ly)}" text-anchor="${anc}" class="cv-lab">${T(txt)}</text>`:'';
@@ -7290,7 +7398,13 @@ SIM_MODELS.canvas={
       case'line':case'wire':g=`<line x1="${F(x)}" y1="${F(y)}" x2="${F(x2)}" y2="${F(y2)}" style="stroke:${o.type==='wire'?'var(--txt2)':c}" class="cv-ln${o.dash?' dash':''}${o.move&&o.move.flow?' flow':''}"/>`+lab((x+x2)/2,(y+y2)/2-8,o.label);break;
       case'curve':{const P=(o.pts||[]).filter(p=>Array.isArray(p));if(P.length<2)break;g=`<polyline points="${P.map(p=>F(p[0])+','+F(p[1])).join(' ')}${o.closed?' '+F(P[0][0])+','+F(P[0][1]):''}" style="stroke:${c};fill:${o.fill?cvCol(o.fill,'none'):'none'}" class="cv-ln${o.dash?' dash':''}"/>`;
         if(o.label)g+=lab(P[0][0],P[0][1]-10,o.label);break;}
-      case'arrow':{const{L,ux,uy}=seg(),h=Math.min(12,L*.4);g=`<line x1="${F(x)}" y1="${F(y)}" x2="${F(x2-ux*h*.7)}" y2="${F(y2-uy*h*.7)}" style="stroke:${c}" class="cv-ar"/><path d="M${F(x2)},${F(y2)} l${F(-ux*h-uy*h*.5)},${F(-uy*h+ux*h*.5)} l${F(uy*h)},${F(-ux*h)}Z" style="fill:${c}"/>`+lab(x2+ux*14,y2+uy*14+4,o.label);break;}
+      case'polygon':{const P=(o.pts||[]).filter(p=>Array.isArray(p));if(P.length<3)break;const cx=P.reduce((a,p)=>a+p[0],0)/P.length,cy=P.reduce((a,p)=>a+p[1],0)/P.length;
+        g=`<polygon points="${P.map(p=>F(p[0])+','+F(p[1])).join(' ')}" style="stroke:${c};fill:${o.fill?cvCol(o.fill,'none'):'color-mix(in srgb,'+c+' 10%,transparent)'};fill-opacity:${o.fill?.38:1};stroke-width:${F(o.width||2)}" class="cv-sh"${o.angle?` transform="rotate(${F(o.angle)} ${F(cx)} ${F(cy)})"`:''}/>`+(o.label?lab(cx,cy+5,o.label):'');break;}
+      case'path':{if(!o.d)break;g=`<path d="${T(o.d)}" style="stroke:${c};fill:${o.fill?cvCol(o.fill,'none'):'none'};fill-opacity:.38;stroke-width:${F(o.width||2)}" class="cv-ln${o.dash?' dash':''}"${o.angle||x||y?` transform="translate(${F(x)} ${F(y)}) rotate(${F(o.angle||0)})"`:''}/>`;if(o.label)g+=lab(x,y-10,o.label);break;}
+      case'arc':{const R=o.r||28,a1=(o.a1??0)*Math.PI/180,a2=(o.a2??30)*Math.PI/180,sw=a2>a1?1:0,big=Math.abs(a2-a1)>Math.PI?1:0,mid=(a1+a2)/2;   // y down: angles measured clockwise on screen from +x
+        g=`<path d="M${F(x+Math.cos(a1)*R)},${F(y+Math.sin(a1)*R)} A${F(R)},${F(R)} 0 ${big} ${sw} ${F(x+Math.cos(a2)*R)},${F(y+Math.sin(a2)*R)}" style="stroke:${cvCol(o.color,'#f59e0b')};fill:none;stroke-width:2"/>`
+          +(o.label?`<text x="${F(x+Math.cos(mid)*(R+20))}" y="${F(y+Math.sin(mid)*(R+20)+4)}" text-anchor="middle" class="cv-lab" style="fill:${cvCol(o.color,'#b45309')}">${T(o.label)}</text>`:'');break;}
+      case'arrow':{const{L,ux,uy}=seg(),h=Math.min(12,L*.4);g=`<line x1="${F(x)}" y1="${F(y)}" x2="${F(x2-ux*h*.7)}" y2="${F(y2-uy*h*.7)}" style="stroke:${c}" class="cv-ar"/><path d="M${F(x2)},${F(y2)} l${F(-ux*h-uy*h*.5)},${F(-uy*h+ux*h*.5)} l${F(uy*h)},${F(-ux*h)}Z" style="fill:${c}"/>`+lab((x+x2)/2-uy*14*(uy>0?-1:1),(y+y2)/2+ux*14*(uy>0?-1:1)-(Math.abs(uy)<.5?2:-4),o.label,Math.abs(uy)>.5?(ux<0?'end':'start'):'middle');break;}
       case'text':g=`<text x="${F(x)}" y="${F(y)}" text-anchor="${['start','middle','end'].includes(o.anchor)?o.anchor:'middle'}" class="cv-t" style="fill:${c};font-size:${F(Math.max(9,Math.min(26,o.size||13)))}px">${T(o.text)}</text>`;break;
       case'label':{const w=Math.max(30,String(o.text||'').length*7.2+16);g=`<rect x="${F(x-w/2)}" y="${F(y-14)}" width="${F(w)}" height="24" rx="7" class="cv-lb" style="stroke:${cvCol(o.color,'var(--bdr2)')}"/><text x="${F(x)}" y="${F(y+3)}" text-anchor="middle" class="cv-t">${T(o.text)}</text>`;break;}
       case'battery':{const{ux,uy,mx,my}=seg(),nx=-uy,ny=ux;g=wires(6)+`<line x1="${F(mx-ux*6+nx*16)}" y1="${F(my-uy*6+ny*16)}" x2="${F(mx-ux*6-nx*16)}" y2="${F(my-uy*6-ny*16)}" class="cv-pl"/><line x1="${F(mx+ux*6+nx*8)}" y1="${F(my+uy*6+ny*8)}" x2="${F(mx+ux*6-nx*8)}" y2="${F(my+uy*6-ny*8)}" class="cv-pl th"/>`
@@ -7327,6 +7441,10 @@ SIM_MODELS.canvas={
         if(kind==='bcc')at.push([.5,.5,.5,'b']);if(kind==='fcc')[[.5,.5,0],[.5,.5,1],[.5,0,.5],[.5,1,.5],[0,.5,.5],[1,.5,.5]].forEach(q=>at.push([...q,'f']));
         at.sort((A,B)=>B[2]-A[2]).forEach(([i,j,k,t])=>{const p=P(i,j,k);g+=`<circle cx="${F(p[0])}" cy="${F(p[1])}" r="${F(rr*(t==='c'?1:1.15))}" class="cv-at ${t}" style="fill:${t==='c'?c==='var(--txt)'?'#64748b':c:cvCol(o.fill,'#dc2626')}"/>`;});
         g+=lab(x+a/2+d[0]/2,y+24,o.label||({sc:'simple cubic: 1 atom per cell',bcc:'body-centred cubic: 2 atoms per cell',fcc:'face-centred cubic: 4 atoms per cell'}[kind]));break;}
+      case'flask':g=cvFlask(o,F)+lab(x,y+18,o.label);break;
+      case'testtube':g=cvTube(o,F)+lab(x,y+(o.h||130)+20,o.label);break;
+      case'burette':g=cvBurette(o,F)+lab(x+(o.w||16)/2+8,y+10,o.label,'start');break;
+      case'ray':g=cvRay(s,o,F);break;
       case'beaker':{const w=o.w||110,h=o.h||130,lv=Math.max(0,Math.min(1,o.level??.6));g=`<rect x="${F(x)}" y="${F(y+h*(1-lv))}" width="${F(w)}" height="${F(h*lv)}" style="fill:${cvCol(o.fill,'#93c5fd')}" class="cv-liq"/><path d="M${F(x-6)},${F(y)} L${F(x)},${F(y+6)} L${F(x)},${F(y+h)} L${F(x+w)},${F(y+h)} L${F(x+w)},${F(y)}" class="cv-bk"/>`+lab(x+w/2,y+h+18,o.label);break;}
       case'particles':{const W=o.w||100,H=o.h||100;g=`<rect x="${F(x)}" y="${F(y)}" width="${F(W)}" height="${F(H)}" class="cv-box"/>`+(o.split&&!o.open?`<line x1="${F(x+W/2)}" y1="${F(y)}" x2="${F(x+W/2)}" y2="${F(y+H)}" class="cv-box"/>`:'');
         (o._P||[]).forEach(q=>{g+=`<circle cx="${F(q.x)}" cy="${F(q.y)}" r="${F(o.r||4)}" style="fill:${q.k?cvCol(o.fill,'#dc2626'):c==='var(--txt)'?'#2563eb':c}"/>`;});g+=lab(x+W/2,y-8,o.label);break;}
@@ -7529,6 +7647,95 @@ function s3Hull(P){const p=P.map(q=>[q[0],q[1]]).sort((a,b)=>a[0]-b[0]||a[1]-b[1
   for(let i=p.length-1;i>=0;i--){const q=p[i];while(hi.length>=2&&cr(hi[hi.length-2],hi[hi.length-1],q)<=0)hi.pop();hi.push(q);}
   return lo.slice(0,-1).concat(hi.slice(0,-1));}
 SIM_Q.scene3d=s=>{const o={};for(const k of s.order){const b=s.O[k];['r','h','w','tilt','angle','opacity','at'].forEach(f=>{if(typeof b[f]==='number')o[`${f}_${k}`]=b[f];});if(b.type==='section'){o['e_'+k]=b._e;o['beta_'+k]=b._beta;}}return o;};
+
+// ═══════════════════════════════════════════════════════════
+//  BLOCK ON A MOVABLE WEDGE — smooth floor, the incline smooth or rough, a horizontal force F on the wedge (or none).
+//  Newton's laws for both bodies are solved exactly (static friction if it can hold, else sliding friction), so the block
+//  stays put, slides down or slides up exactly as it should. The camera rides with the wedge; the floor slides past.
+// ═══════════════════════════════════════════════════════════
+function wdSolve(p,F){
+  const{M,m,g,mu}=p,t=p.th*Math.PI/180,c=Math.cos(t),s=Math.sin(t);
+  // unknowns [A (wedge, to the left), q (block along the slope, up), N, f (friction on the block, up the slope)]
+  const sol=(fixQ,fFix)=>{// rows: block x, block y, wedge x
+    // m(-A + q c) = -N s + f c ; m q s = N c + f s - m g ; -M A = -F + N s - f c
+    const R=[];if(fixQ){// q = 0: unknowns A, N, f
+      R.push([-m,s,-c,0],[0,-c,-s,-m*g],[-M,-s,c,-F]);}
+    else{// f = fFix*N: unknowns A, q, N
+      R.push([-m,m*c,s-fFix*c,0],[0,m*s,-(c+fFix*s),-m*g],[-M,0,-(s-fFix*c),-F]);}
+    const det=a=>a[0][0]*(a[1][1]*a[2][2]-a[1][2]*a[2][1])-a[0][1]*(a[1][0]*a[2][2]-a[1][2]*a[2][0])+a[0][2]*(a[1][0]*a[2][1]-a[1][1]*a[2][0]);
+    const A=R.map(r=>r.slice(0,3)),b=R.map(r=>r[3]),D=det(A);if(Math.abs(D)<1e-12)return null;
+    return[0,1,2].map(j=>det(A.map((r,i)=>r.map((v,k)=>k===j?b[i]:v)))/D);};
+  let st=sol(true);                                   // can the block stay at rest relative to the wedge?
+  if(st){const[A,N,f]=st;if(N>=0&&Math.abs(f)<=mu*N+1e-9)return{A,q:0,N,f,mode:'together'};}
+  let dir=0;{const fr=sol(false,0);dir=fr?Math.sign(fr[1])||-1:-1;}          // which way it would slide without friction
+  const k=sol(false,-dir*mu);if(!k)return{A:0,q:0,N:0,f:0,mode:'together'};const[A,q,N]=k;
+  return{A,q,N,f:-dir*mu*N,mode:q>0?'up':'down'};
+}
+SIM_MODELS.wedge={
+  events:['start','edge','end'],vectors:['mg','N','F','a','ma','Nx','Ny','f'],
+  init(p){const P={M:+p.M||4,m:+p.m||1,th:+p.theta||30,g:+p.g||9.8,mu:+p.mu||0};const t=P.th*Math.PI/180;
+    const c=Math.cos(t),s=Math.sin(t),mu=P.mu,Amin=P.g*(s-mu*c)/(c+mu*s),Amax=c-mu*s>1e-9?P.g*(s+mu*c)/(c-mu*s):Infinity;
+    const Fmin=Math.max(0,(P.M+P.m)*Amin),Fmax=(P.M+P.m)*Amax,F=p.F!=null&&+p.F>=0?+p.F:Fmin;   // F < 0 (not given): the force that keeps the block still
+    const B=2.4,H=B*Math.tan(t),blk=Math.min(.42,.16*Math.hypot(B,H)),Ls=Math.hypot(B,H);
+    const s0=s3c(+p.s0||.55,.2,.85)*Ls,k=Math.min(300/B,215/Math.max(H,.6));
+    return{p,P,Fmin,Fmax,F,sol:wdSolve(P,F),t:0,Xw:0,Vw:0,sq:s0,vq:0,s0,B,H,Ls,blk,k,done:false,edge:false,started:false};},
+  setF(s,ratio){s.F=Math.max(0,s.Fmin*ratio);s.sol=wdSolve(s.P,s.F);this.reset(s,true);},
+  step(s,dt){if(s.done)return;const t0=s.t;s.t+=dt;let ev;
+    if(!s.started&&s.t>.25){s.started=true;ev='start';}
+    const S=s.sol;s.Vw+=-S.A*dt;s.Xw+=s.Vw*dt;                       // the wedge moves left with acceleration A
+    if(!s.edge){s.vq+=S.q*dt;s.sq+=s.vq*dt;
+      if(s.sq<s.blk*.6||s.sq>s.Ls-s.blk*.6){s.sq=Math.max(s.blk*.6,Math.min(s.Ls-s.blk*.6,s.sq));s.edge=true;ev='edge';}}
+    else{s.vq=0;}
+    if(s.t>=3.2){s.done=true;return'end';}
+    return ev;},
+  statics(){return'';},
+  draw(s,V){
+    const{B,H,k,blk,P}=s,th=P.th*Math.PI/180,c=Math.cos(th),sn=Math.sin(th),u=s.u||1,f1=x=>x.toFixed(1);
+    // camera rides with the wedge: wedge's world x = Xw; screen: wedge bottom-left corner at (170, 330)
+    const ox=170,oy=330,X=x=>ox+(x-s.Xw)*k,Y=y=>oy-y*k;let o='';
+    // floor sliding past, and a post where the wedge started
+    const x0=s.Xw-ox/k-1,x1=s.Xw+(640-ox)/k+1,st=.25;o+=`<line x1="0" y1="${oy}" x2="640" y2="${oy}" class="sv-floor" data-id="floor"/>`;
+    for(let x=Math.floor(x0/st)*st;x<x1;x+=st)o+=`<line x1="${f1(X(x))}" y1="${oy}" x2="${f1(X(x)-6)}" y2="${oy+7}" class="sv-hatch"/>`;
+    o+=`<text x="630" y="${oy+24}" class="sv-small" text-anchor="end">smooth floor</text>`;
+    if(Math.abs(s.Xw)>.05){const xs=X(B);if(xs>0&&xs<640)o+=`<g class="wd-start" data-id="start"><line x1="${f1(xs)}" y1="${oy-H*k-16}" x2="${f1(xs)}" y2="${oy}"/><text x="${f1(xs+4)}" y="${f1(oy-H*k-20)}">start</text></g>`;}
+    // the wedge
+    o+=`<polygon points="${f1(X(s.Xw))},${oy} ${f1(X(s.Xw+B))},${oy} ${f1(X(s.Xw+B))},${f1(Y(H))}" class="wd-wedge" data-id="wedge"/>`;
+    o+=`<line x1="${f1(X(s.Xw))}" y1="${oy}" x2="${f1(X(s.Xw+B))}" y2="${f1(Y(H))}" class="wd-slope${P.mu>0?' rough':''}" data-id="slope"/>`;
+    const ar=30;o+=`<g data-id="angle" class="wd-ang"><path d="M${f1(X(s.Xw)+ar)},${oy} A${ar},${ar} 0 0 0 ${f1(X(s.Xw)+ar*c)},${f1(oy-ar*sn)}"/><text x="${f1(X(s.Xw)+ar+8)}" y="${oy-6}">θ = ${fmt(P.th,0)}°</text></g>`;
+    o+=`<text x="${f1(X(s.Xw+B*.72))}" y="${f1(oy-H*k*.22)}" text-anchor="middle" class="wd-lab">M</text>`;
+    // the block on the slope
+    const bx=s.Xw+s.sq*c-(blk/2)*sn,by=s.sq*sn+(blk/2)*c,BX=X(bx),BY=Y(by),hb=blk*k/2;
+    o+=`<g transform="translate(${f1(BX)},${f1(BY)}) rotate(${f1(-P.th)})"><rect x="${f1(-hb)}" y="${f1(-hb)}" width="${f1(2*hb)}" height="${f1(2*hb)}" rx="3" class="sv-mass" data-id="block"/><text x="0" y="4" text-anchor="middle" class="wd-blab">m</text></g>`;
+    // forces (exact values from the solution), drawn from where they act
+    const S=s.sol,mg=P.m*P.g,Fm=Math.max(mg,S.N,s.F,1e-6),L=v=>Math.max(16,78*Math.pow(Math.abs(v)/Fm,.6));
+    const arrow=(x,y,dx,dy,val,cls,lab,id,opt={})=>{const n=Math.hypot(dx,dy)||1,l=L(val);return simArrow(+f1(x),+f1(y),+f1(dx/n*l),+f1(dy/n*l),cls,lab,id,opt);};
+    if(V.has('mg'))o+=arrow(BX,BY,0,1,mg,'f-g','mg','mg');
+    if(V.has('N')&&S.N>1e-6)o+=arrow(BX,BY,-sn,-c,S.N,'f-t','N','N');                 // normal: perpendicular to the slope, away from it
+    if(V.has('Nx')&&S.N>1e-6)o+=arrow(BX,BY,-1,0,S.N*sn,'f-t','N sinθ','Nx',{dash:1});
+    if(V.has('Ny')&&S.N>1e-6)o+=arrow(BX,BY,0,-1,S.N*c,'f-t','N cosθ','Ny',{dash:1});
+    if((V.has('f')||P.mu>0)&&Math.abs(S.f)>1e-6){const d=Math.sign(S.f);o+=arrow(BX+hb*sn*.9,BY+hb*c*.9,d*c,-d*sn,Math.abs(S.f),'f-f','f','f');}
+    if(V.has('F')&&s.F>1e-6){const ry=Y(H*.35);o+=simArrow(+f1(X(s.Xw+B)+L(s.F)+4),+f1(ry),-L(s.F),0,'f-x','F','F');}
+    if(V.has('a')&&Math.abs(S.A)>1e-6){const ay=Y(H)-34;o+=simArrow(+f1(X(s.Xw+B*.75)),+f1(ay),-(S.A>0?1:-1)*52,0,'f-a',`a = ${fmt(Math.abs(S.A),2)} m/s²`,'a');}
+    if(V.has('ma')&&Math.abs(S.A)>1e-6)o+=arrow(BX,BY,S.A>0?1:-1,0,P.m*Math.abs(S.A),'f-p','ma (pseudo)','ma',{dash:1});
+    // what the block is doing, relative to the wedge
+    const rel=s.edge?(S.mode==='up'?'reached the top':'reached the bottom'):S.mode==='together'?'at rest relative to the wedge':S.mode==='up'?'sliding UP the slope':'sliding DOWN the slope';
+    o+=`<g data-id="status" class="wd-status ${S.mode}"><rect x="${640-218}" y="14" width="208" height="28" rx="8"/><text x="${640-114}" y="33" text-anchor="middle">block: ${rel}</text></g>`;
+    return o;},
+  box(s,id){return simBox(80,60,480,300);},
+  read(s){const S=s.sol,P=s.P,r=s.F/(s.Fmin||1);
+    return `F = ${fmt(s.F,2)} N${Math.abs(r-1)<1e-6?' = F_min':` (${fmt(r,2)} × F_min)`} · F_min = (M+m)g${P.mu?'·(sinθ−μcosθ)/(cosθ+μsinθ)':' tanθ'} = ${fmt(s.Fmin,2)} N · wedge a = ${fmt(S.A,2)} m/s² · N = ${fmt(S.N,2)} N · block ${S.mode==='together'?'stays put':'slides '+S.mode}`;},
+  reset(s,keep){const n=this.init({...s.p,F:s.F});const F=s.F;Object.assign(s,n,{F,sol:wdSolve(n.P,F)});},
+  period(s){return 3.2;},show(s){return 3.2;}
+};
+const s3c=(v,a,b)=>Math.max(a,Math.min(b,v));
+SIM_Q.wedge=s=>({F:s.F,Fmin:s.Fmin,Fmax:s.Fmax,a:s.sol.A,A:s.sol.A,N:s.sol.N,f:s.sol.f,q:s.sol.q,v:Math.abs(s.Vw),x:Math.abs(s.Xw),t:s.t,theta:s.P.th});
+SC_CUES.wedge={ev:[[/\b(reaches? the (top|bottom)|slides? (off|all the way))\b/i,'edge']],
+  tg:[[/\b(pseudo|fictitious|inertial force|in the wedge'?s frame)\b/i,'ma'],[/\b(horizontal component|N ?sin)/i,'Nx'],[/\b(vertical component|N ?cos)/i,'Ny'],
+    [/\b(normal( force| reaction)?)\b/i,'N'],[/\b(friction\w*)\b/i,'f'],[/\b(weight|gravity|mg)\b/i,'mg'],[/\b(applied force|force F|horizontal force|push\w*)\b/i,'F'],
+    [/\b(accelerat\w*)\b/i,'a'],[/\b(angle|θ|theta|inclin\w*)\b/i,'angle'],[/\b(slope|incline|inclined face|face)\b/i,'slope'],[/\b(at rest relative|relative to the wedge|slid\w* (up|down))\b/i,'status'],
+    [/\b(block)\b/i,'block'],[/\b(wedge)\b/i,'wedge'],[/\b(floor)\b/i,'floor']],
+  move:/\b(moves?|accelerat\w*|together|slides?|watch|push\w*|starts?)\b/i,
+  still:/\b(free[- ]body|forces acting|before|initially)\b/i};
 
 const SIM_QNAME={P:'P (kPa)',V:'V (L)',U:'ΔU (J)',W:'W (J)',Q:'Q (J)',B:'B (N)',Fv:'F_v (N)',theta:'θ (°)',omega:'ω (rad/s)',v:'v (m/s)',a:'a (m/s²)',x:'x (m)',y:'y (m)',vx:'vₓ (m/s)',vy:'v_y (m/s)',F:'F (N)',s:'s (m)',angle:'angle (°)',ac:'a_c (m/s²)',T:'T (N)',w:'ω (rad/s)',r:'r',Omega:'Ω',L:'|L|',Lz:'L_z',KE:'KE'};
 const simQLabel=k=>{const[b,id]=k.split('_');return(SIM_QNAME[b]||b)+(id?` of ${sysSub(id)}`:'');};
