@@ -4854,6 +4854,33 @@ function scExLayout(box){
     (cur?cur.lastChild:out).appendChild(el);}
   box.innerHTML='';box.appendChild(out);
 }
+// A hard problem's animation is built and checked on the server after the worked answer; collect it when ready.
+function startSceneJob(jid,chatId,userText){
+  const row=document.createElement('div');row.className='mrow bot-row';
+  row.innerHTML=`<div class="msg-av zl msg"><svg viewBox="0 0 48 48" role="img" aria-label="Zippy AI"><use href="#zlogo"/></svg></div><div class="mbody" style="width:100%;min-width:0"><div class="msender">Zippy AI</div><div class="scjob" style="border:1px solid var(--bdr);border-radius:12px;padding:12px 14px;font-size:.86rem;color:var(--txt2);display:flex;gap:10px;align-items:center"><span class="scjob-dot" style="width:10px;height:10px;border-radius:50%;background:var(--acc,#6c5ce7);animation:scjobPulse 1.2s ease-in-out infinite"></span><span data-msg>Building the animation and checking that every part is correct…</span><span data-t style="margin-left:auto;font-variant-numeric:tabular-nums;color:var(--dim)"></span></div></div>`;
+  if(!document.getElementById('scjobCss')){const st=document.createElement('style');st.id='scjobCss';st.textContent='@keyframes scjobPulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}';document.head.appendChild(st);}
+  document.getElementById('msgwrap').appendChild(row);scrollB();
+  const msg=row.querySelector('[data-msg]'),tEl=row.querySelector('[data-t]'),t0=Date.now();let misses=0,done=false;
+  const tick=setInterval(()=>{tEl.textContent=Math.round((Date.now()-t0)/1000)+'s';},1000);
+  const finish=(text)=>{done=true;clearInterval(tick);if(text){msg.textContent=text;row.querySelector('.scjob-dot').style.animation='none';row.querySelector('.scjob-dot').style.background='var(--dim)';tEl.textContent='';}else row.remove();};
+  const poll=async()=>{
+    if(done)return;
+    if(Date.now()-t0>7*60e3){finish('The animation took too long this time. Ask again to rebuild it.');return;}
+    let j=null;try{const r=await fetch(`${BACKEND}/scene/${jid}`,{cache:'no-store'});j=await r.json();misses=0;}catch{if(++misses>6){finish("Couldn't reach the server to collect the animation. Ask again to rebuild it.");return;}}
+    if(j&&j.status==='done'&&j.scene&&j.scene.board){
+      finish('');
+      if(chatId!==curId)return;                               // the user moved to another chat meanwhile
+      const rt=getT();renderScene(j.scene,rt,true);
+      dispMsgs.push({role:'bot',content:'',time:rt,lu:userText,scene:j.scene});
+      apiHist.push({role:'assistant',content:`[Visual explanation "${j.scene.title}"`+(j.scene.answer?` → ${j.scene.answer}`:'')+']'});
+      try{saveCur();}catch{}
+      return;
+    }
+    if(j&&(j.status==='failed'||j.status==='missing')){finish(j.status==='missing'?j.error:"I couldn't build an animation for this that passed Zippy's correctness check, so I've left the worked solution above rather than show a wrong picture. Ask again to try once more.");return;}
+    setTimeout(poll,4000);
+  };
+  setTimeout(poll,5000);
+}
 function renderScene(sc,time,animate=true){
   if(!sc||!sc.board)return;
   rmEmpty();
@@ -10054,8 +10081,9 @@ async function sendMsg(){
       const shown=reply||'No response received.';
       renderBot(shown,rt,true,text,thinking,sources,!!data.study,!!data.steps);
       dispMsgs.push({role:'bot',content:shown,time:rt,lu:text,thinking,sources,study:!!data.study,steps:!!data.steps});
-      if(reply&&reply.length>40&&!data.retry)AnswerCache.put(acKey,{reply,sources,study:!!data.study,steps:!!data.steps});
+      if(reply&&reply.length>40&&!data.retry&&!data.scene_job)AnswerCache.put(acKey,{reply,sources,study:!!data.study,steps:!!data.steps});
       apiHist.push({role:'assistant',content:shown});
+      if(data.scene_job)startSceneJob(data.scene_job,chatId,text);   // hard problem: the checked animation follows
     }
     if(apiHist.length>40)apiHist=apiHist.slice(-40);
     if(isFirst){
