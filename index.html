@@ -4854,32 +4854,58 @@ function scExLayout(box){
     (cur?cur.lastChild:out).appendChild(el);}
   box.innerHTML='';box.appendChild(out);
 }
-// A hard problem's animation is built and checked on the server after the worked answer; collect it when ready.
+// An animation is built, checked and improved on the server; this card shows each step live and collects it when ready.
+// If the server pauses to save quota, the best version so far is shown with a warning and a "Continue building" button.
 function startSceneJob(jid,chatId,userText){
+  if(!document.getElementById('scjobCss')){const st=document.createElement('style');st.id='scjobCss';st.textContent=
+    '@keyframes scjobPulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}'+
+    '.scjob{border:1px solid var(--bdr);border-radius:12px;padding:12px 14px;font-size:.86rem;color:var(--txt2)}'+
+    '.scjob-top{display:flex;gap:10px;align-items:center}.scjob-dot{width:10px;height:10px;border-radius:50%;background:var(--acc,#6c5ce7);animation:scjobPulse 1.2s ease-in-out infinite;flex:none}'+
+    '.scjob-log{margin:8px 0 0 20px;padding:0;list-style:none;font-size:.8rem;line-height:1.55}.scjob-log li{opacity:.75}.scjob-log li.now{opacity:1;font-weight:600}'+
+    '.scjob-warn{border:1px solid #e0a100;background:rgba(224,161,0,.09);border-radius:12px;padding:12px 14px;font-size:.86rem;color:var(--txt)}'+
+    '.scjob-warn b{display:block;margin-bottom:4px}.scjob-warn ul{margin:6px 0 10px 18px;padding:0;font-size:.8rem;color:var(--txt2)}'+
+    '.scjob-btn{border:0;border-radius:10px;padding:8px 14px;font-weight:700;cursor:pointer;background:var(--acc,#6c5ce7);color:#fff;font-size:.85rem}'+
+    '.scjob-btn:disabled{opacity:.6;cursor:default}';document.head.appendChild(st);}
+  const av=`<div class="msg-av zl msg"><svg viewBox="0 0 48 48" role="img" aria-label="Zippy AI"><use href="#zlogo"/></svg></div>`;
   const row=document.createElement('div');row.className='mrow bot-row';
-  row.innerHTML=`<div class="msg-av zl msg"><svg viewBox="0 0 48 48" role="img" aria-label="Zippy AI"><use href="#zlogo"/></svg></div><div class="mbody" style="width:100%;min-width:0"><div class="msender">Zippy AI</div><div class="scjob" style="border:1px solid var(--bdr);border-radius:12px;padding:12px 14px;font-size:.86rem;color:var(--txt2);display:flex;gap:10px;align-items:center"><span class="scjob-dot" style="width:10px;height:10px;border-radius:50%;background:var(--acc,#6c5ce7);animation:scjobPulse 1.2s ease-in-out infinite"></span><span data-msg>Building the animation and checking that every part is correct…</span><span data-t style="margin-left:auto;font-variant-numeric:tabular-nums;color:var(--dim)"></span></div></div>`;
-  if(!document.getElementById('scjobCss')){const st=document.createElement('style');st.id='scjobCss';st.textContent='@keyframes scjobPulse{0%,100%{opacity:.3;transform:scale(.8)}50%{opacity:1;transform:scale(1)}}';document.head.appendChild(st);}
+  row.innerHTML=`${av}<div class="mbody" style="width:100%;min-width:0"><div class="msender">Zippy AI</div><div class="scjob"><div class="scjob-top"><span class="scjob-dot"></span><span data-msg>Building the animation and checking that every part is correct…</span><span data-t style="margin-left:auto;font-variant-numeric:tabular-nums"></span></div><ul class="scjob-log" data-log></ul></div></div>`;
   document.getElementById('msgwrap').appendChild(row);scrollB();
-  const msg=row.querySelector('[data-msg]'),tEl=row.querySelector('[data-t]'),t0=Date.now();let misses=0,done=false;
+  const msg=row.querySelector('[data-msg]'),tEl=row.querySelector('[data-t]'),log=row.querySelector('[data-log]');
+  const t0=Date.now();let misses=0,done=false,lastNote='';
   const tick=setInterval(()=>{tEl.textContent=Math.round((Date.now()-t0)/1000)+'s';},1000);
-  const finish=(text)=>{done=true;clearInterval(tick);if(text){msg.textContent=text;row.querySelector('.scjob-dot').style.animation='none';row.querySelector('.scjob-dot').style.background='var(--dim)';tEl.textContent='';}else row.remove();};
+  const addNote=n=>{if(!n||n===lastNote)return;lastNote=n;log.querySelectorAll('li.now').forEach(li=>{li.classList.remove('now');li.textContent='✓ '+li.textContent.replace(/^• /,'');});
+    const li=document.createElement('li');li.className='now';li.textContent='• '+n;log.appendChild(li);while(log.children.length>6)log.removeChild(log.firstChild);msg.textContent='Working on your animation…';};
+  const stop=()=>{done=true;clearInterval(tick);};
+  const showScene=sc=>{if(chatId!==curId)return;const rt=getT();renderScene(sc,rt,true);
+    dispMsgs.push({role:'bot',content:'',time:rt,lu:userText,scene:sc});
+    apiHist.push({role:'assistant',content:`[Visual explanation "${sc.title}"`+(sc.answer?` → ${sc.answer}`:'')+']'});try{saveCur();}catch{}};
+  const paused=j=>{                                       // stopped to save quota: best version + warning + Continue building
+    stop();row.remove();
+    if(j.scene&&j.scene.board)showScene(j.scene);
+    if(chatId!==curId)return;
+    const w=document.createElement('div');w.className='mrow bot-row';
+    const errs=(j.errs||[]).slice(0,4).map(e=>`<li>${String(e).replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}</li>`).join('');
+    w.innerHTML=`${av}<div class="mbody" style="width:100%;min-width:0"><div class="msender">Zippy AI</div><div class="scjob-warn"><b>⚠️ ${j.error||'Stopped to save quota'}</b>${j.scene?'The animation above is the best version so far.':'No animation could be finished yet.'} Tap <i>Continue building</i> and Zippy will carry on improving it from where it stopped.${errs?`<ul>${errs}</ul>`:'<div style="height:8px"></div>'}<button class="scjob-btn">▶ Continue building</button></div></div>`;
+    document.getElementById('msgwrap').appendChild(w);scrollB();
+    const btn=w.querySelector('button');
+    btn.onclick=async()=>{btn.disabled=true;btn.textContent='Starting…';
+      try{const r=await fetch(`${BACKEND}/scene/${j._jid}/continue`,{method:'POST'});const d=await r.json();
+        if(d.jid){w.remove();startSceneJob(d.jid,chatId,userText);return;}
+        btn.textContent=d.error||'This animation expired. Ask again to rebuild it.';}
+      catch{btn.disabled=false;btn.textContent='▶ Continue building (retry)';}};
+  };
   const poll=async()=>{
     if(done)return;
-    if(Date.now()-t0>7*60e3){finish('The animation took too long this time. Ask again to rebuild it.');return;}
-    let j=null;try{const r=await fetch(`${BACKEND}/scene/${jid}`,{cache:'no-store'});j=await r.json();misses=0;}catch{if(++misses>6){finish("Couldn't reach the server to collect the animation. Ask again to rebuild it.");return;}}
-    if(j&&j.status==='done'&&j.scene&&j.scene.board){
-      finish('');
-      if(chatId!==curId)return;                               // the user moved to another chat meanwhile
-      const rt=getT();renderScene(j.scene,rt,true);
-      dispMsgs.push({role:'bot',content:'',time:rt,lu:userText,scene:j.scene});
-      apiHist.push({role:'assistant',content:`[Visual explanation "${j.scene.title}"`+(j.scene.answer?` → ${j.scene.answer}`:'')+']'});
-      try{saveCur();}catch{}
-      return;
-    }
-    if(j&&(j.status==='failed'||j.status==='missing')){finish(j.status==='missing'?j.error:"I couldn't build an animation for this that passed Zippy's correctness check, so I've left the worked solution above rather than show a wrong picture. Ask again to try once more.");return;}
-    setTimeout(poll,4000);
+    let j=null;try{const r=await fetch(`${BACKEND}/scene/${jid}`,{cache:'no-store'});j=await r.json();misses=0;}
+    catch{if(++misses>6){paused({error:"Couldn't reach the server — check your connection",_jid:jid});return;}}
+    if(j&&j.status==='done'&&j.scene&&j.scene.board){stop();row.remove();showScene(j.scene);return;}
+    if(j&&j.status==='working')addNote(j.note);
+    if(j&&(j.status==='paused'||j.status==='failed')){j._jid=jid;paused(j);return;}
+    if(j&&j.status==='missing'){stop();msg.textContent=j.error||'This animation expired. Ask again to rebuild it.';row.querySelector('.scjob-dot').style.animation='none';tEl.textContent='';return;}
+    if(Date.now()-t0>12*60e3){paused({error:'Stopped — this is taking too long',_jid:jid});return;}
+    setTimeout(poll,2500);
   };
-  setTimeout(poll,5000);
+  setTimeout(poll,2500);
 }
 function renderScene(sc,time,animate=true){
   if(!sc||!sc.board)return;
