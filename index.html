@@ -8006,9 +8006,15 @@ SIM_MODELS.scene3d={
     // frame the whole scene
     const pts=[];for(const id of s.order){const o=s.O[id];['c','a','b'].forEach(k=>{if(Array.isArray(o[k]))pts.push(o[k]);});(o.pts||[]).forEach(q=>pts.push(q));}
     const cen=pts.length?[0,1,2].map(i=>pts.reduce((a,q)=>a+(+q[i]||0),0)/pts.length):[0,0,0];
-    let R=1;for(const id of s.order){const o=s.O[id],c=o.c||cen,ext=Math.max(o.r||0,o.h||0,(o.w||0)/1.6,(o.size||0)*.9,o.len||0,o.type==='plane'?(o.w||4)*.7:0,1);
+    let R=1;for(const id of s.order){const o=s.O[id],c=o.c||cen,ext=Math.max(o.r||0,o.h||0,(o.w||0)/1.6,(Array.isArray(o.size)?Math.hypot(...o.size.map(x=>+x||0))/2:(+o.size||0)*.9),o.len||0,o.type==='plane'?Math.max(o.w||4,o.h||0)*.7:0,...(o.type==='mesh'?(o.verts||[]).map(v=>v3.len(v)):[]),1);
       R=Math.max(R,v3.len(v3.sub(c,cen))+ext);['a','b'].forEach(k=>{if(Array.isArray(o[k]))R=Math.max(R,v3.len(v3.sub(o[k],cen)));});}
-    s.cen=cam.target||cen;s.R=R;return s;},
+    s.cen=cam.target||cen;s.R=R;
+    // a plane (of symmetry, a cut…) inside an opaque solid would be hidden by its faces: make that solid see-through
+    const planes=s.order.map(id=>s.O[id]).filter(o=>o.type==='plane');
+    if(planes.length)for(const id of s.order){const o=s.O[id];if(!['box','sphere','cylinder','cone','mesh'].includes(o.type)||(o.opacity??1)<.6)continue;
+      const c=o.c||[0,0,0],ext=Math.max(o.r||0,o.h||0,o.w||0,Array.isArray(o.size)?Math.max(...o.size):(o.size||0),...(o.verts||[]).map(v=>v3.len(v)),1);
+      if(planes.some(P=>{const[n]=this.planeFrame(P);return Math.abs(v3.dot(n,v3.sub(c,P.c||[0,0,0])))<ext;}))o.opacity=.38;}
+    return s;},
   apply(s,set,dur=1.4){(set||[]).forEach(ch=>{const o=ch.id==='camera'?null:s.O[ch.id];if(!o&&ch.id!=='camera')return;
     for(const k in ch){if(k==='id')continue;const v=ch[k];
       if(ch.id==='camera'){const tgt=k==='yaw'||k==='pitch'?v*Math.PI/180:v,key=k;if(typeof s[key]==='number'&&typeof tgt==='number'){s.tw=s.tw.filter(w=>!(w.o===s&&w.k===key));s.tw.push({o:s,k:key,a:s[key],b:tgt,t0:s.t,d:dur,ang:k==='yaw'});}continue;}
@@ -8096,6 +8102,9 @@ SIM_MODELS.scene3d={
           Q.forEach(q=>hp.push(q));const lit=Math.max(0,f.closed?sh.dot:Math.abs(sh.dot)),m=.42+.62*lit,spec=Math.pow(Math.max(0,lit),18)*70*(o.type==='sphere'||o.type==='atom'?1:.4);
           const c=f.col.map(v=>Math.min(255,Math.round(v*m+spec)));
           items.push([Q.reduce((a,q)=>a+q[2],0)/Q.length,`<path data-id="${esc(id)}" class="s3-f" d="M${Q.map(q=>f1(q[0])+','+f1(q[1])).join('L')}Z" style="fill:rgb(${c});stroke:rgb(${c});fill-opacity:${f.op.toFixed(2)};stroke-opacity:${(f.op*.9).toFixed(2)}"/>`]);});
+        if(o.type==='plane'){const[,e1,e2]=this.planeFrame(o),c0=o.c||[0,0,0],W=(o.w||o.size||5)/2,H2=(o.h||o.w||o.size||5)/2;
+          const K=[[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>P(v3.add(c0,v3.add(v3.mul(e1,a*W),v3.mul(e2,b*H2)))));
+          tops.push(`<polygon data-id="${esc(id)}" points="${K.map(q=>f1(q[0])+','+f1(q[1])).join(' ')}" style="fill:none;stroke:${cs||'#2563eb'};stroke-width:2.4;stroke-linejoin:round;opacity:${op}"/>`);}
         hp.forEach(q=>grow(id,q));if(hp.length>2)hulls.push(`<polygon data-id="${esc(id)}" class="cv3-hull" points="${s3Hull(hp).map(q=>f1(q[0])+','+f1(q[1])).join(' ')}"/>`);
         if(o.label){const b=s._bb[id];if(b)tops.push(`<text x="${f1((b.x0+b.x1)/2)}" y="${f1(b.y0-8)}" text-anchor="middle" class="cv-lab">${esc(o.label)}</text>`);}
         if(o.type==='atom'&&o.el){const q=P(o.c||[0,0,0]);tops.push(`<text x="${f1(q[0])}" y="${f1(q[1]+4)}" text-anchor="middle" class="s3-el">${esc(o.el)}</text>`);}}
