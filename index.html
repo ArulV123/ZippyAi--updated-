@@ -1623,6 +1623,8 @@ svg.sv-u .sv.is-focus{filter:drop-shadow(0 0 3px rgba(225,29,72,.45))}svg.sv-u .
 .ch-chg text{font-size:12px;font-weight:800;text-anchor:middle}.ch-chg.pos text{fill:#2563eb}.ch-chg.neg text{fill:#dc2626}
 .ch-stage{font-size:14px;font-weight:800;fill:var(--txt);paint-order:stroke;stroke:var(--surf2);stroke-width:4px}
 .ch-lphalo{fill:color-mix(in srgb,#f59e0b 30%,transparent);stroke:#f59e0b;stroke-width:1.6}.ch-e.land{fill:#f59e0b;stroke:#fff;stroke-width:1}
+.ch-losthalo{fill:none;stroke:#2563eb;stroke-width:2.2;stroke-dasharray:5 4}
+.ch-losttag{font-size:11.5px;font-weight:800;fill:#1d4ed8;paint-order:stroke;stroke:var(--surf2);stroke-width:3.5px}
 .ch-newtag{font-size:11.5px;font-weight:800;fill:#b45309;paint-order:stroke;stroke:var(--surf2);stroke-width:3.5px}
 .sc-edit-wrap{border-top:1px solid var(--bdr);padding-bottom:6px}
 .ch-plus{font-size:24px;font-weight:700;fill:var(--txt2)}.ch-molbox{fill:none;stroke:none}.ch-lpd.is-focus .ch-e{fill:#e11d48}.ch-rad{fill:#f59e0b;stroke:#b45309;stroke-width:1}
@@ -6830,7 +6832,11 @@ function chMechInit(s,p){
   for(let i=0;i<st.length-1;i++){st[i].dOut=disp(st[i],st[i+1]);st[i+1].dIn=disp(st[i+1],st[i]);}
   // atoms that just RECEIVED an electron pair (an arrow ended on them): their new lone pair glows in the next stage
   for(let i=1;i<st.length;i++)st[i].newLp=new Set(st[i-1].arrows.filter(A=>A.to[0]==='atom'&&!A.fish).map(A=>A.to[1]));
-  st[0].newLp=new Set();
+  // atoms that just LOST a bonding pair (the C of a carbocation as its C–Br / C–O bond leaves): they glow too
+  for(let i=1;i<st.length;i++){const L=new Set();st[i-1].arrows.forEach(A=>{if(A.fish||A.from[0]!=='bond')return;
+      const keep=A.to[0]==='atom'?[A.to[1]]:[A.to[1],A.to[2]];[A.from[1],A.from[2]].forEach(x=>{if(!keep.includes(x))L.add(x);});});
+    st[i].lost=L;}
+  st[0].newLp=new Set();st[0].lost=new Set();
   Object.assign(s,{st,si:0,ph:'hold',pt:0,ai:0,pr:[],u:0,ended:false,R:1});
   return true;
 }
@@ -6888,6 +6894,11 @@ function chMechLayer(M,s,V,si,pos,alpha,o){
         const cx=q[0]+Math.cos(ba)*r*1.15,cy=q[1]+Math.sin(ba)*r*1.15;
         it=[it[0],it[1].replace(/<\/g>\s*$/,`<g class="ch-chg ${a.q>0?'pos':'neg'}"><circle cx="${f2(cx)}" cy="${f2(cy)}" r="8"/><text x="${f2(cx)}" y="${f2(cy+4)}">${sg}</text></g></g>`)];}
       items.push(it);
+      if(glowNew>.02&&a.mp!=null&&S.lost&&S.lost.has(a.mp)&&a.q>0){   // it gave its pair away: electron-poor, now positive
+        top+=`<circle cx="${f2(q[0])}" cy="${f2(q[1])}" r="${f2(r+7)}" class="ch-losthalo" style="opacity:${glowNew.toFixed(2)}"/>`;
+        let an=-Math.PI/2,bb=-1;for(let t=0;t<16;t++){const x=t*Math.PI/8-Math.PI/2,d=dirs.concat(ch);const v=d.length?Math.min(...d.map(y=>ang(x,y))):9;if(v>bb+.05){bb=v;an=x;}}
+        tags.push({x:q[0]+Math.cos(an)*(r+8),y:q[1]+Math.sin(an)*(r+8),an,cls:'ch-losttag',
+          text:a.el==='C'?'lost its bond pair → C⁺: 6 e⁻, empty p orbital':'lost its bond pair → now positive'});}
       if(!nl&&!rad)return;
       let g='';const L=LP[a.mp!=null?a.mp:'x']=[];
       if(glowNew>.02&&a.mp!=null&&S.newLp&&S.newLp.has(a.mp)&&nl){   // the pair that just arrived: a halo now, a tag once every atom is placed
@@ -6904,7 +6915,7 @@ function chMechLayer(M,s,V,si,pos,alpha,o){
         anc=Math.cos(an)>.3?'start':Math.cos(an)<-.3?'end':'middle',x0=anc==='start'?x:anc==='end'?x-w:x-w/2;
       let c=1e9;for(let s2=0;s2<=4;s2++){const px=x0+w*s2/4;pts.forEach(p=>{c=Math.min(c,Math.hypot(p[0]-px,p[1]-(y-4))-p[2]-6);});}
       const sc=Math.min(c,30)-d*.08-(x0<10||x0+w>630||y<44||y>395?60:0);if(sc>bs){bs=sc;best={x,y,anc};}}
-    top+=`<text x="${f2(best.x)}" y="${f2(best.y+4)}" text-anchor="${best.anc}" class="ch-newtag" style="opacity:${glowNew.toFixed(2)}">${T.text}</text>`;});
+    top+=`<text x="${f2(best.x)}" y="${f2(best.y+4)}" text-anchor="${best.anc}" class="${T.cls||'ch-newtag'}" style="opacity:${glowNew.toFixed(2)}">${T.text}</text>`;});
   // a new bond growing between atoms that were apart
   for(const q in frm){const[x,y]=q.split('-').map(Number),A=MP[x],B=MP[y];if(!A||!B||S.bset.has(q)||frm[q]<.35)continue;const u=(frm[q]-.35)/.65;
     top+=`<line class="ch-form" x1="${f2(A.x)}" y1="${f2(A.y)}" x2="${f2(B.x)}" y2="${f2(B.y)}" style="opacity:${(.25+.75*u).toFixed(2)}"/>`;}
