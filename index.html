@@ -5058,7 +5058,7 @@ class SceneCard{
     const sol=el.querySelector('.sc-sol');if(sol)sol.addEventListener('toggle',()=>{if(sol.open)sol.querySelector('.sc-sol-b').innerHTML=rdMd(sc.solution);});
     if(sc.sim){const rd=el.querySelector('[data-read]'),make=()=>{this.simv=new SimView(this.svg,sc.sim,t=>{rd.textContent=t;});
         const ph=el.querySelector('[data-plots]');if(ph&&!this.simv.optics){this.simv.plots=new SimPlots(ph,sc.sim.plots);this.simv.render();}
-        this.simv.play(1);if(sc.sim.model==='space'||sc.sim.model==='molecule'||sc.sim.model==='scene3d')this.orbit();this.autoFit();};
+        this.simv.play(1);if(sc.sim.model==='space'||sc.sim.model==='molecule'||sc.sim.model==='scene3d')this.orbit();this.revealPlan();this.showAll(true);this.autoFit();};
       if(sc.sim.model==='system'&&!window.planck){rd.textContent=tt('sc_loading_phys');this.ready=loadScriptOnce(PLANCK_URL).then(make).catch(()=>{rd.textContent=tt('sc_phys_fail');});}
       else if(sc.sim.model==='molecule'&&sc.sim.molecule&&(sc.sim.molecule.mode==='organic'||sc.sim.molecule.mode==='mechanism')&&typeof SmilesDrawer==='undefined'){rd.textContent='Building the molecule…';this.ready=loadScriptOnce(SMILES_URL).then(make).catch(()=>{rd.textContent='Could not load the structure drawer — check the connection.';});}
       else make();}
@@ -5296,12 +5296,44 @@ class SceneCard{
     this.el.querySelector('[data-count]').textContent=`${i+1} / ${this.sc.steps.length}`;
     this.el.querySelectorAll('.sc-row').forEach(x=>x.classList.remove('dim','on'));this.el.querySelectorAll('.sc-pen').forEach(x=>x.remove());
   }
+  // ── reveal: while explaining, each part appears in the step that talks about it; the still picture and the end show all ──
+  revealPlan(){
+    this.rv=null;const sv=this.simv;if(!sv||(this.model!=='canvas'&&this.model!=='scene3d'))return;
+    const objs=(this.model==='canvas'?(this.sc.sim.params||{}):(this.sc.sim.params||{})).objects||[],O={};objs.forEach(o=>O[o.id]=o);
+    const first={},cosmetic=new Set(['opacity','color','glow','label','text','on','fill','dash','lit']);
+    this.sc.steps.forEach((st,k)=>{const ids=[];if(st.show&&O[st.show])ids.push([st.show,null]);
+      ((st.sim||{}).set||[]).forEach(c=>{if(c&&O[c.id])ids.push([c.id,c]);});
+      ids.forEach(([id,c])=>{if(first[id]==null)first[id]={k,c};else if(first[id].k===k&&c&&!first[id].c)first[id].c=c;});});
+    const rv={},orig={};objs.forEach(o=>orig[o.id]=o.opacity??1);
+    for(const id in first){const{k,c}=first[id];if(k<1||orig[id]<.05)continue;
+      if(c&&Object.keys(c).some(x=>x!=='id'&&!cosmetic.has(x)))continue;            // it moves/changes there: it was part of the set-up all along
+      if(c&&c.opacity!=null&&c.opacity<.05)continue;                                   // the step hides it: it was visible before
+      rv[id]=k;}
+    if(this.model==='canvas'){                                                         // a text label comes in with the part it labels
+      const pts=o=>[[o.x,o.y]].concat(o.x2!=null?[[o.x2,o.y2],[(o.x+o.x2)/2,(o.y+o.y2)/2]]:[]).concat(o.w?[[o.x+o.w/2,o.y+(o.h||0)/2]]:[]).filter(q=>q[0]!=null&&q[1]!=null);
+      objs.forEach(o=>{if(first[o.id]!=null||(o.type!=='text'&&o.type!=='label'))return;let best=null,bd=46;
+        for(const id in rv){for(const q of pts(O[id])){const d=Math.hypot(q[0]-o.x,q[1]-o.y);if(d<bd){bd=d;best=id;}}}
+        if(best)rv[o.id]=rv[best];});}
+    if(!Object.keys(rv).length)return;this.rv={at:rv,orig};}
+  // everything visible: the whole picture (instant for the still image, gliding in at the end of the explanation)
+  showAll(instant){const sv=this.simv;if(!sv||(this.model!=='canvas'&&this.model!=='scene3d')||!sv.s)return;
+    if(instant&&!this.playing){(this.sc.steps||[]).forEach(st=>{const a=st.sim||{};if(a.set)sv.M.apply(sv.s,a.set.filter(c=>c.id!=='camera'),.001);});}
+    const orig=(this.rv&&this.rv.orig)||{},set=[];
+    for(const id of sv.s.order){const o=sv.s.O[id];if((o.opacity??1)<.05)set.push({id,opacity:(orig[id]??0)>.05?orig[id]:(o.type==='plane'?.5:1)});}
+    if(set.length)sv.M.apply(sv.s,set,instant?.001:1.2);if(instant)sv.M.step(sv.s,.01);sv.render();}
+  hideLater(from){const sv=this.simv;if(!this.rv||!sv)return;const set=[];
+    for(const id in this.rv.at)if(this.rv.at[id]>=from&&sv.s.O[id])set.push({id,opacity:0});
+    if(set.length){sv.M.apply(sv.s,set,.001);sv.M.step(sv.s,.01);}}
   // ── a step begins: run the simulation the way the words need it ──
   startStep(k,info,run){
     this.stepUI(k);
     const sv=this.simv,a=info.act||{};
     if(!sv||sv.optics)return;
     sv.waiters=[];
+    if(this.rv&&(this.model==='canvas'||this.model==='scene3d')){const set=[];               // the parts this step talks about come in now
+      for(const id in this.rv.at)if(this.rv.at[id]===k&&sv.s.O[id])set.push({id,opacity:this.rv.orig[id]});
+      if(set.length){sv.M.apply(sv.s,set,.9);sv.render();}}
+    if(k===this.sc.steps.length-1&&k>0)setTimeout(()=>{if(this.run===run)this.showAll(false);},1400);   // the last step: everything together
     if(a.F!=null&&sv.M.setF){sv.M.setF(sv.s,+a.F);sv.render();}            // "what if F were smaller / bigger?": the same set-up, run again
     if(this.model==='canvas'||this.model==='scene3d'){if(a.set)sv.M.apply(sv.s,a.set);if(!sv.running&&a.do!=='pause')sv.play(a.rate||1);sv.render();}   // custom animation: this step's changes glide in
     if(a.vectors)sv.setVectors(a.vectors);
@@ -5334,7 +5366,7 @@ class SceneCard{
     if(this.ga)this.ga.prepare(steps,from);
     if(sv&&from===0&&!sv.optics){sv.reset();sv.setVectors(this.sc.sim.vectors||[]);
       const w0=scPlain(steps[0].say);if(model==='system'&&(SC_CUES.system.still.test(w0)||!SC_CUES.system.move.test(w0)))sv.pause();else sv.play(1);}   // systems start on the free-body diagram
-    if(sv&&(model==='canvas'||model==='scene3d')){sv.reset();for(let j=0;j<from;j++){const a=steps[j].sim||{};if(a.set)sv.M.apply(sv.s,a.set,.001);}sv.M.step(sv.s,.01);sv.play(1);}
+    if(sv&&(model==='canvas'||model==='scene3d')){sv.reset();for(let j=0;j<from;j++){const a=steps[j].sim||{};if(a.set)sv.M.apply(sv.s,a.set,.001);}sv.M.step(sv.s,.01);this.hideLater(from);sv.play(1);}
     this.zoomOut();
     // plan: one steady voice; each sentence knows its step and what to point at
     const segs=[],meta=[],infos=[];
@@ -5416,7 +5448,7 @@ class SceneCard{
   finish(){
     this.playing=false;this.el.classList.remove('playing');if(this.cap)this.cap.classList.remove('on');
     const btn=this.el.querySelector('[data-play]');btn.querySelector('span').textContent=tt('sc_replay');btn.querySelector('svg').innerHTML='<path d="M8 5v14l11-7z"/>';
-    if(this.simv){this.simv.waiters=[];if(!this.simv.optics)this.simv.play(1);}
+    if(this.simv){this.simv.waiters=[];if(!this.simv.optics)this.simv.play(1);this.showAll(false);}
     if(this.ga)this.ga.done();
     setTimeout(()=>{if(this.playing)return;this.zoomOut();this.el.querySelectorAll('.sc-row').forEach(x=>x.classList.remove('dim'));},1200);
   }
@@ -5728,6 +5760,14 @@ const simLay=(V0={x:0,y:0,w:SIM_W,h:SIM_H})=>{const R=[],X0=V0.x,Y0=V0.y,W=V0.x+
     if(optional&&bo>=1)return null;R.push(best);return{x:best.x+best.w/2,y:best.y+best.h/2,b:best};}};};
 const simTxtW=(t,fs,u=1)=>String(t).replace(/<[^>]+>/g,'').length*fs*.62*u;
 const fmt=(v,d=2)=>(Math.abs(v)<10**-d/2?0:v).toFixed(d);
+// join several tracks end to end (straight in → spiral → straight out …): each piece is turned round if needed so it
+// carries on from where the previous one ended; works for 2D [x,y] and 3D [x,y,z] points
+function trackChain(list){const D=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));let out=[];
+  list.forEach((P0,k)=>{let P=P0;
+    if(k===0&&list.length>1){const N=list[1],e=[N[0],N[N.length-1]],dS=Math.min(...e.map(q=>D(P[0],q))),dE=Math.min(...e.map(q=>D(P[P.length-1],q)));if(dS<dE)P=P.slice().reverse();}
+    else if(k>0){const last=out[out.length-1];if(D(P[P.length-1],last)<D(P[0],last))P=P.slice().reverse();}
+    out=out.concat(P);});
+  return out;}
 const SIM_MODELS={
   // ── simple pendulum: θ'' = −(g/L) sin θ, integrated with RK4 ──
   pendulum:{
@@ -7847,8 +7887,30 @@ SIM_MODELS.canvas={
     if(o.type==='particles'){const n=Math.max(1,Math.min(120,Math.round(o.n||30)));o._P=Array.from({length:n},()=>{const a=s.rnd()*6.283;
       return{x:o.x+5+s.rnd()*((o.w||100)-10),y:o.y+5+s.rnd()*((o.h||100)-10),vx:Math.cos(a),vy:Math.sin(a)};});
       if(o.split){o._P.forEach((q,i)=>{q.k=i%2;q.x=o.x+5+((o.w||100)/2-10)*s.rnd()+(q.k?(o.w||100)/2:0);});}}
-    const mv=o.move||{};if(mv.along&&mv.along.length>1){const P=mv.along.concat(mv.loop===false?[]:[mv.along[0]]),L=[0];
-      for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));o._path={P,L,tot:L[L.length-1]||1};o._d=0;}},
+    const mv=o.move||{};let P=null;o._pend=false;
+    this.genPts(o);
+    if(mv.on){const ids=Array.isArray(mv.on)?mv.on:[mv.on],parts=ids.map(id=>{const t=s.O[id];return t&&t!==o?this.trackPts(t,mv):null;});   // ride a track — or several, one after another
+      if(parts.every(q=>q&&q.length>1))P=parts.length>1?trackChain(parts):parts[0];else o._pend=true;}
+    else if(mv.along&&mv.along.length>1)P=mv.along.concat(mv.loop===false?[]:[mv.along[0]]);
+    if(P&&P.length>1){if(mv.dir<0)P=P.slice().reverse();const L=[0];
+      for(let i=1;i<P.length;i++)L.push(L[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));
+      o._path={P,L,tot:L[L.length-1]||1,ymax:Math.max(...P.map(q=>q[1]))};o._d=(mv.start||0)*o._path.tot;}},
+  // the points of a track an object rides on; a circle starts at its lowest point and goes up the right-hand side
+  // a curve given by its equation: polar r(t), or x(t), y(t) (px from its origin, y up) — the exact points, once
+  genPts(o){if(o.type!=='curve'||(Array.isArray(o.pts)&&o.pts.length>1)||!(o.polar||(o.fx&&o.fy)))return;
+    const tr=o.tr||[0,6.283],x0=+o.x||0,y0=+o.y||0,n=180,P=[];
+    const R=o.polar?s3Fn(o.polar,[['t','x'],['θ','x'],['theta','x']]):null,FX=o.fx?s3Fn(o.fx,[['t','x']]):null,FY=o.fy?s3Fn(o.fy,[['t','x']]):null;
+    for(let i=0;i<=n;i++){const t=tr[0]+(tr[1]-tr[0])*i/n;let q;
+      if(R){const r=R(t);q=[x0+r*Math.cos(t),y0-r*Math.sin(t)];}else q=[x0+FX(t),y0-FY(t)];
+      if(q.every(isFinite))P.push(q);}
+    if(P.length>1)o.pts=P;},
+  trackPts(t,mv){const n=96,P=[],off=mv.inset||0;this.genPts(t);
+    if(t.type==='circle'||t.type==='ellipse'){const rx=(t.type==='circle'?(t.r||12):(t.rx||30))-off,ry=(t.type==='circle'?(t.r||12):(t.ry||15))-off;
+      for(let i=0;i<=n;i++){const a=Math.PI/2-i*2*Math.PI/n;P.push([t.x+rx*Math.cos(a),t.y+ry*Math.sin(a)]);}return P;}
+    if(t.type==='rect'){const x=t.x,y=t.y,w=t.w||40,h=t.h||30;return[[x,y],[x+w,y],[x+w,y+h],[x,y+h],[x,y]];}
+    if(t.type==='curve'&&Array.isArray(t.pts)&&t.pts.length>1){const Q=t.pts.filter(q=>Array.isArray(q));return t.closed?Q.concat([Q[0]]):Q;}
+    if(t.x2!=null)return[[t.x,t.y],[t.x2,t.y2]];
+    return null;},
   // a step changes things: numbers glide (1.2 s), everything else switches at once
   apply(s,set,dur=1.2){(set||[]).forEach(ch=>{const o=s.O[ch.id];if(!o)return;
     if(o.type==='ray'&&ch.opacity>0&&(o.opacity??1)<.05)o._len=0;                     // a ray switched on grows out from its source
@@ -7859,7 +7921,10 @@ SIM_MODELS.canvas={
   step(s,dt){s.t+=dt;let ev;
     if(s.tw.length){s.tw.forEach(w=>{const u=chEase((s.t-w.t0)/w.d);w.o[w.k]=w.a+(w.b-w.a)*u;});const n0=s.tw.length;s.tw=s.tw.filter(w=>s.t-w.t0<w.d);if(n0&&!s.tw.length)ev='settled';}
     for(const id of s.order){const o=s.O[id];
-      if(o._path){o._d+=dt*(o.move.speed??60);}
+      if(o._pend)this.prep(s,o);
+      if(o._path){let v=o.move.speed??60;
+        if(o.move.g){const y=this.at(o,o._d)[1];v=Math.sign(v||1)*Math.sqrt(Math.max(36,v*v*.03,v*v-2*o.move.g*(o._path.ymax-y)));}   // slower high up, faster low down: energy is conserved
+        o._d+=dt*v;if(o.move.loop===false&&o.move.stop&&o._d>=o._path.tot)o._d=o._path.tot-.01;}
       if(o.type==='ray'){o._len=(o._len??0)+dt*(o.speed||420);}
       if(o.type==='particles'&&o._P){const sp=(o.speed??60)*(o.temp!=null?Math.sqrt(Math.max(.05,o.temp)/300):1),W=o.w||100,H=o.h||100;
         o._P.forEach(q=>{q.x+=q.vx*sp*dt;q.y+=q.vy*sp*dt;const half=o.split&&!o.open,x0=o.x+(half&&q.k?W/2:0)+4,x1=o.x+(half&&!q.k?W/2:W)-4;
@@ -7889,7 +7954,7 @@ SIM_MODELS.canvas={
   draw(s,V){let out='';for(const id of s.order){const o=s.O[id];if((o.opacity??1)<.02)continue;
       const body=this.one(s,o);if(body)out+=`<g data-id="${esc(o.id)}" class="cv cv-${o.type}${+o.ri>1?' cv-glass':''}" style="opacity:${Math.max(0,Math.min(1,o.opacity)).toFixed(2)}">${body}</g>`;}
     return out;},
-  one(s,o){const c=cvCol(o.color,'var(--txt)'),x=+o.x||0,y=+o.y||0,x2=o.x2??x,y2=o.y2??y,F=cvF,T=t=>esc(String(t??''));
+  one(s,o){const c=cvCol(o.color,'var(--txt)'),pp=o._path&&!['dot','electron','proton','neutron'].includes(o.type)?this.at(o,o._d):null,x=pp?pp[0]:+o.x||0,y=pp?pp[1]:+o.y||0,x2=o.x2??x,y2=o.y2??y,F=cvF,T=t=>esc(String(t??''));
     const lab=(lx,ly,txt,anc='middle')=>txt?`<text x="${F(lx)}" y="${F(ly)}" text-anchor="${anc}" class="cv-lab">${T(txt)}</text>`:'';
     const seg=()=>{const L=Math.hypot(x2-x,y2-y)||1;return{L,ux:(x2-x)/L,uy:(y2-y)/L,mx:(x+x2)/2,my:(y+y2)/2};};
     const wires=(g)=>{const{ux,uy,mx,my}=seg();return`<line x1="${F(x)}" y1="${F(y)}" x2="${F(mx-ux*g)}" y2="${F(my-uy*g)}" class="cv-w"/><line x1="${F(mx+ux*g)}" y1="${F(my+uy*g)}" x2="${F(x2)}" y2="${F(y2)}" class="cv-w"/>`;};
@@ -8004,10 +8069,12 @@ SIM_MODELS.scene3d={
     (p.objects||[]).forEach(o=>{const c=JSON.parse(JSON.stringify(o));if(c.opacity==null)c.opacity=1;s.O[c.id]=c;s.order.push(c.id);});
     const cam=p.camera||{};s.yaw=(cam.yaw??-35)*Math.PI/180;s.pitch=(cam.pitch??22)*Math.PI/180;s.zoom=cam.zoom??1;s.spin=cam.spin??10;
     // frame the whole scene
-    const pts=[];for(const id of s.order){const o=s.O[id];['c','a','b'].forEach(k=>{if(Array.isArray(o[k]))pts.push(o[k]);});(o.pts||[]).forEach(q=>pts.push(q));}
+    const pts=[],cps=[];for(const id of s.order){const o=s.O[id];if(o.move&&o.move.on)continue;['c','a','b'].forEach(k=>{if(Array.isArray(o[k]))pts.push(o[k]);});
+      if(o.type==='curve'){this.curvePts(o,true).forEach((q,i)=>{if(i%8===0){pts.push(q);cps.push(q);}});}else(o.pts||[]).forEach(q=>pts.push(q));}   // a curve counts by all its points (a helix, a spiral)
     const cen=pts.length?[0,1,2].map(i=>pts.reduce((a,q)=>a+(+q[i]||0),0)/pts.length):[0,0,0];
     let R=1;for(const id of s.order){const o=s.O[id],c=o.c||cen,ext=Math.max(o.r||0,o.h||0,(o.w||0)/1.6,(Array.isArray(o.size)?Math.hypot(...o.size.map(x=>+x||0))/2:(+o.size||0)*.9),o.len||0,o.type==='plane'?Math.max(o.w||4,o.h||0)*.7:0,...(o.type==='mesh'?(o.verts||[]).map(v=>v3.len(v)):[]),1);
       R=Math.max(R,v3.len(v3.sub(c,cen))+ext);['a','b'].forEach(k=>{if(Array.isArray(o[k]))R=Math.max(R,v3.len(v3.sub(o[k],cen)));});}
+    cps.forEach(q=>{R=Math.max(R,v3.len(v3.sub(q,cen))+.1);});
     s.cen=cam.target||cen;s.R=R;
     // a plane (of symmetry, a cut…) inside an opaque solid would be hidden by its faces: make that solid see-through
     const planes=s.order.map(id=>s.O[id]).filter(o=>o.type==='plane');
@@ -8026,7 +8093,19 @@ SIM_MODELS.scene3d={
         else if(w.ang){let d=w.b-w.a;while(d>Math.PI)d-=2*Math.PI;while(d<-Math.PI)d+=2*Math.PI;w.o[w.k]=w.a+d*u;}else w.o[w.k]=w.a+(w.b-w.a)*u;});
       const n=s.tw.length;s.tw=s.tw.filter(w=>s.t-w.t0<w.d);if(n&&!s.tw.length)ev='settled';}
     if(!s.held)s.yaw+=dt*(s.spin||0)*Math.PI/180;
-    for(const id of s.order){const o=s.O[id];if(o.spin)o.rot=(o.rot||0)+dt*o.spin;}
+    for(const id of s.order){const o=s.O[id];if(o.spin)o.rot=(o.rot||0)+dt*o.spin;
+      if(o.move&&o.move.on){const ids=Array.isArray(o.move.on)?o.move.on:[o.move.on];           // riding a curve (or several in a row): a helix, a spiral, a 3D track
+        if(!o._path){const parts=ids.map(id=>{const tg=s.O[id];if(!tg||tg===o)return null;
+            if(tg.type==='curve')return this.curvePts(tg,true);if(Array.isArray(tg.a)&&Array.isArray(tg.b))return[tg.a,tg.b];return null;});
+          if(!parts.every(q=>q&&q.length>1))continue;const P=parts.length>1?trackChain(parts):parts[0];const L=[0];
+          for(let i=1;i<P.length;i++)L.push(L[i-1]+v3.len(v3.sub(P[i],P[i-1])));
+          o._path={P,L,tot:L[L.length-1]||1,zmin:Math.min(...P.map(q=>q[2]))};o._d=(o.move.start||0)*o._path.tot;}
+        let v=o.move.speed??1.5;
+        if(o.move.g){const z=o.c?o.c[2]:0;v=Math.sign(v||1)*Math.sqrt(Math.max(v*v*.03,v*v-2*o.move.g*(z-o._path.zmin)));}   // energy: slower high up
+        o._d+=dt*v*(o.move.dir<0?-1:1);const{P,L,tot}=o._path;let d=((o._d%tot)+tot)%tot;
+        if(o.move.loop===false&&o._d>=tot){d=tot-1e-6;o._d=tot;}
+        let i=1;while(i<L.length-1&&L[i]<d)i++;const u=(d-L[i-1])/((L[i]-L[i-1])||1);
+        o.c=v3.add(P[i-1],v3.mul(v3.sub(P[i],P[i-1]),u));}}
     return ev;},
   statics(){return'';},
   // ── geometry: every solid becomes small faces (so depth sorting is right), in world space ──
@@ -8065,6 +8144,11 @@ SIM_MODELS.scene3d={
     const ctr=o.type==='mesh'?(o.verts||[]).reduce((a,v)=>v3.add(a,v3.mul(v,1/Math.max(1,o.verts.length))),c):c;
     if(o.type!=='bond')F.forEach(f=>{if(!f.closed)return;const n=s3Normal(f.p),m=f.p.reduce((a,q)=>v3.add(a,v3.mul(q,1/f.p.length)),[0,0,0]);if(v3.dot(n,v3.sub(m,o.type==='mesh'?ctr:rotZ(ctr)))<0)f.p.reverse();});
     return F;},
+  // the points of a 3D curve: listed, or from its equations x(t), y(t), z(t); full=true ignores a growing t1
+  curvePts(o,full){let pts=(o.pts||[]).filter(q=>Array.isArray(q)&&q.length===3);
+    if(!pts.length&&(o.ex||o.ey||o.ez)){const tr=o.tr||[0,6.283],t1=full?tr[1]:(o.t1??tr[1]),fx=s3Fn(o.ex||'0',[['t','x']]),fy=s3Fn(o.ey||'0',[['t','x']]),fz=s3Fn(o.ez||'0',[['t','x']]),c=o.c||[0,0,0];
+      for(let i=0;i<=200;i++){const t=tr[0]+(t1-tr[0])*i/200,q=[fx?fx(t):0,fy?fy(t):0,fz?fz(t):0];if(q.every(isFinite))pts.push(v3.add(c,q));}}
+    return pts;},
   planeFrame(o){let n=o.normal?v3.norm(o.normal):null;if(!n){const t=(o.tilt||0)*Math.PI/180,r=(o.rot||0)*Math.PI/180;n=[Math.sin(t)*Math.sin(r),-Math.sin(t)*Math.cos(r),Math.cos(t)];}
     const[e1,e2]=s3Basis(n);return[n,e1,e2];},
   // ── an exact cut: plane ∩ cone / cylinder / sphere, and what curve it is ──
@@ -8113,9 +8197,7 @@ SIM_MODELS.scene3d={
         if(o.type==='arrow'){const A=P(a),B=P(b),dx=B[0]-A[0],dy=B[1]-A[1],Ln=Math.hypot(dx,dy)||1,ux=dx/Ln,uy=dy/Ln,h=Math.min(13,Ln*.4);
           items.push([B[2]-.05,`<path data-id="${esc(id)}" d="M${f1(B[0])},${f1(B[1])} l${f1(-ux*h-uy*h*.5)},${f1(-uy*h+ux*h*.5)} l${f1(uy*h)},${f1(-ux*h)}Z" style="fill:${cs||'var(--txt)'};opacity:${op}"/>`]);}
         if(o.label){const B=P(b);tops.push(`<text x="${f1(B[0]+8)}" y="${f1(B[1]-6)}" class="cv-lab">${esc(o.label)}</text>`);}}
-      else if(o.type==='curve'){let pts=(o.pts||[]).filter(q=>Array.isArray(q)&&q.length===3);
-        if(!pts.length&&(o.ex||o.ey||o.ez)){const tr=o.tr||[0,6.283],t1=o.t1??tr[1],fx=s3Fn(o.ex||'0',[['t','x']]),fy=s3Fn(o.ey||'0',[['t','x']]),fz=s3Fn(o.ez||'0',[['t','x']]),c=o.c||[0,0,0];
-          for(let i=0;i<=160;i++){const t=tr[0]+(t1-tr[0])*i/160,q=[fx?fx(t):0,fy?fy(t):0,fz?fz(t):0];if(q.every(isFinite))pts.push(v3.add(c,q));}}
+      else if(o.type==='curve'){const pts=SIM_MODELS.scene3d.curvePts(o);
         poly3(id,pts,'s3-cv',`stroke:${cs||'#dc2626'};opacity:${op}`,6);}
       else if(o.type==='section'){const r=this.section(s,o);r.segs.forEach(sgm=>{const Q=sgm.map(P);Q.forEach(q=>grow(id,q));
           tops.push(`<polyline data-id="${esc(id)}" points="${Q.map(q=>f1(q[0])+','+f1(q[1])).join(' ')}" class="s3-sec" style="stroke:${cs||'#dc2626'};opacity:${op}"/>`);});
