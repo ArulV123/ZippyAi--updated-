@@ -4945,7 +4945,8 @@ function renderScene(sc,time,animate=true,q=''){
   const card=new SceneCard(el,sc);card.q=q||'';scrollB();
   if(animate&&sc.autoplay){                                   // "explain … with animation and voice": start the narrated animation by itself
     setTimeout(()=>{Promise.resolve(card.ready).catch(()=>{}).then(()=>{if(!card.playing){try{card.play(0);}catch(e){console.warn(e);}}});},700);
-  }
+  }  if(sc.then&&sc.then.board){const nx={...sc.then};delete nx.autoplay;card.nextCard=renderScene(nx,time,animate,q);}   // a second animation that follows on (e.g. the polarimeter experiment)
+  return card;
 }
 // the answer line: real maths stays maths; plain answers ("F_max = 20 N; a_A = 4 m/s^2") read as text with small subscripts and powers
 function scAnsHtml(a){a=String(a).trim();if(/\$/.test(a))return richText(a);
@@ -5497,6 +5498,8 @@ class SceneCard{
     const btn=this.el.querySelector('[data-play]');btn.querySelector('span').textContent=tt('sc_replay');btn.querySelector('svg').innerHTML='<path d="M8 5v14l11-7z"/>';
     if(this.simv){this.simv.waiters=[];if(!this.simv.optics)this.simv.play(1);this.showAll(false);}
     if(this.ga)this.ga.done();
+    if(this.nextCard&&!this._chained){this._chained=true;const nx=this.nextCard;   // the follow-on animation (the polarimeter) starts by itself
+      setTimeout(()=>{if(this.playing||nx.playing)return;try{nx.el.scrollIntoView({behavior:'smooth',block:'center'});}catch{}nx.play(0);},1800);}
     setTimeout(()=>{if(this.playing)return;this.zoomOut();this.el.querySelectorAll('.sc-row').forEach(x=>x.classList.remove('dim'));},1200);
   }
   stop(quiet){
@@ -7967,6 +7970,138 @@ function cvRay(s,o,F){
   if(o.label){const a=rays[0].pts[0],b=rays[0].pts[1],ang=Math.atan2(b[1]-a[1],b[0]-a[0]),m=[a[0]+(b[0]-a[0])*.4,a[1]+(b[1]-a[1])*.4];
     g+=`<text x="${F(m[0]+Math.sin(ang)*14)}" y="${F(m[1]-Math.cos(ang)*14)}" text-anchor="middle" class="cv-lab">${esc(String(o.label))}</text>`;}
   return g;}
+// ── POLARIMETER: lamp → polariser (Nicol prism) → sample tube (the plane twists) → analyser (Nicol prism) turned until the light is brightest ──
+SIM_MODELS.polarimeter={
+  events:['polarised','rotated','matched','dextro','laevo','racemic','end'],vectors:['nicol','endview','biot','unpol'],
+  init(p){const A=Math.max(-180,Math.min(180,+p.alpha||0)),mode=['enantiomers','single'].includes(p.mode)?p.mode:'single';
+    const kind=p.kind&&['d','l','rac','inactive'].includes(p.kind)?p.kind:(Math.abs(A)<1e-9?'inactive':A>0?'d':'l');
+    const seq=mode==='enantiomers'?[{kind:'d',alpha:Math.abs(A)||20},{kind:'l',alpha:-(Math.abs(A)||20)},{kind:'rac',alpha:0}]:[{kind,alpha:A}];
+    return{p,mode,seq,i:0,t:0,ph:'travel',pt:0,front:40,phi:0,phi0:0,done:{},name:String(p.name||'the sample').slice(0,40),
+      l:+p.l||1,c:+p.c||0,spec:+p.spec?+p.spec:null,ended:false,held:null,target:null,passed:{}};},
+  // step by step: every stage is a stop; it goes on only when the narration asks for a later stage
+  at(s,ev){return!!s.passed[ev]&&s.held===ev;},
+  release(s,ev){if(!s.passed[ev]){s.target=ev;s.held=null;}},
+  vis(a){if(!a)return 0;const m=Math.abs(a);return Math.sign(a)*Math.min(90,Math.max(50,m));},   // small rotations are drawn bigger (and say so)
+  period(){return 6;},show(){return 6;},
+  read(s){const S=s.seq[s.i];return`polarimeter · ${{d:'(+)-form',l:'(−)-form',rac:'racemic mixture',inactive:'inactive sample'}[S.kind]} · analyser at ${S.alpha&&s.ph!=='travel'?(S.alpha>0?'+':'−')+fmt(Math.abs(S.alpha),2):'0'}°`;},
+  reset(s){Object.assign(s,this.init(s.p));},
+  box(s,id){const B={lamp:[16,206,60,90],polariser:[112,196,96,104],tube:[238,188,220,110],analyser:[470,190,100,110],eye:[586,214,46,60],
+      endview:[470,14,164,140],nicol:[8,12,300,150],biot:[20,330,600,60],dial:[490,180,70,120],wave:[200,190,300,100]};
+    const b=B[id]||[30,30,580,350];return simBox(b[0],b[1],b[2],b[3]);},
+  step(s,dt){if(s.held){s.t+=dt;return;}                          // waiting at a stage: the wave keeps moving, nothing else
+    const ev=this.adv(s,dt);
+    if(ev){s.passed[ev]=1;if(!s.target||s.target===ev){s.held=ev;if(s.target===ev)s.target=null;}}
+    return ev;},
+  adv(s,dt){s.t+=dt;s.pt+=dt;const S=s.seq[s.i],X_POL=178,X_TE=436,X_END=596,v=230;let ev;
+    if(s.ph==='travel'){const was=s.front;s.front=Math.min(X_END,s.front+v*dt);
+      if(s.i===0&&was<X_POL&&s.front>=X_POL&&!s.done.pol){s.done.pol=1;ev='polarised';}
+      if(was<X_TE&&s.front>=X_TE&&!s.done['rot'+s.i]){s.done['rot'+s.i]=1;ev=ev||'rotated';}
+      if(s.front>=X_END){s.ph='turn';s.pt=0;s.phi0=s.phi;}}
+    else if(s.ph==='turn'){const target=this.vis(S.alpha),u=Math.min(1,s.pt/2.6);s.phi=s.phi0+(target-s.phi0)*chEase(u);
+      if(u>=1){s.ph='hold';s.pt=0;ev=s.mode==='enantiomers'?{d:'dextro',l:'laevo',rac:'racemic'}[S.kind]:'matched';}}
+    else if(s.ph==='hold'){if(s.pt>1.6){if(s.i<s.seq.length-1){s.i++;s.ph='swap';s.pt=0;}else if(!s.ended){s.ended=true;ev='end';}}}
+    else if(s.ph==='swap'){if(s.pt>.9){s.ph='travel';s.pt=0;s.front=250;}}
+    return ev;},
+  statics(){return'';},
+  draw(s,V){const f2=x=>x.toFixed(1),Y0=258,A=30,S=s.seq[s.i],rot=this.vis(S.alpha),X_LAMP=40,X_P0=122,X_P1=178,X_T0=250,X_T1=436,X_A0=478,X_A1=534,X_EYE=600;
+    const P=(x,ey,ez)=>[x+ey*.72,Y0-ez-ey*.42];                    // oblique 3D: x along the beam, ey into the page, ez up
+    const thAt=x=>x<X_T0?0:x>X_T1?rot:rot*(x-X_T0)/(X_T1-X_T0);  // the plane of vibration twists inside the tube
+    const deg=a=>a*Math.PI/180,ink='var(--txt)',dim='var(--txt2)';
+    const col={d:'#2563eb',l:'#ea580c',rac:'#7c3aed',inactive:'#64748b'}[S.kind];
+    let o='';
+    // optical bench and beam axis
+    o+=`<line x1="20" y1="${Y0+62}" x2="626" y2="${Y0+62}" style="stroke:var(--bdr);stroke-width:6;stroke-linecap:round"/>`;
+    o+=`<line x1="${X_LAMP}" y1="${Y0}" x2="${f2(Math.min(s.front,X_EYE))}" y2="${Y0}" style="stroke:#facc15;stroke-width:1.4;stroke-dasharray:4 4;opacity:.8"/>`;
+    // lamp (sodium light, one colour)
+    o+=`<g data-id="lamp"><circle cx="${X_LAMP}" cy="${Y0}" r="20" style="fill:#fde047;opacity:.35"/><circle cx="${X_LAMP}" cy="${Y0}" r="12" style="fill:#facc15;stroke:#a16207;stroke-width:1.5"/>`+
+      `<rect x="${X_LAMP-9}" y="${Y0+14}" width="18" height="46" rx="3" style="fill:var(--surf2);stroke:${dim}"/><text x="${X_LAMP}" y="${Y0+80}" text-anchor="middle" class="wv-n">sodium lamp</text></g>`;
+    // unpolarised light: it vibrates in every plane — little stars of vibration travelling to the polariser
+    let un='';const span=X_P0-X_LAMP-18;
+    for(let i=0;i<3;i++){const x=X_LAMP+18+((s.t*70+i*span/3)%span);if(x>Math.min(s.front,X_P0))continue;
+      for(let k=0;k<4;k++){const a=deg(k*45),L=17,p1=P(x,L*Math.sin(a),L*Math.cos(a)),p2=P(x,-L*Math.sin(a),-L*Math.cos(a));
+        un+=`<line x1="${f2(p1[0])}" y1="${f2(p1[1])}" x2="${f2(p2[0])}" y2="${f2(p2[1])}" style="stroke:#ca8a04;stroke-width:1.6"/>`;}}
+    o+=`<g data-id="unpol">${un}${V.has('unpol')||s.front<X_P1?`<text x="16" y="${Y0-60}" class="wv-n" style="font-size:10.5px">ordinary light:</text><text x="16" y="${Y0-47}" class="wv-n" style="font-size:10.5px">all planes</text>`:''}</g>`;
+    // a Nicol prism: a long calcite rhomb, cut along a diagonal and cemented with Canada balsam
+    const nicol=(x0,x1,id,label,ang)=>{const h=40,d=18,sl=14;
+      const F=[[x0+sl,Y0-h],[x1,Y0-h],[x1-sl,Y0+h],[x0,Y0+h]],T=F.slice(0,2).map(q=>[q[0]+d*.46*2,q[1]-d*.3*2]);
+      let g=`<polygon points="${[F[0],F[1],T[1],T[0]].map(q=>f2(q[0])+','+f2(q[1])).join(' ')}" style="fill:#e0f2fe;stroke:#0369a1;stroke-width:1.2;opacity:.95"/>`;
+      g+=`<polygon points="${[F[1],T[1],[F[2][0]+d*.92,F[2][1]-d*.6],F[2]].map(q=>f2(q[0])+','+f2(q[1])).join(' ')}" style="fill:#bae6fd;stroke:#0369a1;stroke-width:1.2;opacity:.95"/>`;
+      g+=`<polygon points="${F.map(q=>f2(q[0])+','+f2(q[1])).join(' ')}" style="fill:#f0f9ff;stroke:#0369a1;stroke-width:1.4;opacity:.92"/>`;
+      g+=`<line x1="${f2(F[0][0]+4)}" y1="${f2(F[0][1]+2)}" x2="${f2(F[2][0]-4)}" y2="${f2(F[2][1]-2)}" style="stroke:#b45309;stroke-width:2;stroke-dasharray:5 3"/>`;
+      const c=(x0+x1)/2,a=deg(ang),q1=P(c+18,22*Math.sin(a),22*Math.cos(a)),q2=P(c+18,-22*Math.sin(a),-22*Math.cos(a));   // its transmission direction
+      g+=`<line x1="${f2(q1[0])}" y1="${f2(q1[1])}" x2="${f2(q2[0])}" y2="${f2(q2[1])}" style="stroke:#0f766e;stroke-width:2.6;stroke-linecap:round"/>`;
+      g+=`<text x="${c+6}" y="${Y0+80}" text-anchor="middle" class="wv-n">${label}</text>`;
+      return`<g data-id="${id}">${g}</g>`;};
+    // the light wave: E vibrates in one plane — drawn as a ribbon so the plane can be seen turning
+    const wave=(xa,xb,amp,thF,cl)=>{if(xb<=xa)return'';let d='',f='',ar='';const k=2*Math.PI/46,w=2*Math.PI*1.1;
+      for(let x=xa;x<=xb;x+=3){const th=deg(thF(x)),a=amp*Math.sin(k*x-w*s.t),p=P(x,a*Math.sin(th),a*Math.cos(th));d+=`${x===xa?'M':'L'}${f2(p[0])},${f2(p[1])}`;}
+      let x=xb;const back=[];for(;x>=xa;x-=3){const q=P(x,0,0);back.push(`L${f2(q[0])},${f2(q[1])}`);}
+      f=d+back.join('')+'Z';
+      for(let x2=xa+6;x2<=xb;x2+=23){const th=deg(thF(x2)),a=amp*Math.sin(k*x2-w*s.t),p=P(x2,a*Math.sin(th),a*Math.cos(th)),q=P(x2,0,0);
+        if(Math.abs(a)>4)ar+=`<line x1="${f2(q[0])}" y1="${f2(q[1])}" x2="${f2(p[0])}" y2="${f2(p[1])}" style="stroke:${cl};stroke-width:1.1;opacity:.7"/>`;}
+      return`<path d="${f}" style="fill:${cl};opacity:.13"/>${ar}<path d="${d}" style="fill:none;stroke:${cl};stroke-width:2.2"/>`;};
+    // polariser → tube → analyser
+    o+=nicol(X_P0,X_P1,'polariser','polariser (Nicol)',0);
+    const fr=Math.min(s.front,X_A0);
+    o+=`<g data-id="wave">${wave(X_P1+4,Math.min(fr,X_T0),A,thAt,'#0ea5e9')}</g>`;
+    // the sample tube (glass, with the solution), its plane twisting inside
+    const tube=()=>{const r=31;let g='';const ell=(x,cls)=>{let d='';for(let i=0;i<=36;i++){const a=i/36*2*Math.PI,q=P(x,r*Math.sin(a),r*Math.cos(a));d+=`${i?'L':'M'}${f2(q[0])},${f2(q[1])}`;}return`<path d="${d}Z" style="${cls}"/>`;};
+      const tp=P(X_T0,0,r),tp2=P(X_T1,0,r),bt=P(X_T0,0,-r),bt2=P(X_T1,0,-r),bk=P(X_T0,-r,0),bk2=P(X_T1,-r,0),fw=P(X_T0,r,0),fw2=P(X_T1,r,0);
+      const sw=s.ph==='swap'?Math.min(1,s.pt/.9):1;
+      g+=ell(X_T0,`fill:${col};opacity:${(.16*sw).toFixed(2)};stroke:${col}`);
+      g+=`<polygon points="${[bk,bk2,fw2,fw].map(q=>f2(q[0])+','+f2(q[1])).join(' ')}" style="fill:${col};opacity:${(.13*sw).toFixed(2)}"/>`;
+      g+=`<line x1="${f2(tp[0])}" y1="${f2(tp[1])}" x2="${f2(tp2[0])}" y2="${f2(tp2[1])}" style="stroke:${dim};stroke-width:1.3"/><line x1="${f2(bt[0])}" y1="${f2(bt[1])}" x2="${f2(bt2[0])}" y2="${f2(bt2[1])}" style="stroke:${dim};stroke-width:1.3"/>`;
+      g+=`<line x1="${f2(bk[0])}" y1="${f2(bk[1])}" x2="${f2(bk2[0])}" y2="${f2(bk2[1])}" style="stroke:${dim};stroke-width:1.3"/><line x1="${f2(fw[0])}" y1="${f2(fw[1])}" x2="${f2(fw2[0])}" y2="${f2(fw2[1])}" style="stroke:${dim};stroke-width:1.3"/>`;
+      return{back:g,front:ell(X_T1,`fill:${col};opacity:${(.12*sw).toFixed(2)};stroke:${col};stroke-width:1.5`)};};
+    const tb=tube();o+=`<g data-id="tube">${tb.back}`;
+    o+=wave(X_T0,Math.min(fr,X_T1),A,thAt,'#0ea5e9');
+    const lab={d:'(+)-form — dextrorotatory',l:'(−)-form — laevorotatory',rac:'racemic (±) mixture, 50 : 50',inactive:'optically inactive sample'}[S.kind];
+    o+=`${tb.front}<text x="${(X_T0+X_T1)/2+12}" y="${Y0-58}" text-anchor="middle" class="wv-t" style="fill:${col};font-weight:700">${s.mode==='single'&&s.name!=='the sample'?mmEsc(s.name)+': ':''}${lab}</text>`+
+      `<text x="${(X_T0+X_T1)/2+12}" y="${Y0+80}" text-anchor="middle" class="wv-n">sample tube, l = ${fmt(s.l,2)} dm</text></g>`;
+    o+=`<g data-id="wave2">${wave(X_T1,fr,A,thAt,'#0ea5e9')}</g>`;
+    // analyser: turned by the observer; Malus: only the part of E along its direction gets through, I = I₀cos²(φ − θ)
+    o+=nicol(X_A0,X_A1,'analyser','analyser (Nicol)',s.phi);
+    const Ir=Math.pow(Math.cos(deg(s.phi-rot)),2),reached=s.front>=X_A1;
+    if(reached)o+=wave(X_A1+4,Math.min(s.front,X_EYE-12),A*Math.sqrt(Ir),()=>s.phi,'#22c55e');
+    // the dial on the analyser
+    { const cx=X_A1+14,R=26;let g='';for(let a=-90;a<=90;a+=15){const q1=P(cx,R*Math.sin(deg(a)),R*Math.cos(deg(a))),q2=P(cx,(R+(a%45?3:6))*Math.sin(deg(a)),(R+(a%45?3:6))*Math.cos(deg(a)));
+        g+=`<line x1="${f2(q1[0])}" y1="${f2(q1[1])}" x2="${f2(q2[0])}" y2="${f2(q2[1])}" style="stroke:${dim};stroke-width:1"/>`;}
+      const pt=P(cx,(R+10)*Math.sin(deg(s.phi)),(R+10)*Math.cos(deg(s.phi))),c0=P(cx,0,0);
+      g+=`<line x1="${f2(c0[0])}" y1="${f2(c0[1])}" x2="${f2(pt[0])}" y2="${f2(pt[1])}" style="stroke:#dc2626;stroke-width:2"/>`;
+      o+=`<g data-id="dial">${g}<text x="${cx+4}" y="${Y0-62}" text-anchor="middle" class="wv-t" style="font-size:11.5px">analyser turned ${S.alpha&&Math.abs(s.phi)>.5?(s.phi>0?'+':'−')+fmt(Math.abs(s.phi/(rot||1)*S.alpha),2):'0'}°</text></g>`;}
+    // observer's eye: as bright as the light that gets through
+    o+=`<g data-id="eye"><circle cx="${X_EYE+8}" cy="${Y0}" r="${f2(10+12*Ir*(reached?1:0))}" style="fill:#fde047;opacity:${f2((reached?Ir:0)*.55)}"/>`+
+      `<path d="M${X_EYE-6},${Y0} Q${X_EYE+8},${Y0-13} ${X_EYE+22},${Y0} Q${X_EYE+8},${Y0+13} ${X_EYE-6},${Y0}Z" style="fill:var(--surf2);stroke:${ink};stroke-width:1.4"/><circle cx="${X_EYE+8}" cy="${Y0}" r="4.5" style="fill:${ink}"/>`+
+      `<text x="${X_EYE+8}" y="${Y0+80}" text-anchor="middle" class="wv-n">observer</text><text x="${X_EYE+8}" y="${Y0+30}" text-anchor="middle" class="wv-n" style="font-size:10.5px">${reached?`brightness ${Math.round(Ir*100)}%`:''}</text></g>`;
+    // end-on view, as the observer sees it: the plane before (dashed) and after (solid), and which way it turned
+    if(V.has('endview')||s.front>=X_T1){const cx=552,cy=92,R=46,a1=deg(rot);let g=`<rect x="470" y="14" width="164" height="142" rx="10" style="fill:var(--surf2);stroke:var(--bdr)"/>`+
+        `<text x="552" y="30" text-anchor="middle" class="wv-n" style="font-size:10.5px">seen by the observer, facing the light</text><circle cx="${cx}" cy="${cy}" r="${R}" style="fill:none;stroke:var(--bdr)"/>`+
+        `<line x1="${cx}" y1="${cy-R}" x2="${cx}" y2="${cy+R}" style="stroke:#0ea5e9;stroke-width:1.6;stroke-dasharray:5 4"/>`;
+      if(s.front>=X_T1){g+=`<line x1="${f2(cx+R*Math.sin(a1))}" y1="${f2(cy-R*Math.cos(a1))}" x2="${f2(cx-R*Math.sin(a1))}" y2="${f2(cy+R*Math.cos(a1))}" style="stroke:${col};stroke-width:2.6"/>`;
+        if(Math.abs(rot)>1){const r2=R*.62,sw=rot>0?1:0,e=[cx+r2*Math.sin(a1),cy-r2*Math.cos(a1)];
+          g+=`<path d="M${cx},${f2(cy-r2)} A${f2(r2)},${f2(r2)} 0 0 ${sw} ${f2(e[0])},${f2(e[1])}" style="fill:none;stroke:${col};stroke-width:1.8"/>`;
+          const t=[Math.cos(a1)*(rot>0?1:-1),Math.sin(a1)*(rot>0?1:-1)];g+=`<path d="M${f2(e[0])},${f2(e[1])} l${f2(-t[0]*7-t[1]*4)},${f2(-t[1]*7+t[0]*4)} l${f2(t[1]*8)},${f2(-t[0]*8)}Z" style="fill:${col}"/>`;}
+        g+=`<text x="${cx}" y="${cy+R+16}" text-anchor="middle" class="wv-t" style="font-size:11px;fill:${col};font-weight:700">${S.alpha>0?'clockwise → (+), dextro':S.alpha<0?'anticlockwise → (−), laevo':'not rotated → α = 0'}</text>`;}
+      o+=`<g data-id="endview">${g}</g>`;}
+    // how a Nicol prism makes plane-polarised light (side view)
+    if(V.has('nicol')){let g=`<rect x="8" y="12" width="300" height="166" rx="10" style="fill:var(--surf2);stroke:var(--bdr)"/><text x="158" y="28" text-anchor="middle" class="wv-t" style="font-size:11.5px;font-weight:700">inside a Nicol prism (calcite, cut and rejoined with Canada balsam)</text>`;
+      const q=[[60,52],[250,52],[220,142],[30,142]];g+=`<polygon points="${q.map(p=>p.join(',')).join(' ')}" style="fill:#e0f2fe;stroke:#0369a1;stroke-width:1.4"/><line x1="64" y1="54" x2="216" y2="140" style="stroke:#b45309;stroke-width:2.4;stroke-dasharray:6 3"/>`;
+      g+=`<line x1="14" y1="96" x2="45" y2="96" style="stroke:#ca8a04;stroke-width:2.4"/>`;
+      g+=`<polyline points="45,96 126,92 300,92" style="fill:none;stroke:#0ea5e9;stroke-width:2.4"/><text x="300" y="48" text-anchor="end" class="wv-n" style="font-size:10px;fill:#0369a1">E-ray passes →</text><text x="300" y="60" text-anchor="end" class="wv-n" style="font-size:10px;fill:#0369a1">plane-polarised</text>`;
+      g+=`<polyline points="45,96 114,108 150,150" style="fill:none;stroke:#dc2626;stroke-width:2.2"/><text x="156" y="152" class="wv-n" style="font-size:10px;fill:#dc2626">O-ray: totally reflected</text><text x="156" y="164" class="wv-n" style="font-size:10px;fill:#dc2626">at the balsam, absorbed</text>`;
+      g+=`<text x="16" y="174" class="wv-n" style="font-size:9.5px">n(O) 1.66 &gt; n(balsam) 1.55 &gt; n(E) 1.49</text>`;
+      o+=`<g data-id="nicol">${g}</g>`;}
+    // Biot's law
+    const say={travel:s.front<X_P1?'ordinary light vibrates in every plane…':s.front<X_T0?'after the polariser: plane-polarised light, vibrating in ONE plane':s.front<X_T1?'inside the tube the chiral molecules twist the plane…':'the plane comes out turned through α',
+      turn:'the observer turns the analyser until the light is brightest…',hold:S.alpha?`α = ${S.alpha>0?'+':'−'}${fmt(Math.abs(S.alpha),2)}°: ${S.alpha>0?'turned clockwise — dextrorotatory (+), d':'turned anticlockwise — laevorotatory (−), l'}`:(S.kind==='rac'?'racemic: the (+) and (−) molecules cancel — no net rotation, α = 0':'no rotation: α = 0, optically inactive'),
+      swap:'next sample…'}[s.ph];
+    o+=`<text x="320" y="352" text-anchor="middle" class="wv-t" data-id="status" style="font-weight:700">${say}</text>`;
+    if(Math.abs(rot)>0&&Math.abs(rot)!==Math.abs(S.alpha))o+=`<text x="320" y="370" text-anchor="middle" class="wv-n" style="font-size:10px">(the turn is drawn larger than ${fmt(Math.abs(S.alpha),2)}° so you can see it)</text>`;
+    if(V.has('biot')){const spec=s.spec!=null?s.spec:(s.c?S.alpha/(s.l*s.c):null);
+      o+=`<text x="320" y="390" text-anchor="middle" class="wv-t" data-id="biot">Biot's law: [α] = α / (l · c)${spec!=null&&s.c?` = ${fmt(S.alpha,3)} / (${fmt(s.l,3)} × ${fmt(s.c,3)}) = ${fmt(spec,3)}°`:' — l in dm, c in g/mL'}</text>`;}
+    return o;},
+};
+
 SIM_MODELS.canvas={
   events:['settled'],vectors:[],
   init(p){const s={p,t:0,O:{},order:[],tw:[],rnd:qmRand(13579),fc:null};
@@ -8149,7 +8284,8 @@ const S3_TWEEN=['r','h','w','d','tilt','rot','spin','opacity','angle','size','am
 const s3Hex=c=>{const m=/^#([0-9a-f]{6})$/i.exec(c||'');if(m){const n=parseInt(m[1],16);return[n>>16&255,n>>8&255,n&255];}
   const named={blue:[37,99,235],red:[220,38,38],green:[22,163,74],orange:[249,115,22],purple:[124,58,237],gray:[100,116,139],grey:[100,116,139],yellow:[234,179,8],
     black:[30,41,59],pink:[219,39,119],teal:[13,148,136],brown:[146,64,14],cyan:[8,145,178],gold:[202,138,4],silver:[148,163,184],white:[241,245,249]};return named[c]||null;};
-const S3_EL={H:[241,245,249],C:[63,63,70],N:[47,91,217],O:[220,38,38],F:[22,163,74],Cl:[22,163,74],Br:[154,52,18],I:[126,34,206],S:[202,138,4],P:[234,88,12],Na:[124,58,237],K:[124,58,237],Ca:[100,116,139],Fe:[180,83,9],Cu:[194,65,12],Zn:[100,116,139],Mg:[22,163,74]};
+const S3_EL={H:[241,245,249],C:[63,63,70],N:[47,91,217],O:[220,38,38],F:[22,163,74],Cl:[22,163,74],Br:[154,52,18],I:[126,34,206],S:[202,138,4],P:[234,88,12],Na:[124,58,237],K:[124,58,237],Ca:[100,116,139],Fe:[180,83,9],Cu:[194,65,12],Zn:[100,116,139],Mg:[22,163,74],
+  Xe:[8,145,178],Kr:[8,145,178],B:[244,114,182],Be:[132,204,22],Si:[161,98,7],Al:[148,163,184],Se:[217,119,6],Te:[180,83,9],As:[147,51,234],Sb:[124,58,237],Pt:[148,163,184],Ni:[21,128,61],Co:[30,64,175],Cr:[107,114,128],Mn:[126,34,206]};
 const s3Basis=u=>{u=v3.norm(u);const t=Math.abs(u[2])<.9?[0,0,1]:[1,0,0],e1=v3.norm(v3.cross(t,u)),e2=v3.cross(u,e1);return[e1,e2,u];};
 const s3Fn=(src,vars)=>{if(!src)return null;let s=String(src);vars.forEach(([v,to])=>{s=s.replace(new RegExp('\\b'+v+'\\b','g'),to);});return mathFn(s);};
 SIM_MODELS.scene3d={
@@ -8285,7 +8421,7 @@ SIM_MODELS.scene3d={
         for(let i=1;i<=N;i++){const t=i/N,p=v3.add(a,v3.mul(v3.sub(b,a),t));seg(id,last,p,'s3-ln'+(o.dash?' dash':''),`stroke:${cs||'var(--txt)'};opacity:${op}`);last=p;}
         if(o.type==='arrow'){const A=P(a),B=P(b),dx=B[0]-A[0],dy=B[1]-A[1],Ln=Math.hypot(dx,dy)||1,ux=dx/Ln,uy=dy/Ln,h=Math.min(13,Ln*.4);
           items.push([B[2]-.05,`<path data-id="${esc(id)}" d="M${f1(B[0])},${f1(B[1])} l${f1(-ux*h-uy*h*.5)},${f1(-uy*h+ux*h*.5)} l${f1(uy*h)},${f1(-ux*h)}Z" style="fill:${cs||'var(--txt)'};opacity:${op}"/>`]);}
-        if(o.label){const B=P(b);tops.push(`<text x="${f1(B[0]+8)}" y="${f1(B[1]-6)}" class="cv-lab">${esc(o.label)}</text>`);}}
+        if(o.label&&op>.05){const B=P(b);tops.push(`<text x="${f1(B[0]+8)}" y="${f1(B[1]-6)}" class="cv-lab" style="opacity:${op}">${esc(o.label)}</text>`);}}
       else if(o.type==='curve'){const pts=SIM_MODELS.scene3d.curvePts(o);
         poly3(id,pts,'s3-cv',`stroke:${cs||'#dc2626'};opacity:${op}`,6);}
       else if(o.type==='section'){const r=this.section(s,o);r.segs.forEach(sgm=>{const Q=sgm.map(P);Q.forEach(q=>grow(id,q));
@@ -8294,8 +8430,8 @@ SIM_MODELS.scene3d={
           const tx=R?b.x1+10:Lf?b.x0-10:Math.max(vb.x+tw/2+6,Math.min(vb.x+vb.w-tw/2-6,(b.x0+b.x1)/2)),ty=R||Lf?(b.y0+b.y1)/2:Math.max(vb.y+18,b.y0-12);   // beside it if there is room, else above it
           tops.push(`<text x="${f1(tx)}" y="${f1(ty)}" text-anchor="${R?'start':Lf?'end':'middle'}" class="s3-tag">${esc(o._type||'')}${o._e!=null&&isFinite(o._e)&&o._type!=='circle'?` · e = ${fmt(o._e,2)}`:''}</text>`);}}
       else if(o.type==='point'){const q=P(o.c||[0,0,0]);grow(id,[q[0]-6,q[1]-6]);grow(id,[q[0]+6,q[1]+6]);
-        tops.push(`<circle data-id="${esc(id)}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(o.r||5)}" style="fill:${cs||'#dc2626'};opacity:${op}" class="s3-pt"/>`+(o.label?`<text x="${f1(q[0]+9)}" y="${f1(q[1]-8)}" class="cv-lab">${esc(o.label)}</text>`:''));}
-      else if(o.type==='label'){const q=P(o.c||[0,0,0]);tops.push(`<text data-id="${esc(id)}" x="${f1(q[0])}" y="${f1(q[1])}" text-anchor="middle" class="cv-lab"${cs?` style="fill:${cs}"`:''}>${esc(o.text||'')}</text>`);grow(id,[q[0]-30,q[1]-12]);grow(id,[q[0]+30,q[1]+4]);}
+        tops.push(`<circle data-id="${esc(id)}" cx="${f1(q[0])}" cy="${f1(q[1])}" r="${f1(o.r||5)}" style="fill:${cs||'#dc2626'};opacity:${op}" class="s3-pt"/>`+(o.label&&op>.05?`<text x="${f1(q[0]+9)}" y="${f1(q[1]-8)}" class="cv-lab" style="opacity:${op}">${esc(o.label)}</text>`:''));}
+      else if(o.type==='label'){const q=P(o.c||[0,0,0]);if(op>.05)tops.push(`<text data-id="${esc(id)}" x="${f1(q[0])}" y="${f1(q[1])}" text-anchor="middle" class="cv-lab" style="opacity:${op}${cs?`;fill:${cs}`:''}">${esc(o.text||'')}</text>`);grow(id,[q[0]-30,q[1]-12]);grow(id,[q[0]+30,q[1]+4]);}
       else if(o.type==='axes'){const Ln=o.len||3,c=o.c||[0,0,0];[[1,0,0,'x','#dc2626'],[0,1,0,'y','#16a34a'],[0,0,1,'z','#2563eb']].forEach(([x,y,z,n,col])=>{
           const a=v3.sub(c,v3.mul([x,y,z],Ln*.15)),b=v3.add(c,v3.mul([x,y,z],Ln));let last=a;for(let i=1;i<=6;i++){const p=v3.add(a,v3.mul(v3.sub(b,a),i/6));seg(id,last,p,'s3-ax',`stroke:${col}`);last=p;}
           const B=P(b);tops.push(`<text x="${f1(B[0]+6)}" y="${f1(B[1]-4)}" class="s3-axl" style="fill:${col}">${n}</text>`);});}
@@ -8496,7 +8632,8 @@ class SimView{
   settle(){cancelAnimationFrame(this._sraf);const go=()=>{if(this.running||!this.s||this.s.ex==null)return;const was=this.s.ex;this.render();if(Math.abs(this.s.ex-was)>.002)this._sraf=requestAnimationFrame(go);};this._sraf=requestAnimationFrame(go);}   // eases the pull-apart in or out while stopped   // stopped: show the exact values at this instant
   setVectors(v){if(v)this.vecs=new Set(v);this.render();if(!this.running)this.settle();}
   reset(){if(this.optics)return;this.M.reset(this.s);this.render();}
-  until(ev,cb){this.waiters.push({ev,cb});}
+  until(ev,cb){if(this.M&&this.M.at&&this.M.at(this.s,ev)){this.running=false;this.render();setTimeout(cb,0);return;}   // already stopped there
+    if(this.M&&this.M.release)this.M.release(this.s,ev);this.waiters.push({ev,cb});}
   snap(ev){if(this.optics)return;for(let i=0;i<60000;i++){if(this.M.step(this.s,.002)===ev)break;}this.render();}
   loop(){
     if(this._raf||!this.visible)return;let last=performance.now();
