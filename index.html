@@ -1622,6 +1622,9 @@ svg.sv-u .sv.is-focus{filter:drop-shadow(0 0 3px rgba(225,29,72,.45))}svg.sv-u .
 .ch-at .ch-chg circle:first-child{fill:var(--surf2);stroke-width:1.5}.ch-at .ch-chg.pos circle:first-child{stroke:#2563eb}.ch-at .ch-chg.neg circle:first-child{stroke:#dc2626}
 .ch-chg text{font-size:12px;font-weight:800;text-anchor:middle}.ch-chg.pos text{fill:#2563eb}.ch-chg.neg text{fill:#dc2626}
 .ch-stage{font-size:14px;font-weight:800;fill:var(--txt);paint-order:stroke;stroke:var(--surf2);stroke-width:4px}
+.ch-lphalo{fill:color-mix(in srgb,#f59e0b 30%,transparent);stroke:#f59e0b;stroke-width:1.6}.ch-e.land{fill:#f59e0b;stroke:#fff;stroke-width:1}
+.ch-newtag{font-size:11.5px;font-weight:800;fill:#b45309;paint-order:stroke;stroke:var(--surf2);stroke-width:3.5px}
+.sc-edit-wrap{border-top:1px solid var(--bdr);padding-bottom:6px}
 .ch-plus{font-size:24px;font-weight:700;fill:var(--txt2)}.ch-molbox{fill:none;stroke:none}.ch-lpd.is-focus .ch-e{fill:#e11d48}.ch-rad{fill:#f59e0b;stroke:#b45309;stroke-width:1}
 .sc-hlg{pointer-events:none}.sc-hl,.sc-hl *{fill:none!important;stroke:#f43f5e!important;stroke-opacity:.5!important;stroke-width:11px!important;vector-effect:non-scaling-stroke;
   stroke-linecap:round!important;stroke-linejoin:round!important;stroke-dasharray:none!important;animation:none!important;filter:none!important}
@@ -3200,7 +3203,7 @@ function loadChat(id){
     else if(m.flashcards){renderFlashcards(m.flashcards,m.time,false,[]);}
     else if(m.mindmap){renderMindmap(m.mindmap,m.time,false);}
     else if(m.flow){renderFlow(m.flow,m.time,false);}
-    else if(m.scene){renderScene(m.scene,m.time,false);}
+    else if(m.scene){renderScene(m.scene,m.time,false,m.lu||'');}
     else if(m.imagePrompt){
       if(m.content)renderBot(m.content,m.time,false,m.lu||'','',[]);
       const card=renderImageCard(m.imagePrompt);
@@ -4876,7 +4879,7 @@ function startSceneJob(jid,chatId,userText){
   const addNote=n=>{if(!n||n===lastNote)return;lastNote=n;log.querySelectorAll('li.now').forEach(li=>{li.classList.remove('now');li.textContent='✓ '+li.textContent.replace(/^• /,'');});
     const li=document.createElement('li');li.className='now';li.textContent='• '+n;log.appendChild(li);while(log.children.length>6)log.removeChild(log.firstChild);msg.textContent='Working on your animation…';};
   const stop=()=>{done=true;clearInterval(tick);};
-  const showScene=sc=>{if(chatId!==curId)return;const rt=getT();renderScene(sc,rt,true);
+  const showScene=sc=>{if(chatId!==curId)return;const rt=getT();renderScene(sc,rt,true,userText);
     dispMsgs.push({role:'bot',content:'',time:rt,lu:userText,scene:sc});
     apiHist.push({role:'assistant',content:`[Visual explanation "${sc.title}"`+(sc.answer?` → ${sc.answer}`:'')+']'});try{saveCur();}catch{}};
   const paused=j=>{                                       // stopped to save quota: best version + warning + Continue building
@@ -4907,7 +4910,29 @@ function startSceneJob(jid,chatId,userText){
   };
   setTimeout(poll,2500);
 }
-function renderScene(sc,time,animate=true){
+// ── editing an animation: the server starts from the version on screen, applies the change, re-checks it ──
+async function sceneEdit(sc,text,q){
+  const chatId=curId,{solution,autoplay,...keep}=sc||{};
+  let r;try{r=await fetch(`${BACKEND}/scene/edit`,{method:'POST',headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({scene:keep,edit:text,query:q||sc.title||'',language:getLang().name||'English'})});}
+  catch{throw new Error('Couldn’t reach the server — check your connection and try again.');}
+  let d={};try{d=await r.json();}catch{}
+  if(!r.ok||!d.jid)throw new Error(d.error||'Couldn’t start the edit — the server is busy. Try again in a moment.');
+  apiHist.push({role:'user',content:`[Asked to change the animation "${sc.title}"] ${text}`});try{saveCur(null);}catch{}
+  startSceneJob(d.jid,chatId,((q||sc.title||'')+' — change: '+text).slice(0,1500));
+  return true;
+}
+const SCENE_EDIT_RE=/^(?:(?:ok(?:ay)?|now|also|and|but|pls|please|can you|could you|would you|will you|i want(?: you)?(?: to)?|i need(?: you)?(?: to)?|let'?s|it should|make sure(?: to)?)[\s,]+)*(?:show|add|make|change|edit|modify|update|fix|redo|remove|hide|slow|speed|zoom|label|highlight|draw|include|put|animate|move|display|use|replace|turn|rotate|colou?r|mark|separate|enlarge|increase|decrease|reduce|don'?t|do not|instead|also)\b/i;
+const SCENE_REF_RE=/\b(it|this|that|the (animation|video|simulation|diagram|visual|picture)|animation|video|instead|also|too|more|again|slower|faster|step)\b/i;
+const SCENE_STOP=new Set('about after again also animation before being below could does doing explain from have here into just like make more please really show should still than that their them then there these they this those through what when where which while will with would your how why'.split(' '));
+function isSceneEdit(text,m){
+  if(!m||!m.scene||text.split(/\s+/).length>45||!SCENE_EDIT_RE.test(text.trim()))return false;
+  if(/\b(new|another|different|separate) (animation|video|simulation|question|topic)\b|^\s*(what|who|when|why|define)\b/i.test(text))return false;
+  if(SCENE_REF_RE.test(text))return true;
+  const sc=m.scene,ctx=((m.lu||'')+' '+sc.title+' '+(sc.steps||[]).map(x=>x.say).join(' ')+' '+(sc.board||[]).join(' ')).toLowerCase();
+  return (text.toLowerCase().match(/[a-z]{5,}/g)||[]).some(w=>!SCENE_STOP.has(w)&&ctx.includes(w.replace(/(es|s)$/,'')));
+}
+function renderScene(sc,time,animate=true,q=''){
   if(!sc||!sc.board)return;
   rmEmpty();
   const row=document.createElement('div');row.className='mrow bot-row'+(animate?'':' no-anim');
@@ -4915,7 +4940,7 @@ function renderScene(sc,time,animate=true){
   document.getElementById('msgwrap').appendChild(row);
   const el=document.createElement('div');el.className='sc';row.querySelector('.mbody').appendChild(el);
   if(S.showTime){const t=document.createElement('div');t.className='mtime';t.textContent=time||getT();row.querySelector('.mbody').appendChild(t);}
-  const card=new SceneCard(el,sc);scrollB();
+  const card=new SceneCard(el,sc);card.q=q||'';scrollB();
   if(animate&&sc.autoplay){                                   // "explain … with animation and voice": start the narrated animation by itself
     setTimeout(()=>{Promise.resolve(card.ready).catch(()=>{}).then(()=>{if(!card.playing){try{card.play(0);}catch(e){console.warn(e);}}});},700);
   }
@@ -5064,6 +5089,26 @@ class SceneCard{
       else make();}
     el.querySelector('[data-play]').onclick=()=>this.playing?this.stop():this.play(0);
     el.querySelectorAll('.sc-steps li').forEach(li=>{const go=()=>this.play(+li.dataset.i);li.onclick=go;li.onkeydown=e=>{if(e.key==='Enter')go();};});
+    this.editBox();
+  }
+  // "Tell Zippy what to change": the animation is rebuilt from THIS version with the change, checked again, and shown below
+  editBox(){
+    const wrap=document.createElement('div');wrap.className='sc-edit-wrap';
+    wrap.innerHTML=`<form class="ai-edit" data-scedit><div class="ai-row"><span class="ai-ic">${ICO.sparkle}</span>
+      <textarea data-ask rows="1" maxlength="600" aria-label="Tell Zippy what to change in this animation"
+        placeholder="Change this animation — e.g. “show where the electrons go”, “add a step for the product”, “make it slower”, “label the forces”"></textarea>
+      <button class="ai-go" type="submit">Edit</button></div>
+      <div class="ai-hint">Zippy rebuilds this animation with your change, checks it again, and shows the new version below.</div><div class="ai-msg" data-amsg></div></form>`;
+    this.el.appendChild(wrap);
+    const form=wrap.firstElementChild,ta=form.querySelector('[data-ask]'),msg=form.querySelector('[data-amsg]'),go=form.querySelector('.ai-go');
+    const grow=()=>{ta.style.height='auto';ta.style.height=Math.min(140,ta.scrollHeight)+'px';};ta.addEventListener('input',grow);
+    ta.addEventListener('keydown',e=>{e.stopPropagation();if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+    form.onsubmit=async e=>{e.preventDefault();const t=ta.value.trim();if(!t){ta.focus();return;}
+      form.classList.add('busy');go.disabled=true;msg.className='ai-msg';msg.textContent='Sending your change…';
+      try{renderUser('✏️ '+t,getT(),true,[]);dispMsgs.push({role:'user',content:'✏️ '+t,time:getT(),files:[]});
+        await sceneEdit(this.sc,t,this.q);ta.value='';grow();msg.className='ai-msg ok';msg.textContent='Rebuilding it with your change — the new version appears below.';}
+      catch(err){msg.className='ai-msg bad';msg.textContent=(err&&err.message&&err.message.length<140?err.message:'Couldn’t start the edit — the server is busy. Try again in a moment.');}
+      finally{form.classList.remove('busy');go.disabled=false;}};
   }
   // 3D: drag to turn the view (any time; the narration keeps its own zoom)
   orbit(){
@@ -6719,7 +6764,7 @@ const chOrbKey=o=>{const k=String(o||'').toLowerCase().replace(/[\s_{}^]/g,'').r
   return CH_ORB[k]?k:CH_ORB[k.replace(/^\d/,'')]?k.replace(/^\d/,''):'pz';};
 // ── reaction mechanisms: each stage's species are built from SMILES (atom-mapped); curved arrows carry an electron pair from a
 //    lone pair or a bond, the breaking bond fades, the new one forms, and the numbered atoms glide into the next structure ──
-const CH_MT={hold:1.4,arrow:1.2,gap:.45,morph:1.9,end:2.4};
+const CH_MT={hold:1.4,arrow:1.3,gap:.9,morph:2.2,end:2.4};
 const CH_VE={H:1,B:3,C:4,N:5,O:6,P:5,S:6,F:7,Cl:7,Br:7,I:7,Si:4,Se:6};
 const chEase=u=>{u=Math.max(0,Math.min(1,u));return u*u*(3-2*u);};
 const chMScr=(s,S,w)=>[320+s.k*(w[0]-S.c[0]),208-s.k*(w[1]-S.c[1])];
@@ -6763,8 +6808,13 @@ function chMechInit(s,p){
         if(!best||err<best.err)best={err,T};}
       m.W=m.xy.map(best.T);});
     orient(st[i]);
+    // pieces that were ONE species a stage ago (a bond broke between them: H⁺ pulled off, a leaving group gone) are moved
+    // clearly apart, so the student watches the proton / leaving group travel away instead of staying glued on
+    const was={};st[i-1].mols.forEach((m,mi)=>m.atoms.forEach(a=>{if(a.mp!=null)was[a.mp]=mi;}));
+    const from=st[i].mols.map(m=>new Set(m.atoms.filter(a=>a.mp!=null&&was[a.mp]!=null).map(a=>was[a.mp])));
+    const split=(a,b)=>[...from[a]].some(x=>from[b].has(x));
     for(let it=0;it<40;it++){let moved=false;const B=st[i].mols.map(m=>box(m,m.W));   // species never sit on top of each other
-      for(let a=0;a<B.length;a++)for(let b=a+1;b<B.length;b++){const p=B[a],q=B[b],ox=Math.min(p.x1,q.x1)-Math.max(p.x0,q.x0)+.3,oy=Math.min(p.y1,q.y1)-Math.max(p.y0,q.y0)+.3;
+      for(let a=0;a<B.length;a++)for(let b=a+1;b<B.length;b++){const pad=split(a,b)?1.7:.3,p=B[a],q=B[b],ox=Math.min(p.x1,q.x1)-Math.max(p.x0,q.x0)+pad,oy=Math.min(p.y1,q.y1)-Math.max(p.y0,q.y0)+pad;
         if(ox>0&&oy>0){moved=true;const sx=(p.x0+p.x1)/2<=(q.x0+q.x1)/2?-1:1,sy=(p.y0+p.y1)/2<=(q.y0+q.y1)/2?-1:1,
           d=ox<oy*1.6?[sx*ox/2,0]:[0,sy*oy/2];st[i].mols[a].W.forEach(w=>{w[0]+=d[0];w[1]+=d[1];});st[i].mols[b].W.forEach(w=>{w[0]-=d[0];w[1]-=d[1];});}}
       if(!moved)break;}}
@@ -6778,6 +6828,9 @@ function chMechInit(s,p){
       const known=d.filter(Boolean),avg=known.length?[known.reduce((t,q)=>t+q[0],0)/known.length,known.reduce((t,q)=>t+q[1],0)/known.length]:[0,0];
       return d.map((q,j)=>{if(q)return q;const seen=new Set([j]);let fr=[j];while(fr.length){const nx=[];for(const x of fr)for(const y of m.adj[x]){if(seen.has(y))continue;if(d[y])return d[y];seen.add(y);nx.push(y);}fr=nx;}return avg;});});};
   for(let i=0;i<st.length-1;i++){st[i].dOut=disp(st[i],st[i+1]);st[i+1].dIn=disp(st[i+1],st[i]);}
+  // atoms that just RECEIVED an electron pair (an arrow ended on them): their new lone pair glows in the next stage
+  for(let i=1;i<st.length;i++)st[i].newLp=new Set(st[i-1].arrows.filter(A=>A.to[0]==='atom'&&!A.fish).map(A=>A.to[1]));
+  st[0].newLp=new Set();
   Object.assign(s,{st,si:0,ph:'hold',pt:0,ai:0,pr:[],u:0,ended:false,R:1});
   return true;
 }
@@ -6802,6 +6855,9 @@ function chMechLayer(M,s,V,si,pos,alpha,o){
   const S=s.st[si],n=s.st.length,k=s.k,items=[],MP={},LP={},pts=[],I=q=>q,f2=x=>x.toFixed(1);
   const showH=S.mols.reduce((t,m)=>t+m.heavy,0)<=18||V.has('hydrogens');
   const prog=j=>o.full?1:(s.si===si&&(s.ph==='arrow'||s.ph==='gap')?(j<s.ai||s.ph==='gap'?1:(s.pr[j]||0)):0);
+  // how strongly the electron pair that has just arrived is highlighted (fades out after a few seconds on the new stage)
+  const glowNew=o.full?0:s.si===si&&s.ph==='hold'?Math.max(0,1-Math.max(0,s.pt-2.2)/2.4):s.si===si-1&&s.ph==='morph'?chEase((s.u-.45)/.55):0;
+  let top='';const tags=[];
   const P=S.mols.map((m,mi)=>m.atoms.map((a,j)=>pos(mi,j)));
   const hidden=(m,a)=>a.el==='H'&&!showH&&a.mp==null&&a.on!=null&&m.atoms[a.on].el==='C';
   S.mols.forEach((m,mi)=>m.atoms.forEach((a,j)=>{const r=(CH_RAD[a.el]||.3)*k;if(!hidden(m,a))pts.push([P[mi][j][0],P[mi][j][1],r]);if(a.mp!=null)MP[a.mp]={x:P[mi][j][0],y:P[mi][j][1],r,a};}));
@@ -6817,22 +6873,38 @@ function chMechLayer(M,s,V,si,pos,alpha,o){
       let it=M.bond(I,k,P[mi][b.a],P[mi][b.b],CH_RAD[A.el]||.3,CH_RAD[C.el]||.3,ord,id,cls);
       if(op<1)it=[it[0],it[1].replace('<g ',`<g style="opacity:${op.toFixed(2)}" `)];it=[it[0],it[1].replace('<g ',`<g data-m="${mi}" `)];items.push(it);});
     m.atoms.forEach((a,j)=>{if(hidden(m,a))return;const r=(CH_RAD[a.el]||.3)*k,q=P[mi][j],id=a.mp!=null?'a'+a.mp:`s${si}m${mi}a${j}`;
+      const ang=(x,y)=>Math.abs(((x-y)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI);
+      const dirs=m.adj[j].map(x=>Math.atan2(P[mi][x][1]-q[1],P[mi][x][0]-q[0])),ch=[];
+      // lone pairs: from the valence electrons left over; placed in the open directions around the atom
+      let nl=0,rad=0;
+      if(V.has('lp')&&a.el!=='H'&&CH_VE[a.el]&&a.on==null){
+        const ih=Math.max(0,(a.nh||0)-a.nb.filter(x=>m.atoms[x].el==='H').length),ne=Math.round(CH_VE[a.el]-a.q-a.ord-ih);
+        nl=Math.max(0,Math.min(4,Math.floor(ne/2)));rad=ne>0&&ne%2===1&&nl<4?1:0;
+        for(let c=0;c<nl+rad;c++){let best=0,bs=-1;for(let t=0;t<48;t++){const an=t*Math.PI/24-Math.PI/2,dd=dirs.concat(ch).map(x=>ang(an,x));
+          const sc=dd.length?Math.min(...dd):(Math.PI-Math.abs(an+Math.PI/2)/2);if(sc>bs+1e-6){bs=sc;best=an;}}ch.push(best);}}
       let it=M.atom(I,k,q,a.el,id,CH_RAD[a.el]||.3,a.el);it=[it[0],it[1].replace('<g ',`<g data-m="${mi}" `)];
-      if(a.q){const sg=a.q>0?(a.q>1?a.q+'+':'+'):(a.q<-1?(-a.q)+'−':'−'),cx=q[0]+r*.8,cy=q[1]-r*.8;
+      if(a.q){const sg=a.q>0?(a.q>1?a.q+'+':'+'):(a.q<-1?(-a.q)+'−':'−');    // the charge sits where no bond or lone pair is
+        let ba=-Math.PI/4,bb=-1;for(const t of[-45,-135,45,135,-90,0,180,90].map(x=>x*Math.PI/180)){const d=dirs.concat(ch);const v=d.length?Math.min(...d.map(x=>ang(t,x))):9;if(v>bb+.05){bb=v;ba=t;}}
+        const cx=q[0]+Math.cos(ba)*r*1.15,cy=q[1]+Math.sin(ba)*r*1.15;
         it=[it[0],it[1].replace(/<\/g>\s*$/,`<g class="ch-chg ${a.q>0?'pos':'neg'}"><circle cx="${f2(cx)}" cy="${f2(cy)}" r="8"/><text x="${f2(cx)}" y="${f2(cy+4)}">${sg}</text></g></g>`)];}
       items.push(it);
-      // lone pairs: from the valence electrons left over; placed in the open directions around the atom
-      if(!V.has('lp')||a.el==='H'||!CH_VE[a.el]||a.on!=null)return;
-      const ih=Math.max(0,(a.nh||0)-a.nb.filter(x=>m.atoms[x].el==='H').length),ne=Math.round(CH_VE[a.el]-a.q-a.ord-ih),nl=Math.max(0,Math.min(4,Math.floor(ne/2))),rad=ne>0&&ne%2===1&&nl<4?1:0;if(!nl&&!rad)return;
-      const dirs=m.adj[j].map(x=>Math.atan2(P[mi][x][1]-q[1],P[mi][x][0]-q[0])),ch=[];
-      for(let c=0;c<nl+rad;c++){let best=0,bs=-1;for(let t=0;t<48;t++){const an=t*Math.PI/24-Math.PI/2,dd=dirs.concat(ch).map(x=>{const v=Math.abs(((an-x)%(2*Math.PI)+3*Math.PI)%(2*Math.PI)-Math.PI);return v;});
-        const sc=dd.length?Math.min(...dd):(Math.PI-Math.abs(an+Math.PI/2)/2);if(sc>bs+1e-6){bs=sc;best=an;}}ch.push(best);}
+      if(!nl&&!rad)return;
       let g='';const L=LP[a.mp!=null?a.mp:'x']=[];
+      if(glowNew>.02&&a.mp!=null&&S.newLp&&S.newLp.has(a.mp)&&nl){   // the pair that just arrived: a halo now, a tag once every atom is placed
+        const an=ch[nl-1],dx=Math.cos(an),dy=Math.sin(an),cx=q[0]+dx*(r+8),cy=q[1]+dy*(r+8);
+        top+=`<circle cx="${f2(cx)}" cy="${f2(cy)}" r="10.5" class="ch-lphalo" style="opacity:${glowNew.toFixed(2)}"/>`;
+        tags.push({x:cx,y:cy,an,text:'new lone pair'+(a.q<0&&a.el==='C'?' → carbanion C⁻':a.q<0?' (−)':'')});}
       ch.forEach((an,c)=>{const dx=Math.cos(an),dy=Math.sin(an),R=r+8,cx=q[0]+dx*R,cy=q[1]+dy*R,px=-dy*3.7,py=dx*3.7;L.push({x:cx,y:cy,dx,dy});
         if(c>=nl){g+=`<circle cx="${f2(cx)}" cy="${f2(cy)}" r="3.1" class="ch-e ch-rad"/>`;return;}        // the unpaired electron of a radical
         g+=`<circle cx="${f2(cx+px)}" cy="${f2(cy+py)}" r="2.6" class="ch-e"/><circle cx="${f2(cx-px)}" cy="${f2(cy-py)}" r="2.6" class="ch-e"/>`;});
       items.push([-1e6,`<g class="ch-lpd"${a.mp!=null?` data-id="lp${a.mp}"`:''}>${g}</g>`]);});});
-  let top='';
+  // tags for the new lone pairs: in the clearest spot near the pair, off every atom
+  tags.forEach(T=>{const w=T.text.length*6.2+8;let best=null,bs=-1e9;
+    for(const d of[26,38,52,68])for(const rt of[0,.45,-.45,.9,-.9,1.4,-1.4]){const an=T.an+rt,x=T.x+Math.cos(an)*d,y=T.y+Math.sin(an)*d,
+        anc=Math.cos(an)>.3?'start':Math.cos(an)<-.3?'end':'middle',x0=anc==='start'?x:anc==='end'?x-w:x-w/2;
+      let c=1e9;for(let s2=0;s2<=4;s2++){const px=x0+w*s2/4;pts.forEach(p=>{c=Math.min(c,Math.hypot(p[0]-px,p[1]-(y-4))-p[2]-6);});}
+      const sc=Math.min(c,30)-d*.08-(x0<10||x0+w>630||y<44||y>395?60:0);if(sc>bs){bs=sc;best={x,y,anc};}}
+    top+=`<text x="${f2(best.x)}" y="${f2(best.y+4)}" text-anchor="${best.anc}" class="ch-newtag" style="opacity:${glowNew.toFixed(2)}">${T.text}</text>`;});
   // a new bond growing between atoms that were apart
   for(const q in frm){const[x,y]=q.split('-').map(Number),A=MP[x],B=MP[y];if(!A||!B||S.bset.has(q)||frm[q]<.35)continue;const u=(frm[q]-.35)/.65;
     top+=`<line class="ch-form" x1="${f2(A.x)}" y1="${f2(A.y)}" x2="${f2(B.x)}" y2="${f2(B.y)}" style="opacity:${(.25+.75*u).toFixed(2)}"/>`;}
@@ -6861,7 +6933,9 @@ function chMechArrow(A,j,f,MP,LP,pts,S,nA){
     if(L&&L.length){let b=L[0],bd=-9;L.forEach(l=>{const c=l.dx*d[0]+l.dy*d[1];if(c>bd){bd=c;b=l;}});T=[b.x+b.dx*4,b.y+b.dy*4];}
     else T=[a.x+d[0]*(a.r+7),a.y+d[1]*(a.r+7)];}
   else{const a=at(A.from[1]),b=at(A.from[2]);T=[(a.x+b.x)/2,(a.y+b.y)/2];}
-  const D=[H0[0]-T[0],H0[1]-T[1]],L=Math.hypot(D[0],D[1])||1,nv=[-D[1]/L,D[0]/L],bul=Math.max(28,Math.min(85,L*.42)),mid=lp(T,H0,.5);
+  // a bond's pair moving onto one of its OWN atoms (C–H → C⁻, C–Br → Br⁻) is a short hop: give the arrow room to be seen
+  const own=A.from[0]==='bond'&&A.to[0]==='atom'&&(A.from[1]===A.to[1]||A.from[2]===A.to[1]);
+  const D=[H0[0]-T[0],H0[1]-T[1]],L=Math.hypot(D[0],D[1])||1,nv=[-D[1]/L,D[0]/L],bul=Math.max(own?44:28,Math.min(85,L*.42)),mid=lp(T,H0,.5);
   const clear=c=>pts.reduce((m,p)=>Math.min(m,Math.hypot(p[0]-c[0],p[1]-c[1])-p[2]),1e9);
   const c1=[mid[0]+nv[0]*bul,mid[1]+nv[1]*bul],c2=[mid[0]-nv[0]*bul,mid[1]-nv[1]*bul],C=clear(c1)>=clear(c2)-2?c1:c2;
   let E;if(toA){const d=nr([C[0]-toA.x,C[1]-toA.y]);E=[toA.x+d[0]*(toA.r+5),toA.y+d[1]*(toA.r+5)];}else{const d=nr([C[0]-H0[0],C[1]-H0[1]]);E=[H0[0]+d[0]*5,H0[1]+d[1]*5];}
@@ -6869,7 +6943,11 @@ function chMechArrow(A,j,f,MP,LP,pts,S,nA){
   let g=`<path class="c" d="M${f2(T[0])},${f2(T[1])} Q${f2(q0[0])},${f2(q0[1])} ${f2(Pf[0])},${f2(Pf[1])}"/>`;
   if(f>=.999){const d=nr([E[0]-C[0],E[1]-C[1]]),p=[-d[1],d[0]],h=12,w=6,b=[E[0]-d[0]*h,E[1]-d[1]*h];
     g+=A.fish?`<path class="h" d="M${f2(E[0])},${f2(E[1])} L${f2(b[0]+p[0]*w)},${f2(b[1]+p[1]*w)} L${f2(E[0]-d[0]*h*.6)},${f2(E[1]-d[1]*h*.6)}Z"/>`
-      :`<path class="h" d="M${f2(E[0])},${f2(E[1])} L${f2(b[0]+p[0]*w)},${f2(b[1]+p[1]*w)} L${f2(E[0]-d[0]*h*.68)},${f2(E[1]-d[1]*h*.68)} L${f2(b[0]-p[0]*w)},${f2(b[1]-p[1]*w)}Z"/>`;}
+      :`<path class="h" d="M${f2(E[0])},${f2(E[1])} L${f2(b[0]+p[0]*w)},${f2(b[1]+p[1]*w)} L${f2(E[0]-d[0]*h*.68)},${f2(E[1]-d[1]*h*.68)} L${f2(b[0]-p[0]*w)},${f2(b[1]-p[1]*w)}Z"/>`;
+    if(A.to[0]==='atom'&&toA&&!A.fish){       // the pair has landed: it now sits on that atom as a lone pair
+      const oth=own?at(A.from[1]===A.to[1]?A.from[2]:A.from[1]):null;       // it stays on the side where the broken bond was
+      const u=nr(oth?[oth.x-toA.x,oth.y-toA.y]:[E[0]-toA.x,E[1]-toA.y]),c=[toA.x+u[0]*(toA.r+9),toA.y+u[1]*(toA.r+9)],pp=[-u[1]*3.7,u[0]*3.7];
+      g+=`<circle cx="${f2(c[0]+pp[0])}" cy="${f2(c[1]+pp[1])}" r="3.3" class="ch-e land"/><circle cx="${f2(c[0]-pp[0])}" cy="${f2(c[1]-pp[1])}" r="3.3" class="ch-e land"/>`;}}
   else{const d=nr([q1[0]-q0[0],q1[1]-q0[1]]),p=[-d[1]*3.6,d[0]*3.6];          // the electron pair riding along the arrow
     g+=A.fish?`<circle cx="${f2(Pf[0])}" cy="${f2(Pf[1])}" r="3.4" class="ch-e mv"/>`:`<circle cx="${f2(Pf[0]+p[0])}" cy="${f2(Pf[1]+p[1])}" r="3.3" class="ch-e mv"/><circle cx="${f2(Pf[0]-p[0])}" cy="${f2(Pf[1]-p[1])}" r="3.3" class="ch-e mv"/>`;}
   if(nA>1&&f>.3){const m=lp(lp(T,C,.5),lp(C,E,.5),.5),o=nr([C[0]-mid[0],C[1]-mid[1]]);g+=`<text x="${f2(m[0]+o[0]*13)}" y="${f2(m[1]+o[1]*13+4)}" text-anchor="middle">${j+1}</text>`;}
@@ -10097,6 +10175,14 @@ async function sendMsg(){
     if(!reviseMistakes(text)){const rt=getT(),m=tt('mist_empty');renderBot(m,rt,true,text);dispMsgs.push({role:'bot',content:m,time:rt,lu:text});saveCur(null);}
     return;
   }
+  const lastBot=[...dispMsgs].reverse().find(m=>m.role==='bot');
+  if(!filesSnap.length&&!forceFresh&&isSceneEdit(text,lastBot)){
+    inp.value='';inp.style.height='auto';stopSpeech();lastUserMsg=text;
+    renderUser(text,getT(),true,[]);dispMsgs.push({role:'user',content:text,time:getT(),files:[]});
+    try{await sceneEdit(lastBot.scene,text,lastBot.lu||'');}
+    catch(err){const rt=getT(),m=(err&&err.message)||'Couldn’t change the animation right now.';renderBot(m,rt,true,text);dispMsgs.push({role:'bot',content:m,time:rt,lu:text});saveCur(null);}
+    return;
+  }
   isSending=true;
   inp.value='';inp.style.height='auto';btn.disabled=true;
   stopSpeech();lastUserMsg=text;
@@ -10154,7 +10240,7 @@ async function sendMsg(){
 
     const hasCards=!!(data.flashcards&&data.flashcards.cards&&data.flashcards.cards.length),hasQuiz=!!(data.quiz&&data.quiz.questions&&data.quiz.questions.length);
     if(data.scene&&data.scene.board){
-      renderScene(data.scene,rt,true);
+      renderScene(data.scene,rt,true,text);
       dispMsgs.push({role:'bot',content:'',time:rt,lu:text,scene:data.scene});
       apiHist.push({role:'assistant',content:`[Visual explanation "${data.scene.title}"${data.scene.sim?` with a ${data.scene.sim.model} simulation (${JSON.stringify(data.scene.sim.params||{})})`:''}: `+data.scene.board.join(' ; ').slice(0,500)+(data.scene.answer?` → ${data.scene.answer}`:'')+']'});
     } else if(data.flow&&data.flow.nodes&&data.flow.nodes.length){
